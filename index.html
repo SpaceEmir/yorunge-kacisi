@@ -1222,7 +1222,7 @@ function playerPos(){
   return { x: CX + Math.cos(a)*r, y: CY + Math.sin(a)*r };
 }
 function objPos(o){
-  const r = o.wander ? R1 + (R2-R1)*o.rp : ringR(o.ring), a = angOf(o.th);
+  const r = (o.wander || o.type === 'hole') ? R1 + (R2-R1)*o.rp : ringR(o.ring), a = angOf(o.th);
   let x = CX + Math.cos(a)*r, y = CY + Math.sin(a)*r;
   if(o.pull){ // mıknatısla çekilen altın
     const p = playerPos(), k = Math.min(1, o.pull*o.pull);
@@ -2027,6 +2027,7 @@ function draw(){
   // nesneler
   if(playing){
     for(const o of G.objs){
+      if(o.type === 'arc' || o.dead) continue;   // yaylar drawArcs ile çizilir
       const p = objPos(o);
       if(o.type === 'coin') drawCoin(p.x, p.y);
       else if(o.type === 'hoop'){
@@ -2343,6 +2344,7 @@ function drawRocket(x, y, ang, col){
 }
 
 function drawRock(x, y, o){
+  if(!o.shape) o.shape = rockShape();
   const r = rockR(o);
   ctx.save(); ctx.translate(x,y); ctx.rotate(o.rot);
   ctx.fillStyle = o.ice ? '#bfe9ff' : o.pierce ? '#d63b3b' : o.mine ? '#555a66' : '#8a7f78';
