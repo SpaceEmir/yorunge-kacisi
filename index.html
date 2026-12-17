@@ -214,7 +214,13 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
   <button class="btn ghost" data-toggle="music"></button>
   <button class="btn ghost" data-toggle="sfx"></button>
   <button class="btn ghost" data-toggle="vib"></button>
-  <p class="tip">Sağ üstteki 🔊 düğmesi bütün sesleri birden kapatır.</p>
+  <div class="row" style="gap:8px;align-items:center">🎵 <input type="range" id="volMusic" min="0" max="1" step=".05" style="width:150px"></div>
+  <div class="row" style="gap:8px;align-items:center">🔈 <input type="range" id="volSfx" min="0" max="1" step=".05" style="width:150px"></div>
+  <div class="modes"><button class="mode" data-flag="stereo"></button><button class="mode" data-flag="echo"></button><button class="mode" data-flag="metronome"></button><button class="mode" data-flag="robotVoice"></button><button class="mode" id="bSndTest">🔔 Ses testi</button></div>
+  <button class="btn ghost" data-cycle="trackSel"></button>
+  <button class="btn ghost" data-cycle="rbpm"></button>
+  <button class="btn ghost" id="bJuke">🎶 Müzik kutusu</button>
+  <p class="tip">Sağ üstteki 🔊 düğmesi bütün sesleri birden kapatır. Uygulama arka plandayken ses otomatik susar.</p>
   <div class="tag">Grafik</div>
   <button class="btn ghost" data-cycle="quality"></button>
   <button class="btn ghost" data-cycle="shakeK"></button>
@@ -420,6 +426,15 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
   <div class="modes"><button class="mode" id="bPhZoom">🔍 Yakınlaştır</button><button class="mode sel" id="bPhShot">📸 Çek ve paylaş</button><button class="mode" id="bPhExit">✕ Çık</button></div>
 </div>
 
+<!-- MÜZİK KUTUSU -->
+<div class="screen" id="juke" style="justify-content:flex-start;overflow-y:auto;padding-top:56px">
+  <h2>🎶 Müzik Kutusu</h2>
+  <canvas id="viz" width="300" height="80" style="width:300px;height:80px;position:static;background:rgba(255,255,255,.05);border-radius:12px"></canvas>
+  <div class="list" id="jukeList" style="max-height:none"></div>
+  <div class="modes"><button class="mode" id="bJukeLoop">🔁 Döngü: Açık</button><button class="mode" id="bJukeNext">⏭ Sıradaki</button></div>
+  <button class="btn ghost" id="bJukeBack">← Ayarlar</button>
+</div>
+
 <!-- MAĞAZA -->
 <div class="screen" id="shop">
   <h2>🛒 Mağaza</h2>
@@ -579,7 +594,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -655,6 +670,7 @@ const MODES = {
   daily:  { icon:'📅', name:'Günlük', desc:'Bugün herkes aynı meteorlarla oynuyor. Günlük rekorunu kır!' },
   zen:    { icon:'🧘', name:'Zen',    desc:'Ölüm yok! Çarpınca sadece kombon sıfırlanır. Rahatla.' },
   turbo:  { icon:'⚡', name:'Turbo',  desc:'Çok daha hızlı başlar, ama altınlar 2 kat sayılır!' },
+  rhythm: { icon:'🥁', name:'Ritim', desc:'Meteorlar müziğin vuruşunda gelir. Vuruşta yörünge değiştirirsen RİTİM bonusu!' },
   duel:   { icon:'👥', name:'Düello', desc:'Aynı ekranda 2 kişi! Sol yarı 1. oyuncu, sağ yarı 2. oyuncu (klavye: A ve L). 3 turdan 2\'sini alan kazanır.' },
   camp:   { icon:'🗺️', name:'Kampanya', desc:'', hidden:true },
 };
@@ -752,6 +768,8 @@ const ACHS = [
   { id:'pilots', icon:'👨‍🚀', name:'Pilot Okulu',    desc:'Bütün pilotları topla',        ok:s => (s.allPilots||0) >= 1 },
   { id:'season10', icon:'🎫', name:'Sezon Gezgini', desc:'Bir sezonda 10. kademeye ulaş', ok:() => save.season && Math.floor(save.season.xp/TIER_XP) >= 10 },
   { id:'photo1', icon:'📷', name:'Fotoğrafçı', desc:'Fotoğraf modunda bir kare paylaş', ok:s => (s.photos||0) >= 1 },
+  { id:'rhythm', icon:'🥁', name:'Ritim Ustası', desc:'Ritim modunda 20 kez vuruşta yörünge değiştir', ok:s => (s.beats||0) >= 20 },
+  { id:'juke', icon:'🎶', name:'Müzik Kutusu', desc:'Bütün müzik parçalarını dinle', ok:s => (s.allTracks||0) >= 1 },
   { id:'duel1',  icon:'⚔️', name:'İlk Düello',      desc:'2 kişilik düello maçını bitir',    ok:s => (s.duels||0) >= 1 },
   { id:'friend5',icon:'🤝', name:'Arkadaş Avcısı',  desc:'5 arkadaş meydan okumasını kazan', ok:s => (s.chWins||0) >= 5 },
   { id:'modes',  icon:'🧭', name:'Kaşif',           desc:'Her modu en az bir kez oyna',  ok:s => s.mode_normal && s.mode_daily && s.mode_zen && s.mode_turbo },
@@ -866,37 +884,86 @@ const SLOW_TIME   = () => 5 + upg('slow');
 // save.sfx: ses efektleri, save.music: müzik. 🔊 düğmesi hepsini birden açar/kapatır (save.muted).
 let AC = null;
 function audio(){
-  AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-  if(AC.state === 'suspended') AC.resume();
+  if(!AC){
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    // ses yolu: sfx ve müzik -> bus -> hoparlör (+ hafif uzay yankısı)
+    AC.bus = AC.createGain(); AC.bus.connect(AC.destination);
+    AC.sfx = AC.createGain(); AC.sfx.connect(AC.bus);
+    try{ const d = AC.createDelay(1), fb = AC.createGain(), wet = AC.createGain(); d.delayTime.value = .19; fb.gain.value = .28; wet.gain.value = .18;
+      AC.bus.connect(d); d.connect(fb).connect(d); d.connect(wet).connect(AC.destination); AC.wet = wet; }catch(e){}
+    AC.an = AC.createAnalyser(); AC.an.fftSize = 64; AC.bus.connect(AC.an);
+  }
+  if(AC.state === 'suspended' && !document.hidden) AC.resume();
+  if(AC.wet) AC.wet.gain.value = save.echo === false ? 0 : .18;
+  AC.sfx.gain.value = save.sfxVol ?? 1;
   return AC;
 }
-function beep(freq, dur, type='sine', vol=.12, slideTo=0){
+function beep(freq, dur, type='sine', vol=.12, slideTo=0, pan){
   if(save.muted || save.sfx === false || adActive) return;
   try{
     const A = audio();
     const t = A.currentTime, o = A.createOscillator(), g = A.createGain();
-    o.type = save.soundPack === 'retro' ? 'square' : type; o.frequency.setValueAtTime(freq, t);
+    o.type = save.soundPack === 'retro' ? 'square' : save.soundPack === 'scifi' ? 'sawtooth' : save.soundPack === 'comic' ? 'sine' : type;
+    if(save.soundPack === 'comic') freq *= 1.5;
+    o.frequency.setValueAtTime(freq, t);
+    if(save.soundPack === 'scifi' && !slideTo) slideTo = freq*0.6;
     if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
     g.gain.setValueAtTime(save.soundPack === 'retro' ? vol*.6 : vol, t);
     g.gain.exponentialRampToValueAtTime(0.001, t+dur);
-    o.connect(g).connect(A.destination);
+    let out = g;
+    if(pan !== undefined && save.stereo !== false && A.createStereoPanner){ const pn = A.createStereoPanner(); pn.pan.value = Math.max(-1, Math.min(1, pan)); g.connect(pn); out = pn; }
+    o.connect(g); out.connect(A.sfx);
     o.start(t); o.stop(t+dur);
   }catch(e){}
+}
+const panX = x => (x / W) * 2 - 1;
+// kısa gürültü (davul, vınn sesi)
+function noise(dur, vol=.08, freq=1200, pan){
+  if(save.muted || save.sfx === false || adActive) return;
+  try{ const A = audio(), n = Math.floor(A.sampleRate*dur), buf = A.createBuffer(1, n, A.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * (1 - i/n);
+    const src = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); src.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = vol*(save.soundPack === 'scifi' ? .6 : 1);
+    src.connect(f).connect(g); let out = g;
+    if(pan !== undefined && save.stereo !== false && A.createStereoPanner){ const pn = A.createStereoPanner(); pn.pan.value = Math.max(-1, Math.min(1, pan)); g.connect(pn); out = pn; }
+    out.connect(A.sfx); src.start(); }catch(e){}
 }
 
 // ---------- MÜZİK (kodla üretilir) ----------
 // La minör pentatonik; 4 ölçülük akor döngüsü. Tempo seviyeyle artar.
+// PARÇALAR: her parçanın akor dizisi, gamı, arpej deseni, tempo farkı ve sesi var
+const TRACKS = {
+  menu:  { name:'Uzay Limanı',   roots:[0,-5,-3,-7], scale:[0,3,5,7,10], pat:[0,2,4,2,0,2,4,2], wave:'sine',     bpm:84,  vol:.022 },
+  game1: { name:'Yörünge',       roots:[0,-4,-7,-2], scale:[0,3,5,7,10], pat:[0,2,4,2,3,1,4,2], wave:'square',   bpm:104, vol:.018 },
+  game2: { name:'Altın Kuşak',   roots:[0,3,5,-2],   scale:[0,2,4,7,9],  pat:[0,1,2,4,3,2,1,0], wave:'triangle', bpm:110, vol:.03 },
+  game3: { name:'Hiper Hız',     roots:[0,-2,-4,-5], scale:[0,3,5,7,10], pat:[4,2,0,2,4,3,1,3], wave:'sawtooth', bpm:118, vol:.012 },
+  boss:  { name:'Boss Savaşı',   roots:[0,1,0,-1],   scale:[0,1,5,7,8],  pat:[0,0,3,0,4,0,3,1], wave:'square',   bpm:128, vol:.02, heavy:true },
+  zen:   { name:'Zen Bahçesi',   roots:[0,-5,-7,-3], scale:[0,2,4,7,9],  pat:[0,-1,2,-1,4,-1,2,-1], wave:'sine', bpm:70,  vol:.03 },
+  turbo: { name:'Turbo',         roots:[0,0,-2,-4],  scale:[0,3,5,7,10], pat:[0,4,2,4,0,4,3,4], wave:'square',   bpm:132, vol:.016, drums:true },
+};
+const TRACK_UNLOCK = { menu:() => true, game1:() => true, game2:s => (s.maxLevel||0) >= 5, game3:s => (s.maxLevel||0) >= 10, boss:s => (s.bosses||0) >= 1, zen:s => (s.mode_zen||0) >= 1, turbo:s => (s.mode_turbo||0) >= 1 };
 const Music = {
-  timer:null, next:0, step:0, gain:null,
-  SCALE:[0,3,5,7,10],
-  ROOTS:[0, -4, -7, -2],          // Am - F - D - G hissi
-  wanted(){ return !save.muted && !adActive && save.music !== false && (state === 'play' || state === 'menu'); },
-  bpm(){ return state === 'play' && G ? Math.min(176, 104 + (G.level-1)*6 + (G.mode === 'turbo' ? 16 : 0) + (G.boss ? 24 : 0)) : 92; },
+  timer:null, next:0, step:0, gain:null, jukebox:null, beatT:0,
+  current(){
+    if(this.jukebox) return this.jukebox;
+    if(state === 'menu') return 'menu';
+    if(G && G.boss) return 'boss';
+    if(G && G.mode === 'zen') return 'zen';
+    if(G && G.mode === 'turbo') return 'turbo';
+    if(save.trackSel && save.trackSel !== 'auto' && TRACK_UNLOCK[save.trackSel](save.stats)) return save.trackSel;
+    const lv = G ? G.level : 1; return lv >= 10 ? 'game3' : lv >= 5 ? 'game2' : 'game1';
+  },
+  wanted(){ return !save.muted && !adActive && save.music !== false && (state === 'play' || state === 'menu' || !!this.jukebox || (state === 'dying')); },
+  bpm(){
+    const tr = TRACKS[this.current()];
+    if(G && G.mode === 'rhythm' && state === 'play') return save.rbpm || 110;
+    if(state !== 'play' || !G || this.jukebox) return tr.bpm;
+    return Math.min(176, tr.bpm + (G.level-1)*4 + (G.mode === 'turbo' ? 10 : 0));
+  },
   start(){
     if(this.timer) return;
     try{
       const A = audio();
-      if(!this.gain){ this.gain = A.createGain(); this.gain.connect(A.destination); }
+      if(!this.gain){ this.gain = A.createGain(); this.gain.connect(A.bus); }
       this.next = A.currentTime + 0.08;
       this.timer = setInterval(() => this.tick(), 40);
     }catch(e){}
@@ -904,8 +971,10 @@ const Music = {
   stop(){ clearInterval(this.timer); this.timer = null; },
   tick(){
     this.hum();
-    if(!this.wanted()){ this.gain.gain.setTargetAtTime(0, AC.currentTime, .1); return; }
-    this.gain.gain.setTargetAtTime(state === 'menu' ? .45 : .7, AC.currentTime, .3);
+    if(!this.wanted()){ this.gain.gain.setTargetAtTime(0, AC.currentTime, .15); return; }
+    const mv = save.musicVol ?? 1;
+    // ölürken müzik yumuşakça kısılır; menüde daha kısık
+    this.gain.gain.setTargetAtTime((state === 'dying' ? .05 : state === 'menu' ? .45 : .7) * mv, AC.currentTime, state === 'dying' ? .2 : .4);
     const spb = 60 / this.bpm() / 2;     // sekizlik nota süresi
     while(this.next < AC.currentTime + 0.2){
       this.play(this.step, this.next, spb);
@@ -915,7 +984,7 @@ const Music = {
   humOsc:null,
   hum(){ // motor uğultusu (Atölye > Alev'den açılır)
     const want = save.hum === true && !save.muted && state === 'play' && !adActive;
-    if(want && !this.humOsc){ try{ const A = audio(); this.humOsc = A.createOscillator(); this.humG = A.createGain(); this.humOsc.type = 'sawtooth'; this.humG.gain.value = .012; this.humOsc.connect(this.humG).connect(A.destination); this.humOsc.start(); }catch(e){} }
+    if(want && !this.humOsc){ try{ const A = audio(); this.humOsc = A.createOscillator(); this.humG = A.createGain(); this.humOsc.type = 'sawtooth'; this.humG.gain.value = .012; this.humOsc.connect(this.humG).connect(A.sfx); this.humOsc.start(); }catch(e){} }
     if(!want && this.humOsc){ try{ this.humOsc.stop(); }catch(e){} this.humOsc = null; }
     if(this.humOsc && G) this.humOsc.frequency.setTargetAtTime(55 + G.omega*14, AC.currentTime, .1);
   },
@@ -926,18 +995,42 @@ const Music = {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g).connect(this.gain); o.start(t); o.stop(t + dur + 0.02);
   },
+  drum(t, low){
+    const n = Math.floor(AC.sampleRate*.08), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i] = (Math.random()*2-1)*(1 - i/n);
+    const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf; f.type = low ? 'lowpass' : 'highpass'; f.frequency.value = low ? 180 : 6000; g.gain.value = low ? .25 : .04;
+    src.connect(f).connect(g).connect(this.gain); src.start(t);
+  },
   play(step, t, spb){
-    const bar = Math.floor(step/8) % 4, root = 220 * Math.pow(2, (this.ROOTS[bar] + (G && G.camp ? (this.tr || 0) : seasonTheme().tr))/12);
+    const tr = TRACKS[this.current()];
+    // seviye geçişinde akor değişimi + sezon teması/kampanya galaksisi tonu
+    const shift = (G && G.camp ? (this.tr || 0) : seasonTheme().tr) + (G && state === 'play' ? (G.level - 1) % 3 : 0);
+    const bar = Math.floor(step/8) % 4;
+    let root = 220 * Math.pow(2, (tr.roots[bar] + shift)/12);
+    if(G && G.slow > 0 && state === 'play') root *= 0.75;                   // yavaş zamanda perde düşer
     const i = step % 8;
-    if(i === 0 || i === 3 || i === 6) this.note(root/2, t, spb*2.5, 'triangle', .09);       // bas
-    const pat = [0,2,4,2,3,1,4,2];                                                           // arpej
-    const deg = this.SCALE[(pat[i] + bar) % 5];
-    this.note(root * Math.pow(2, deg/12) * (i % 4 === 3 ? 2 : 1), t, spb*.9, 'square', .018);
-    if(i % 2 === 1){                                                                         // hafif zil
-      this.note(6000 + Math.random()*2000, t, .03, 'square', .006);
-    }
+    if(i % 2 === 0) this.beatAt(t);
+    if(tr.heavy ? i % 2 === 0 : (i === 0 || i === 3 || i === 6)) this.note(root/2, t, spb*2.5, 'triangle', .09);   // bas
+    const pd = tr.pat[i];
+    if(pd >= 0){ const deg = tr.scale[(pd + bar) % 5]; this.note(root * Math.pow(2, deg/12) * (i % 4 === 3 ? 2 : 1), t, spb*.9, tr.wave, tr.vol); }
+    if(i % 2 === 1 && tr.name !== 'Zen Bahçesi') this.note(6000 + Math.random()*2000, t, .03, 'square', .006);   // hafif zil
+    if(tr.drums || (G && G.mode === 'rhythm')){ if(i % 4 === 0) this.drum(t, true); if(i % 2 === 1) this.drum(t, false); }
+    if(state !== 'play' || !G) return;
+    // KOMBO katmanı: kombo varken üstte parlak arpej
+    if(G.streak >= 2) this.note(root * 4 * Math.pow(2, tr.scale[(i + G.streak) % 5]/12), t, spb*.5, 'sine', .012 + Math.min(G.streak,6)*.002);
+    // TEHLİKE katmanı: güneş patlaması / boss uyarısında alçak nabız
+    if((G.flare || (G.boss && G.boss.warn > 0)) && i % 2 === 0) this.note(55, t, spb*.8, 'sawtooth', .05);
+    // GÜÇ katmanı: aktif güçlendirmede parlak nota
+    if((G.magnet > 0 || G.dbl > 0 || G.starT > 0 || G.turbo > 0) && i === 7) this.note(root*8, t, spb, 'triangle', .015);
+    // metronom
+    if(save.metronome && i % 2 === 0) this.note(i === 0 ? 1760 : 1320, t, .03, 'square', .02);
+  },
+  beatAt(t){ // ritim modu ve ritim göstergesi için vuruş zamanı
+    this.beatT = t; const ms = Math.max(0, (t - AC.currentTime)*1000);
+    setTimeout(() => { beatFlash = 1; }, ms);
   }
 };
+let beatFlash = 0;
 
 const muteBtn = document.getElementById('mute');
 function refreshMute(){ muteBtn.textContent = save.muted ? '🔇' : '🔊'; }
@@ -1352,6 +1445,9 @@ function switchRing(dir = 0){
   if(to === G.ring) return;
   G.switchFrom = G.ring; G.switchTh = G.theta;
   G.ring = to;
+  G.switches = (G.switches || 0) + 1;
+  if(G.mode === 'rhythm' && AC){ const spb = 60/Music.bpm(), ph = ((AC.currentTime - Music.beatT) % spb + spb) % spb, off = Math.min(ph, spb - ph);
+    if(off < 0.09){ G.score += 2; updateHud(); track('beats', 1); const p0 = playerPos(); floatText(p0.x, p0.y - 30, '🥁 RİTİM! +2', '#ff9af0', 16); } }
   const p = playerPos();
   burst(p.x, p.y, skinColor(save.skin), 5, 60);
   beep(G.ring ? 440 : 660, .07, 'sine', .08);
@@ -1484,6 +1580,8 @@ function spawnAhead(){
       else if(rand() < .3) addCoin(G.nextT, oth);
       G.nextT += gap() + rand()*0.75;
     }
+    // RİTİM MODU: meteorlar vuruşa denk gelsin diye konum vuruş aralığına yuvarlanır
+    if(G.mode === 'rhythm'){ const bt = G.omega * 60 / (save.rbpm || 110); G.nextT = Math.ceil(G.nextT / bt) * bt; }
   }
 }
 
@@ -2067,8 +2165,9 @@ function grantItem(cat, it){
 }
 
 // ---- atölye ekranı
-let wTab = 'color';
-const W_TABS = { color:'🎨 Renk', parts:'🔩 Parça', sticker:'🏷️ Çıkartma', flame:'🔥 Alev', pilot:'👨‍🚀 Pilot', boom:'💥 Patlama', shield:'🛡️ Kalkan' };
+let wTab = 'sound';
+const SOUND_PACKS = [{ id:'', name:'Normal', icon:'🔈', price:0 }, { id:'retro', name:'Retro 8-bit', icon:'👾', price:250 }, { id:'scifi', name:'Bilim kurgu', icon:'🛸', price:300 }, { id:'comic', name:'Komik', icon:'🤪', price:300 }];
+const W_TABS = { sound:'🔊 Ses', color:'🎨 Renk', parts:'🔩 Parça', sticker:'🏷️ Çıkartma', flame:'🔥 Alev', pilot:'👨‍🚀 Pilot', boom:'💥 Patlama', shield:'🛡️ Kalkan' };
 function buyWith(price, gems, then){
   if(gems){ if(save.gems < gems){ toast('Yeterli elmas yok 💎'); return; } save.gems -= gems; }
   else if(price){ if(save.coins < price){ toast('Yeterli altın yok 🪙'); return; } save.coins -= price; }
@@ -2118,6 +2217,10 @@ function renderWork(){
   if(wTab === 'boom'){ const g = grid();
     BOOMS.forEach(b => g.appendChild(itemBtn(b.icon + ' ' + b.name, save.boom === b.id, save.ownBooms.includes(b.id), '🪙 ' + b.price, () => save.ownBooms.includes(b.id) ? (save.boom = b.id, persist(), renderWork()) : buyWith(b.price, 0, () => { addOwn('ownBooms', b.id); save.boom = b.id; }))));
     const t = document.createElement('button'); t.className = 'mode'; t.textContent = '▶ Patlamayı dene'; t.onclick = () => { boomFx(W/2, H*.25, true); }; P.appendChild(t); }
+  if(wTab === 'sound'){ const g = grid();
+    SOUND_PACKS.forEach(sp => g.appendChild(itemBtn(sp.icon + ' ' + sp.name, save.soundPack === sp.id, save.ownPacks.includes(sp.id) || save.seasonCosm.sounds.includes(sp.id), '🪙 ' + sp.price,
+      () => (save.ownPacks.includes(sp.id) || save.seasonCosm.sounds.includes(sp.id)) ? (save.soundPack = sp.id, persist(), renderWork(), beep(660,.15,'triangle',.1,990), noise(.1,.05,2000)) : buyWith(sp.price, 0, () => { addOwn('ownPacks', sp.id); save.soundPack = sp.id; }))));
+    const n = document.createElement('p'); n.className = 'tip'; n.textContent = 'Seçince örnek sesi dinlersin.'; P.appendChild(n); }
   if(wTab === 'shield'){ const g = grid();
     SHIELDS.forEach(b => g.appendChild(itemBtn(b.icon + ' ' + b.name, save.shieldLook === b.id, save.ownShields.includes(b.id), '🪙 ' + b.price, () => save.ownShields.includes(b.id) ? (save.shieldLook = b.id, persist(), renderWork()) : buyWith(b.price, 0, () => { addOwn('ownShields', b.id); save.shieldLook = b.id; })))); }
 }
@@ -2875,6 +2978,7 @@ function drawSunAndLight(){
   ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
 }
 function drawScreenFx(){
+  if(beatFlash > 0){ beatFlash -= .08; if(G && G.mode === 'rhythm' && state === 'play'){ ctx.strokeStyle = `rgba(255,154,240,${beatFlash*.6})`; ctx.lineWidth = 10; ctx.strokeRect(0,0,W,H); } }
   // vinyet
   if(save.quality !== 'low'){ const g = ctx.createRadialGradient(CX,CY,Math.min(W,H)*.45,CX,CY,Math.max(W,H)*.75); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.45)'); ctx.fillStyle = g; ctx.fillRect(0,0,W,H); }
   // hasar kırmızısı
@@ -2942,6 +3046,7 @@ function drawSpeedLines(){
 
 // Meteor parçalanması: dönen taş parçaları
 function shatter(x, y, o){
+  beep(70,.25,'sine',.12,40, panX(x));   // patlamada derin bas
   lightFlash = Math.min(1, lightFlash + .5);
   const n = 7, r = o ? rockR(o) : PR*.25;
   for(let i=0;i<n;i++){
@@ -2970,6 +3075,7 @@ function updateParticles(dt){
 // ---------- PUAN / KOMBO ----------
 function onRockPassed(o){
   o.passed = true; G.passed++;
+  if(hiQ() || save.quality === 'mid'){ const op = objPos(o); noise(.12, .03, 800 + Math.random()*400, panX(op.x)); }
   const p = playerPos();
   const near = o.ring !== G.ring && G.switchFrom === o.ring && (G.theta - G.switchTh) < 0.6;
   const perfect = near && (G.theta - G.switchTh) < 0.42;
@@ -2977,6 +3083,7 @@ function onRockPassed(o){
     G.streak++; G.nears++; G.comboT = 3; G.bestStreak = Math.max(G.bestStreak || 0, G.streak); G.flash = Math.max(G.flash, .5);
     vib(perfect ? [20,30,20] : 15); G.pilotWow = 0.6; G.planetWow = 0.5; shake = Math.max(shake, perfect ? 5 : 3);
     if(perfect){
+      if(save.robotVoice){ [880,1175,1568].forEach((f,i) => setTimeout(() => beep(f,.06,'square',.04), i*70)); }
       G.perfects++; G.score += 5; G.flash = 1;
       floatText(p.x, p.y - 26, `MÜKEMMEL! +5${G.streak >= 2 ? ' x'+mult() : ''}`, '#ff5af0', 24);
       burst(p.x, p.y, '#ff5af0', 14, 160);
@@ -3103,7 +3210,7 @@ function update(dt){
       }
       if(o.type === 'rock'){
         o.rot += o.spin*dt;
-        if(o.sat && !o.passed) o.th -= 0.4*G.omega*dt;
+        if(o.sat && !o.passed){ o.th -= 0.4*G.omega*dt; if(d < 1.2 && !o.bip){ o.bip = true; const op2 = objPos(o); beep(1800,.05,'square',.03,0,panX(op2.x)); setTimeout(()=>beep(1800,.05,'square',.03),120); } }
         if(o.wander) o.rp = .5 + .5*Math.sin(o.ph + G.time*o.ws);
         if(o.mine) o.grow = Math.max(0, Math.min(1, (0.75 - d)/0.45));
         if(o.twin && !o.swapped && d < 1.25){ o.swapped = true; o.ring = o.tw; burst(objPos(o).x, objPos(o).y, '#ff9a3d', 8, 90); }
@@ -3139,7 +3246,7 @@ function update(dt){
             beep(988,.1,'square',.06); setTimeout(()=>beep(1318,.15,'square',.06),90);
           }
           burst(op.x, op.y, '#ffd34d', 10, 120);
-          beep(1200,.08,'square',.05,1800);
+          beep(1100 + Math.random()*300,.08,'square',.05,1800, panX(op.x));
         } else if(o.type === 'hoop' && dist < powR()*.8){
           o.dead = true; G.score += 5; updateHud(); floatText(op.x, op.y - 24, '🎯 +5', '#ff5af0', 20); burst(op.x, op.y, '#ff5af0', 16, 140); beep(1318,.12,'triangle',.08);
         } else if(o.type === 'gem' && dist < powR()+pr){
@@ -3809,7 +3916,7 @@ function loop(now){
   const rdt = (now-last)/1000, dt = Math.min(save.battery ? 0.05 : 0.033, rdt); last = now; measureFps(rdt);
   pollPad();
   timeScale += (1 - timeScale) * Math.min(1, dt*1.6);
-  update(dt*timeScale); draw(); drawPreview(); drawWorkPreview();
+  update(dt*timeScale); draw(); drawPreview(); drawWorkPreview(); drawViz(dt);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -3823,6 +3930,8 @@ const CYCLES = {
   touchZone: [['all','📱 Dokunma alanı: Tüm ekran'], ['bottom','📱 Dokunma alanı: Alt yarı']],
   sens:      [['slow','🐢 Geçiş hızı: Yavaş'], ['normal','🚀 Geçiş hızı: Normal'], ['fast','⚡ Geçiş hızı: Hızlı']],
   hand:      [['right','✋ El: Sağ'], ['left','🤚 El: Sol (düğmeler solda)']],
+  trackSel:  [['auto','🎼 Oyun müziği: Otomatik'], ['game1','🎼 Müzik: Yörünge'], ['game2','🎼 Müzik: Altın Kuşak'], ['game3','🎼 Müzik: Hiper Hız']],
+  rbpm:      [[110,'🥁 Ritim modu temposu: 110'], [90,'🥁 Ritim modu temposu: 90'], [130,'🥁 Ritim modu temposu: 130']],
   quality:   [['high','🖼️ Grafik: Yüksek'], ['mid','🖼️ Grafik: Orta'], ['low','🖼️ Grafik: Düşük (pil dostu)']],
   shakeK:    [[1,'📳 Sarsıntı: Normal'], [0.5,'📳 Sarsıntı: Az'], [0,'📳 Sarsıntı: Kapalı']],
 };
@@ -3838,7 +3947,7 @@ document.querySelectorAll('[data-cycle]').forEach(b => b.onclick = () => {
   save[k] = list[(i + 1) % list.length][0]; persist(); refreshCycles(); beep(700,.05,'sine',.06);
   if(k === 'quality') resize();
 });
-const FLAGS = { autoQ:'🤖 Otomatik kalite', lights:'💡 Işık efektleri', flashOn:'⚡ Flaşlar', crt:'📺 Retro CRT', fps:'🔢 FPS göster', battery:'🔋 Pil tasarrufu (30 FPS)' };
+const FLAGS = { stereo:'🎧 Stereo', echo:'🌌 Uzay yankısı', metronome:'⏱️ Metronom', robotVoice:'🤖 Robot sesi', autoQ:'🤖 Otomatik kalite', lights:'💡 Işık efektleri', flashOn:'⚡ Flaşlar', crt:'📺 Retro CRT', fps:'🔢 FPS göster', battery:'🔋 Pil tasarrufu (30 FPS)' };
 function refreshFlags(){ document.querySelectorAll('[data-flag]').forEach(b => { const k = b.dataset.flag; b.textContent = FLAGS[k] + (save[k] ? ' ✓' : ''); b.classList.toggle('sel', !!save[k]); }); }
 document.querySelectorAll('[data-flag]').forEach(b => b.onclick = () => { const k = b.dataset.flag; save[k] = !save[k]; persist(); refreshFlags(); });
 refreshFlags();
@@ -3897,7 +4006,10 @@ addEventListener('keydown', e => {
   }
   if(e.code === 'KeyP' && state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); }
 });
+document.addEventListener('click', e => { if(e.target.closest && e.target.closest('.btn,.mode,.ibtn,.item')) beep(900,.03,'sine',.03); });
+function cash(){ beep(1318,.06,'square',.05); setTimeout(()=>beep(1760,.12,'square',.05),70); noise(.08,.05,5000); }
 document.addEventListener('visibilitychange', () => {
+  if(AC){ if(document.hidden) AC.suspend(); else if(!save.muted) AC.resume(); }
   if(document.hidden && state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); }
 });
 
@@ -3905,7 +4017,13 @@ document.addEventListener('visibilitychange', () => {
 $('bPlay').onclick = startGame;
 $('pauseBtn').onclick = (e) => { e.stopPropagation(); if(state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); } };
 $('bEnd').onclick = () => { hideScreen('pause'); G.continued = true; if(G.camp){ state = 'over'; campFail(); } else if(G.duel){ hideAll(); state = 'menu'; G = null; refreshMenu(); showScreen('menu'); } else showOver(); };
-$('bResume').onclick = () => { hideScreen('pause'); last = performance.now(); state = 'play'; Platform.gameplayStart(); };
+$('bResume').onclick = () => {
+  hideScreen('pause'); last = performance.now();
+  // 3-2-1 geri sayım
+  let n = 3; const tick = () => { if(n === 0){ state = 'play'; Platform.gameplayStart(); return; }
+    floatText(CX, CY, String(n), '#fff', 60); if(save.robotVoice) beep(n === 1 ? 880 : 660, .12, 'square', .06); n--; setTimeout(tick, 450); };
+  tick();
+};
 $('bAgain').onclick = () => {
   if(G && G.tourney && save.tour){ hideAll(); renderTour(); showScreen('tourScr'); return; }
   // Adil reklam: oyunun ilk 2 dakikasında ve çok kısa oyunlardan sonra geçiş reklamı yok
@@ -3964,7 +4082,7 @@ function renderItems(el, items, ownedKey, selKey, swatch){
       if(owned){ save[selKey] = it.id; }
       else if(gem ? save.gems >= price : save.coins >= price){
         if(gem) save.gems -= price; else save.coins -= price;
-        save[ownedKey].push(it.id); save[selKey] = it.id; beep(700,.2,'triangle',.1,1400);
+        save[ownedKey].push(it.id); save[selKey] = it.id; cash();
         toast((it.premium ? '💎 ' : '') + it.name + ' alındı!');
         if(it.premium) confetti();
       }
@@ -4056,6 +4174,28 @@ function showSplash(){
   document.body.appendChild(d); setTimeout(() => d.style.opacity = 0, 1100); setTimeout(() => d.remove(), 1700);
 }
 
+// ---------- MÜZİK KUTUSU ----------
+let jukeLoop = true, jukeT = 0;
+function renderJuke(){
+  const keys = Object.keys(TRACKS);
+  $('jukeList').innerHTML = keys.map(k => { const open = TRACK_UNLOCK[k](save.stats), t = TRACKS[k];
+    return `<div class="card${open ? '' : ' lock'}"><div class="ic">${open ? '🎵' : '🔒'}</div><div class="tx"><b>${t.name}</b><span>${open ? `${t.bpm} BPM` : 'Oynadıkça açılır'}${save.heard.includes(k) ? ' · ✓ dinlendi' : ''}</span></div>
+      ${open ? `<button class="mode${Music.jukebox === k ? ' sel' : ''}" data-play="${k}">${Music.jukebox === k ? '⏸' : '▶'}</button><button class="mode${save.trackSel === k ? ' sel' : ''}" data-fav="${k}">⭐</button>` : ''}</div>`; }).join('');
+  $('jukeList').querySelectorAll('[data-play]').forEach(b => b.onclick = () => { const k = b.dataset.play; Music.jukebox = Music.jukebox === k ? null : k; jukeT = 0; Music.start(); addOwn('heard', k);
+    if(Object.keys(TRACKS).every(x => save.heard.includes(x))) track('allTracks', 1); persist(); renderJuke(); });
+  $('jukeList').querySelectorAll('[data-fav]').forEach(b => b.onclick = () => { const k = b.dataset.fav; save.trackSel = ['game1','game2','game3'].includes(k) ? k : save.trackSel; if(!['game1','game2','game3'].includes(k)) toast('Oyun müziği olarak sadece oyun parçaları seçilebilir'); persist(); renderJuke(); refreshCycles(); });
+  $('bJukeLoop').textContent = jukeLoop ? '🔁 Döngü: Açık' : '🔁 Döngü: Kapalı';
+}
+$('bJukeLoop').onclick = () => { jukeLoop = !jukeLoop; renderJuke(); };
+$('bJukeNext').onclick = () => { const open = Object.keys(TRACKS).filter(k => TRACK_UNLOCK[k](save.stats)); const i = open.indexOf(Music.jukebox); Music.jukebox = open[(i + 1) % open.length]; jukeT = 0; Music.start(); addOwn('heard', Music.jukebox); persist(); renderJuke(); };
+function drawViz(dt){
+  if(!$('juke').classList.contains('on') || !AC || !AC.an) return;
+  if(Music.jukebox && !jukeLoop){ jukeT += dt; if(jukeT > 30) $('bJukeNext').click(); }
+  const c = $('viz').getContext('2d'), arr = new Uint8Array(AC.an.frequencyBinCount); AC.an.getByteFrequencyData(arr);
+  c.clearRect(0,0,300,80); const w = 300/arr.length;
+  arr.forEach((v,i) => { c.fillStyle = `hsl(${200 + i*5},90%,60%)`; c.fillRect(i*w, 80 - v/255*80, w - 2, v/255*80); });
+}
+
 // ---------- MENÜ DÜĞMELERİ ----------
 $('bChest').onclick = openChest;
 $('bGemAd').onclick = watchGemAd;
@@ -4093,6 +4233,12 @@ function renderPhotoUI(){ $('phFilters').innerHTML = [['none','Normal'],['bw','S
 $('bPhZoom').onclick = () => { photo.zoom = photo.zoom >= 2 ? 1 : photo.zoom + .5; $('bPhZoom').textContent = `🔍 x${photo.zoom}`; };
 $('bPhShot').onclick = () => takePhoto();
 $('bPhExit').onclick = () => { photo = null; cv.style.filter = ''; hideScreen('photo'); showScreen('pause'); $('hud').classList.add('on'); $('pauseBtn').classList.add('on'); };
+$('volMusic').value = save.musicVol ?? 1; $('volSfx').value = save.sfxVol ?? 1;
+$('volMusic').oninput = () => { save.musicVol = +$('volMusic').value; persist(); };
+$('volSfx').oninput = () => { save.sfxVol = +$('volSfx').value; persist(); audio(); beep(880,.05,'sine',.1); };
+$('bSndTest').onclick = () => { audio(); beep(523,.15,'triangle',.1,0,-1); setTimeout(()=>beep(659,.15,'triangle',.1,0,0),180); setTimeout(()=>beep(784,.2,'triangle',.1,0,1),360); };
+$('bJuke').onclick = () => { hideScreen('settings'); renderJuke(); showScreen('juke'); };
+$('bJukeBack').onclick = () => { Music.jukebox = null; hideScreen('juke'); showScreen('settings'); };
 $('bProfile').onclick = () => { hideScreen('menu'); renderProfile(); showScreen('profile'); };
 $('bBoard').onclick = () => { hideScreen('menu'); renderBoard(); showScreen('board'); };
 $('bGhostT').onclick = () => { save.ghostOn = !save.ghostOn; persist(); renderBoard(); };
