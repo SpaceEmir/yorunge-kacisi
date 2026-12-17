@@ -610,85 +610,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 12. Görsel Dünya ve Atmosfer
 
 ### 12.1 Arka Plan Katmanları
-- [ ] **Paralaks yıldızlar:** 3 katman farklı hız
-- [ ] **Bulutsu katmanı:** Yavaş dönen renkli bulut
-- [ ] **Uzak gezegenler:** Arkada küçük gezegenler
-- [ ] **Kayan yıldız:** Ara sıra çizgi
-- [ ] **Uydu geçişi:** Arkada yavaş uydu
-- [ ] **Uzay istasyonu:** Seviye 10+'da arkada
-- [ ] **Katman ayarı:** Düşük kalitede azaltma
+- [x] **Paralaks yıldızlar:** 3 katman farklı hız
+- [x] **Bulutsu katmanı:** Yavaş dönen renkli bulut
+- [x] **Uzak gezegenler:** Arkada küçük gezegenler
+- [x] **Kayan yıldız:** Ara sıra çizgi
+- [x] **Uydu geçişi:** Arkada yavaş uydu
+- [x] **Uzay istasyonu:** Seviye 10+'da arkada
+- [x] **Katman ayarı:** Düşük kalitede azaltma
 
 ### 12.2 Işık Efektleri
-- [ ] **Güneş ışığı:** Bir yönden gelen ışık
-- [ ] **Gölge:** Gezegenin yarısı gölgede
-- [ ] **Roket ışığı:** Önüne ışık hüzmesi
-- [ ] **Parlayan altın:** Altın yanında ışık
-- [ ] **Patlama ışığı:** Ekranı kısa aydınlatır
-- [ ] **Bloom etkisi:** Parlak şeyler daha parlak
-- [ ] **Işık ayarı:** Kapatılabilir
+- [x] **Güneş ışığı:** Bir yönden gelen ışık
+- [x] **Gölge:** Gezegenin yarısı gölgede
+- [x] **Roket ışığı:** Önüne ışık hüzmesi
+- [x] **Parlayan altın:** Altın yanında ışık
+- [x] **Patlama ışığı:** Ekranı kısa aydınlatır
+- [x] **Bloom etkisi:** Parlak şeyler daha parlak
+- [x] **Işık ayarı:** Kapatılabilir
 
 ### 12.3 Gezegen Detayları
-- [ ] **Dönen bulutlar:** Gezegen üstünde
-- [ ] **Şehir ışıkları:** Gece tarafında
-- [ ] **Volkan:** Lav gezegeninde patlama
-- [ ] **Buz kırılması:** Buz gezegeninde çatlak
-- [ ] **Halka parçaları:** Halkada küçük taşlar
-- [ ] **Gezegen ifadesi:** Yakın kaçışta gezegen şaşırır
-- [ ] **Gezegen adı:** Seviye başında gezegen adı
+- [x] **Dönen bulutlar:** Gezegen üstünde
+- [x] **Şehir ışıkları:** Gece tarafında
+- [x] **Volkan:** Lav gezegeninde patlama
+- [x] **Buz kırılması:** Buz gezegeninde çatlak
+- [x] **Halka parçaları:** Halkada küçük taşlar
+- [x] **Gezegen ifadesi:** Yakın kaçışta gezegen şaşırır
+- [x] **Gezegen adı:** Seviye başında gezegen adı
 
 ### 12.4 Meteor Çeşitliliği
-- [ ] **Farklı taş renkleri:** Gri, kahve, kızıl
-- [ ] **Kraterli meteor:** Daha çok detay
-- [ ] **Buzlu meteor:** Beyaz parıltı
-- [ ] **Yanan meteor:** Alev kuyruğu
-- [ ] **Metal meteor:** Parlak gri
-- [ ] **Kristal meteor:** Renkli
-- [ ] **Seviyeye göre:** Gezegen temasına uygun meteor
+- [x] **Farklı taş renkleri:** Gri, kahve, kızıl
+- [x] **Kraterli meteor:** Daha çok detay
+- [x] **Buzlu meteor:** Beyaz parıltı
+- [x] **Yanan meteor:** Alev kuyruğu
+- [x] **Metal meteor:** Parlak gri
+- [x] **Kristal meteor:** Renkli
+- [x] **Seviyeye göre:** Gezegen temasına uygun meteor
 
 ### 12.5 Animasyonlar
-- [ ] **Roket sallanma:** Hafif yukarı aşağı
-- [ ] **Geçiş eğilmesi:** Yörünge değiştirirken eğilir
-- [ ] **Altın parlaması:** Ara sıra parıltı
-- [ ] **Güç simgesi zıplaması:** Hafif zıplar
-- [ ] **Menü roketi:** Menüde akrobasi yapar
-- [ ] **Düğme animasyonu:** Basınca büyür
-- [ ] **Sayı animasyonu:** Puan değişince zıplar
+- [x] **Roket sallanma:** Hafif yukarı aşağı
+- [x] **Geçiş eğilmesi:** Yörünge değiştirirken eğilir
+- [x] **Altın parlaması:** Ara sıra parıltı
+- [x] **Güç simgesi zıplaması:** Hafif zıplar
+- [x] **Menü roketi:** Menüde akrobasi yapar
+- [x] **Düğme animasyonu:** Basınca büyür
+- [x] **Sayı animasyonu:** Puan değişince zıplar
 
 ### 12.6 Ekran Efektleri
-- [ ] **Kenar vinyeti:** Kenarlar hafif karanlık
-- [ ] **Hasar kırmızısı:** Kalkan kırılınca kırmızı kenar
-- [ ] **Hız bulanıklığı:** Çok hızda hafif iz
-- [ ] **Renk geçişi:** Güçlendirmeye göre ekran tonu
-- [ ] **Sarsıntı ayarı:** Sarsıntı gücü ayarı
-- [ ] **Flaş ayarı:** Flaşı kapatma
-- [ ] **CRT modu:** Retro ekran filtresi (eğlence)
+- [x] **Kenar vinyeti:** Kenarlar hafif karanlık
+- [x] **Hasar kırmızısı:** Kalkan kırılınca kırmızı kenar
+- [x] **Hız bulanıklığı:** Çok hızda hafif iz
+- [x] **Renk geçişi:** Güçlendirmeye göre ekran tonu
+- [x] **Sarsıntı ayarı:** Sarsıntı gücü ayarı
+- [x] **Flaş ayarı:** Flaşı kapatma
+- [x] **CRT modu:** Retro ekran filtresi (eğlence)
 
 ### 12.7 Menü Görselleri
-- [ ] **Canlı menü arka planı:** Gezegen ve roket döner
-- [ ] **Logo animasyonu:** Başlık parlar
-- [ ] **Mevsim süsü:** Menüde süsleme
-- [ ] **Seçili roket menüde:** Menüde kendi roketin
-- [ ] **Gece/gündüz:** Saate göre menü rengi
-- [ ] **Bulut geçişi:** Menüde bulut
-- [ ] **Yıldız tıklama:** Yıldıza dokununca parlar
+- [x] **Canlı menü arka planı:** Gezegen ve roket döner
+- [x] **Logo animasyonu:** Başlık parlar
+- [x] **Mevsim süsü:** Menüde süsleme
+- [x] **Seçili roket menüde:** Menüde kendi roketin
+- [x] **Gece/gündüz:** Saate göre menü rengi
+- [x] **Bulut geçişi:** Menüde bulut
+- [x] **Yıldız tıklama:** Yıldıza dokununca parlar
 
 ### 12.8 Kalite Ayarları
-- [ ] **Düşük/Orta/Yüksek:** Grafik kalitesi
-- [ ] **Otomatik kalite:** FPS düşerse azalt
-- [ ] **Parçacık sınırı:** Kaliteye göre
-- [ ] **Gölge kapatma:** Düşükte gölge yok
-- [ ] **Çözünürlük:** Düşükte 1x
-- [ ] **FPS göstergesi:** Ayarlarda açılabilir
-- [ ] **Pil tasarrufu:** 30 FPS modu
+- [x] **Düşük/Orta/Yüksek:** Grafik kalitesi
+- [x] **Otomatik kalite:** FPS düşerse azalt
+- [x] **Parçacık sınırı:** Kaliteye göre
+- [x] **Gölge kapatma:** Düşükte gölge yok
+- [x] **Çözünürlük:** Düşükte 1x
+- [x] **FPS göstergesi:** Ayarlarda açılabilir
+- [x] **Pil tasarrufu:** 30 FPS modu
 
 ### 12.9 Fotoğraf Modu
-- [ ] **Duraklatınca fotoğraf:** Ekran görüntüsü al
-- [ ] **Arayüzü gizle:** Temiz resim
-- [ ] **Filtreler:** Siyah-beyaz, sepya, neon
-- [ ] **Çerçeve:** Oyun logolu çerçeve
-- [ ] **Kaydet/paylaş:** Resmi paylaş
-- [ ] **Yakınlaştır:** Fotoğraf için zoom
-- [ ] **Fotoğraf başarımı:** "Fotoğrafçı"
+- [x] **Duraklatınca fotoğraf:** Ekran görüntüsü al
+- [x] **Arayüzü gizle:** Temiz resim
+- [x] **Filtreler:** Siyah-beyaz, sepya, neon
+- [x] **Çerçeve:** Oyun logolu çerçeve
+- [x] **Kaydet/paylaş:** Resmi paylaş
+- [x] **Yakınlaştır:** Fotoğraf için zoom
+- [x] **Fotoğraf başarımı:** "Fotoğrafçı"
 
 ---
 
