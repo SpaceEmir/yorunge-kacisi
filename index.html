@@ -71,6 +71,12 @@ body.lefty #hudCoins{left:auto;right:16px}
 table.tt{width:100%;border-collapse:collapse;font-size:14px}
 table.tt td{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
 table.tt tr.me{color:#ffd34d;font-weight:800}
+.node{display:flex;align-items:center;gap:10px;margin:6px 0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:2px solid transparent;cursor:pointer;color:#fff;font-family:inherit;width:78%;text-align:left}
+.node.lock{opacity:.4;cursor:default}
+.node.cur{border-color:#ffd34d}
+.node .pl{font-size:26px}
+.node small{opacity:.75}
+.galaxy{margin:14px 0 4px;font-weight:900;letter-spacing:1px;text-align:center}
 #eventBanner{display:none;cursor:pointer;background:linear-gradient(90deg,rgba(255,138,61,.25),rgba(195,139,255,.25));border:1px solid rgba(255,211,77,.5);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700}
 #eventBanner.on{display:block}
 .ibtn{width:56px;height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;position:relative;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
@@ -142,6 +148,7 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
   <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span><span>💎 <b id="mGems">0</b></span></div>
   <button class="btn" id="bPlay">▶ OYNA</button>
   <button class="btn ghost" id="bInstall" hidden style="padding:10px 18px;font-size:15px">📲 Ana ekrana ekle</button>
+  <button class="btn" id="bCamp" style="background:#c38bff;box-shadow:0 4px 0 #7a4fb0">🗺️ KAMPANYA</button>
   <button class="btn gold" id="bChest" style="padding:10px 18px;font-size:15px">🎁 Hediye sandığı</button>
   <div class="iconRow">
     <button class="ibtn" id="bShop">🛒<small>Mağaza</small></button>
@@ -239,6 +246,58 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
   <p class="tip">🤖 Rakipler bilgisayar oyuncularıdır (botlar).</p>
   <button class="btn" id="bTourNext">▶ Sonraki tur</button>
   <button class="btn ghost" id="bTourBack">← Etkinlikler</button>
+</div>
+
+<!-- KAMPANYA HARİTASI -->
+<div class="screen" id="camp" style="justify-content:flex-start;overflow-y:auto;padding-top:56px">
+  <h2>🗺️ Kampanya</h2>
+  <div class="stats"><span>⭐ <b id="campStars">0</b> / <span id="campMax">90</span></span><span>🏁 <b id="campDone">0</b> bölüm</span></div>
+  <div class="modes" id="campDiff"></div>
+  <div class="modes">
+    <button class="mode sel" id="bCampGo">▶ Devam et</button>
+    <button class="mode" id="bStory">📖 Hikâye</button>
+    <button class="mode" id="bChars">👥 Karakterler</button>
+    <button class="mode" id="bAlbum">🏷️ Albüm</button>
+    <button class="mode" id="bNG" hidden>➕ Yeni Oyun+</button>
+  </div>
+  <div class="modes" id="campChests"></div>
+  <div id="campMap" style="width:100%;max-width:360px"></div>
+  <button class="btn ghost" data-back="camp">← Geri</button>
+</div>
+
+<!-- BÖLÜM BİLGİSİ -->
+<div class="screen" id="lvlInfo">
+  <div class="big" id="liIcon" style="font-size:56px">🪐</div>
+  <h2 id="liTitle"></h2>
+  <div class="evbox" id="liBody"></div>
+  <button class="btn" id="bLvlPlay">▶ Oyna</button>
+  <button class="btn ghost" id="bLvlBack">← Harita</button>
+</div>
+
+<!-- BÖLÜM SONU -->
+<div class="screen" id="lvlEnd">
+  <h2 id="leTitle">Bölüm tamam!</h2>
+  <div class="big" id="leStars" style="font-size:54px;letter-spacing:6px">☆☆☆</div>
+  <p class="sub" id="leText"></p>
+  <button class="btn" id="bLeNext">▶ Sonraki bölüm</button>
+  <button class="btn ghost" id="bLeRetry">↻ Tekrar</button>
+  <button class="btn ghost" id="bLeCp" hidden>🚩 Kontrol noktasından devam</button>
+  <button class="btn ghost" id="bLeMap">🗺️ Harita</button>
+</div>
+
+<!-- HİKÂYE -->
+<div class="screen" id="story">
+  <div class="big" id="stPic" style="font-size:64px"></div>
+  <div class="evbox" style="text-align:center"><b id="stWho"></b><p id="stText" style="font-size:16px"></p></div>
+  <button class="btn" id="bStNext">İleri ▶</button>
+  <button class="btn ghost" id="bStSkip">Atla ⏭</button>
+</div>
+
+<!-- KARAKTERLER / ALBÜM -->
+<div class="screen" id="gallery" style="justify-content:flex-start;overflow-y:auto;padding-top:56px">
+  <h2 id="galTitle"></h2>
+  <div class="list" id="galList" style="max-height:none"></div>
+  <button class="btn ghost" id="bGalBack">← Kampanya</button>
 </div>
 
 <!-- MAĞAZA -->
@@ -394,7 +453,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -410,6 +469,9 @@ const SKINS = [
   { id:'pembe',  name:'Şeker',      color:'#ff7ad9', price:600  },
   { id:'lav',    name:'Lav',        color:'lava',    price:1200 },
   { id:'gokk',   name:'Gökkuşağı',  color:'rainbow', price:1500 },
+  { id:'g1', name:'💙 Mavi Yıldız', color:'#4da6ff', price:0, vipOnly:true, camp:true },
+  { id:'g2', name:'❤️ Kızıl Yıldız', color:'#ff4d4d', price:0, vipOnly:true, camp:true },
+  { id:'g3', name:'💜 Mor Yıldız', color:'#b04dff', price:0, vipOnly:true, camp:true },
   { id:'zincir', name:'⛓️ Zincir',  color:'#5af0e0', price:0, vipOnly:true, chain:true },
   { id:'vip',    name:'👑 VIP',     color:'vipgold', price:0, vipOnly:true },
 ];
@@ -550,6 +612,10 @@ const ACHS = [
   { id:'boss_king',  icon:'👑', name:'Kral Avcısı',         desc:'Meteor Kralı\'nı yen',     ok:s => (s.boss_king||0) >= 1 },
   { id:'boss_octo',  icon:'🐙', name:'Ahtapot Terbiyecisi', desc:'Uzay Ahtapotu\'nu yen',    ok:s => (s.boss_octo||0) >= 1 },
   { id:'boss_robot', icon:'🤖', name:'Robot Avcısı',        desc:'Robot Gemi\'yi yen',       ok:s => (s.boss_robot||0) >= 1 },
+  { id:'gal1', icon:'💙', name:'Mavi Galaksi',  desc:'Kampanyada Mavi Galaksi\'yi bitir',  ok:s => (s.galaxy_0||0) >= 1 },
+  { id:'gal2', icon:'❤️', name:'Kızıl Galaksi', desc:'Kampanyada Kızıl Galaksi\'yi bitir', ok:s => (s.galaxy_1||0) >= 1 },
+  { id:'gal3', icon:'💜', name:'Mor Galaksi',   desc:'Kampanyada Mor Galaksi\'yi bitir',   ok:s => (s.galaxy_2||0) >= 1 },
+  { id:'perfect3', icon:'🌟', name:'Kusursuz Pilot', desc:'10 bölümü 3 yıldızla bitir', ok:() => Object.values(save.camp.stars).filter(v => v === 3).length >= 10 },
   { id:'modes',  icon:'🧭', name:'Kaşif',           desc:'Her modu en az bir kez oyna',  ok:s => s.mode_normal && s.mode_daily && s.mode_zen && s.mode_turbo },
 ];
 function checkAch(){
@@ -586,6 +652,7 @@ function renderStats(){
     ['🪙', 'Toplanan altın', st.coins || 0],
     ['🎁', 'Toplanan güçlendirme', st.powers || 0],
     ['👾', 'Yenilen boss', st.bosses || 0],
+    ['🗺️', 'Kampanya', `${Object.keys(save.camp.stars).length} bölüm · ${campStars()} ⭐ · ${Object.values(save.camp.stars).filter(v => v === 3).length} kusursuz`],
     ['🏅', 'Başarımlar', `${save.ach.length} / ${ACHS.length}`],
   ];
   $('statList').innerHTML = rows.map(r => `<div class="card"><div class="ic">${r[0]}</div><div class="tx"><b>${r[1]}</b></div><b>${r[2]}</b></div>`).join('');
@@ -712,7 +779,7 @@ const Music = {
     o.connect(g).connect(this.gain); o.start(t); o.stop(t + dur + 0.02);
   },
   play(step, t, spb){
-    const bar = Math.floor(step/8) % 4, root = 220 * Math.pow(2, this.ROOTS[bar]/12);
+    const bar = Math.floor(step/8) % 4, root = 220 * Math.pow(2, (this.ROOTS[bar] + (G && G.camp ? (this.tr || 0) : 0))/12);
     const i = step % 8;
     if(i === 0 || i === 3 || i === 6) this.note(root/2, t, spb*2.5, 'triangle', .09);       // bas
     const pat = [0,2,4,2,3,1,4,2];                                                           // arpej
@@ -1033,8 +1100,9 @@ function startGame(){
   rand  = mode === 'daily' ? seededRand(hashStr('yorunge-' + todayStr())) : Math.random;
   rand2 = mode === 'daily' ? seededRand(hashStr('gunes-' + todayStr())) : Math.random;
   newGame(); G.mode = mode; G.shield = upg('shield') > 0;
-  if(PLAY_CTX){ if(PLAY_CTX.card) G.card = PLAY_CTX.card; if(PLAY_CTX.tourney) G.tourney = true; PLAY_CTX = null; }
-  if(wk('shield')) G.shield = true;
+  if(PLAY_CTX){ if(PLAY_CTX.card) G.card = PLAY_CTX.card; if(PLAY_CTX.tourney) G.tourney = true; if(PLAY_CTX.camp){ G.camp = PLAY_CTX.camp; G.mode = 'camp'; } PLAY_CTX = null; }
+  if(G.camp) campSetup();
+  if(wk('shield') && !G.camp) G.shield = true;
   if(wk('mini')) G.mini = 8;
   if(G.card && G.card.id === 'noshield') G.shield = false;
   if(G.card && G.card.id === 'three') G.three = true; hideAll(); floaters = [];
@@ -1042,7 +1110,7 @@ function startGame(){
   state = 'play'; Platform.gameplayStart();
   updateHud();
   beep(520,.12,'triangle',.1,780);
-  if(!save.tutDone && mode === 'normal') startTutorial();
+  if(!save.tutDone && mode === 'normal' && !G.camp && !G.card && !G.tourney) startTutorial();
 }
 
 // ---------- ÖĞRETİCİ ----------
@@ -1189,7 +1257,7 @@ function pickPattern(){
 function spawnAhead(){
   if(G.practice || G.boss) return;
   while(G.nextT < G.theta + Math.PI*1.5){
-    const pat = G.three && rand() < .25 ? 'wall' : pickPattern();
+    const pat = G.three && rand() < .25 ? 'wall' : G.camp ? campPattern() : pickPattern();
     if(pat === 'wall'){
       // DUVAR (3 yörünge): iki yörüngede meteor, birinde boşluk
       G.nextT += 0.55;   // iki yörünge birden geçilebilsin diye ek boşluk
@@ -1302,7 +1370,7 @@ const EVENTS = {
 function updateEvent(dt){
   if(G.mode === 'zen' && !G.ev) { /* zen'de de olaylar olur */ }
   if(!G.ev){
-    if(G.level < 3 || G.flare || G.boss) return;
+    if(G.level < 3 || G.flare || G.boss || G.camp) return;
     G.eventCD = (G.eventCD ?? 20) - dt;
     if(G.eventCD > 0) return;
     const keys = Object.keys(EVENTS).filter(k => !EVENTS[k].three || G.three);
@@ -1361,7 +1429,7 @@ function clearSafeRing(){
 }
 function updateFlare(dt){
   if(!G.flare){
-    if(G.level >= 5 && !G.boss){ G.flareCD -= dt; if(G.flareCD <= 0) startFlare(); }
+    if((G.camp ? GALAXIES[G.camp.g].flare : G.level >= 5) && !G.boss){ G.flareCD -= dt; if(G.flareCD <= 0) startFlare(); }
     return;
   }
   const f = G.flare; f.t -= dt; clearSafeRing();
@@ -1375,6 +1443,11 @@ function updateFlare(dt){
 // Çarpma: kalkan varsa kırılır, yoksa ölüm. Öldüyse true döner.
 function hurt(x, y, o){
   const p = playerPos();
+  if(G.camp) G.campHits++;
+  if(G.camp && G.lives > 1 && !(G.shield && !(o && o.pierce))){
+    G.lives--; G.inv = 1.2; shake = 10; if(o){ o.dead = true; shatter(x, y, o); }
+    floatText(p.x, p.y - 26, `❤️ ${G.lives} can kaldı`, '#ff5a7a', 18); beep(300,.25,'square',.1,150); return false;
+  }
   if(G.shield && !(o && o.pierce)){
     G.shield = false; G.inv = 0.8; shake = 10;
     if(o){ o.dead = true; shatter(x, y, o); }
@@ -1391,7 +1464,7 @@ function hurt(x, y, o){
     return false;
   }
   // SON ŞANS: günde bir kez ölüm yerine yavaş çekim ve kurtuluş
-  if(save.lastChanceDay !== todayStr() && G.mode !== 'daily'){
+  if(save.lastChanceDay !== todayStr() && G.mode !== 'daily' && !G.camp){
     save.lastChanceDay = todayStr(); persist();
     G.inv = 1.3; timeScale = 0.2; shake = 10; if(o){ o.dead = true; shatter(x, y, o); }
     floatText(p.x, p.y - 30, '🍀 SON ŞANS!', '#3dffa0', 24); toast('🍀 Son şans! (günde bir kez)'); beep(523,.4,'sine',.1,1046);
@@ -1418,7 +1491,7 @@ const WEEKLY = [
 ];
 const WEEK_TARGET = 800, WEEK_GAMES = 5;
 const weekly = () => WEEKLY[weekNum() % WEEKLY.length];
-const wk = id => G && G.mode !== 'daily' && weekly().id === id;
+const wk = id => G && G.mode !== 'daily' && G.mode !== 'camp' && weekly().id === id;
 function weekData(){ if(save.week.n !== weekNum()) save.week = { n: weekNum(), best:0, games:0, rewarded:false, gamesRewarded:false }; return save.week; }
 function weekAfterGame(){
   if(G.mode === 'daily' || G.practice) return;
@@ -1570,6 +1643,214 @@ function renderEvents(){
   $('bTour').onclick = () => { if(!save.tour) startTour(); else { renderTour(); hideScreen('events'); showScreen('tourScr'); } };
 }
 
+// ======================================================================
+// KAMPANYA MODU: 3 galakside 30 bölüm + gizli galaksi (5 bölüm)
+// ======================================================================
+const GALAXIES = [
+  { name:'💙 Mavi Galaksi',   hue:210, planet:'rocky', ease:.85, tr:0,  rocket:'g1', theme:'earth', rules:['single','belt','zigzag'] },
+  { name:'❤️ Kızıl Galaksi',  hue:12,  planet:'lava',  ease:1.0, tr:3,  rocket:'g2', theme:'gold',  rules:['single','belt','zigzag','wander','sat','ice','mine'], flare:true },
+  { name:'💜 Mor Galaksi',    hue:280, planet:'gas',   ease:1.1, tr:-2, rocket:'g3', theme:'disco', rules:['single','belt','zigzag','wander','sat','mine','fence','hole','twin','pierce'], flare:true },
+  { name:'✨ Gizli Galaksi',  hue:45,  planet:'ringed',ease:1.2, tr:5,  rocket:null, theme:null,   rules:['single','zigzag','wander','sat','mine','fence','hole','twin','pierce','laser','junk'], flare:true, secret:true },
+];
+const GOALS = {
+  pass:     { icon:'☄️', text:n => `${n} meteor geç` },
+  coins:    { icon:'🪙', text:n => `${n} altın topla` },
+  survive:  { icon:'⏱️', text:n => `${n} saniye dayan` },
+  combo:    { icon:'🔥', text:n => `x${n} kombo yap` },
+  flawless: { icon:'💎', text:n => `Hiç çarpmadan ${n} meteor geç` },
+};
+const STICKERS = ['🚀','🌙','⭐','☄️','🪐','🛰️','👽','🌍','🌞','🌌','🔥','💎','🌋','❄️','⚡','🎯','🛸','🌠','💫','🏆','🐙','🤖','👑','🌈','🍀','🎵','🧲','🛡️','👻','🎁','🦄','🐉','🌟','🧊','🗝️'];
+// Bölüm tablosu: her bölüm hep aynı (tohumlu) meteor dizilimiyle oynanır
+const LEVELS = [];
+(function buildLevels(){
+  const goalCycle = ['pass','coins','survive','pass','combo','pass','coins','flawless','survive','pass'];
+  for(let g=0; g<4; g++){
+    const count = g === 3 ? 5 : 10;
+    for(let n=0; n<count; n++){
+      const i = LEVELS.length, kind = goalCycle[n], k = g*0.35 + n*0.06;
+      const val = { pass: Math.round(25 + 25*k), coins: Math.round(12 + 14*k), survive: Math.round(25 + 18*k), combo: Math.min(8, 3 + Math.floor(k*2)), flawless: Math.round(15 + 12*k) }[kind];
+      const rule = (n === 4 && g >= 1) ? 'noshield' : (n === 8 && g >= 1) ? 'fast' : null;
+      LEVELS.push({ i, g, n, kind, val, rule, boss: n === 9 && g < 3, seed: hashStr('bolum-' + i), est: Math.round(val*(kind === 'survive' ? 1 : kind === 'coins' ? 3 : 1.6)) });
+    }
+  }
+})();
+const lvlName = L => `${L.g === 3 ? 'G' : L.g + 1}-${L.n + 1}`;
+const campStars = () => Object.values(save.camp.stars).reduce((a,b) => a + b, 0);
+const secretOpen = () => campStars() >= 75;
+const lvlUnlocked = L => L.i === 0 || (L.g === 3 ? secretOpen() && (L.n === 0 || save.camp.stars[L.i-1]) : !!save.camp.stars[L.i-1]);
+const DIFFS = { easy:{ name:'🙂 Kolay', lives:3, speed:.9, coin:1 }, normal:{ name:'😐 Normal', lives:1, speed:1, coin:1.5 }, hard:{ name:'😈 Zor', lives:1, speed:1.15, coin:2 } };
+
+// ---- karakterler ve hikâye
+const CHARS = {
+  yildiz: { pic:'👩‍🚀', name:'Astronot Yıldız', desc:'Kayıp gezegeni Mavi Nokta\'yı arayan cesur pilot.', tone:[660,880] },
+  bip:    { pic:'🤖', name:'Robot Bip',        desc:'Yıldız\'ın yardımcısı. İpucu vermeyi çok sever.', tone:[1200,1500,1200] },
+  kaptan: { pic:'🏴‍☠️', name:'Kaptan Kara Kuyruk', desc:'Meteorları gönderen uzay korsanı.', tone:[180,140] },
+  zipzip: { pic:'👽', name:'Zıpzıp',          desc:'Güçlendirmeler getiren sevimli uzaylı.', tone:[900,600,1100] },
+};
+const STORY = {
+  intro: [['yildiz','Ev gezegenim Mavi Nokta kayboldu! Bir meteor fırtınası onu galaksilerin arasına savurdu.'],
+          ['bip','Bip bip! Ben Bip. Yörünge değiştirerek meteorlardan kaçarsak onu bulabiliriz!'],
+          ['kaptan','Ha ha! Meteorlarım seni durduracak, küçük astronot!']],
+  g0:    [['zipzip','Merhaba! Ben Zıpzıp. Kızıl Galaksi\'de güneş patlamalarına dikkat et!'], ['yildiz','Mavi Nokta\'nın izini buldum, devam!']],
+  g1:    [['kaptan','Mor Galaksi benim kalem! Kara deliklerim seni yutacak!'], ['bip','Çitleri görünce 🦘 ile zıpla. Bip!']],
+  g2:    [['yildiz','İşte orada… MAVİ NOKTA! Evime döndüm!'], ['kaptan','Bu sefer kazandın… Ama gizli galakside görüşürüz!'], ['bip','75 yıldız toplarsan gizli galaksi açılır. Bip bip!']],
+  g3:    [['zipzip','Gizli galaksiyi de bitirdin! Sen gerçek bir yörünge ustasısın! 🏆']],
+};
+let storyQ = [], storyDone = null;
+function playStory(key, then){
+  storyQ = STORY[key].slice(); storyDone = then || null;
+  if(!save.camp.seenStory.includes(key)){ save.camp.seenStory.push(key); persist(); }
+  hideAll(); nextStory();
+}
+function nextStory(){
+  const s = storyQ.shift();
+  if(!s){ hideScreen('story'); const f = storyDone; storyDone = null; if(f) f(); return; }
+  const c = CHARS[s[0]]; if(!save.camp.met.includes(s[0])){ save.camp.met.push(s[0]); persist(); }
+  $('stPic').textContent = c.pic; $('stWho').textContent = c.name; $('stText').textContent = s[1];
+  c.tone.forEach((f,i) => setTimeout(() => beep(f,.07,'square',.05), i*80));
+  showScreen('story');
+}
+
+// ---- harita
+function renderCamp(){
+  const c = save.camp, total = campStars();
+  $('campStars').textContent = total; $('campMax').textContent = secretOpen() ? 105 : 90;
+  $('campDone').textContent = Object.keys(c.stars).length;
+  $('campDiff').innerHTML = Object.entries(DIFFS).map(([k,d]) => `<button class="mode${c.diff === k ? ' sel' : ''}" data-diff="${k}">${d.name}${k === 'hard' ? ' (x2 🪙)' : k === 'normal' ? ' (x1.5 🪙)' : ''}</button>`).join('');
+  $('campDiff').querySelectorAll('[data-diff]').forEach(b => b.onclick = () => { c.diff = b.dataset.diff; persist(); renderCamp(); });
+  $('campChests').innerHTML = [10,20,30,60,90].map(n => `<button class="mode" data-chest="${n}" ${total < n || c.chests.includes(n) ? 'disabled' : ''}>${c.chests.includes(n) ? '✅' : total >= n ? '🎁' : '🔒'} ${n}⭐</button>`).join('');
+  $('campChests').querySelectorAll('[data-chest]').forEach(b => b.onclick = () => openStarChest(+b.dataset.chest));
+  $('bNG').hidden = Object.keys(c.stars).filter(k => +k < 30).length < 30;
+  $('bNG').textContent = c.ng ? '➕ Yeni Oyun+: AÇIK' : '➕ Yeni Oyun+';
+  let html = '', cur = nextLevel();
+  for(const L of LEVELS){
+    if(L.g === 3 && !secretOpen()){ if(L.n === 0) html += `<div class="galaxy">✨ Gizli Galaksi 🔒 (75 ⭐ gerekli)</div>`; continue; }
+    if(L.n === 0) html += `<div class="galaxy">${GALAXIES[L.g].name}</div>`;
+    const st = c.stars[L.i] || 0, open = lvlUnlocked(L), G0 = GOALS[L.kind];
+    const side = L.n % 2 ? 'margin-left:auto' : '';
+    html += `<button class="node${open ? '' : ' lock'}${L === cur ? ' cur' : ''}" style="${side}" data-lvl="${L.i}">
+      <span class="pl">${L === cur ? '🚀' : open ? (L.boss ? '👾' : '🪐') : '🔒'}</span>
+      <span><b>${lvlName(L)}</b> ${G0.icon} <small>${G0.text(L.val)}</small><br>${'⭐'.repeat(st)}${'☆'.repeat(3-st)}${c.hard[L.i] ? ' 😈' : ''}${L.rule ? ' · 📜' : ''}</span></button>`;
+  }
+  $('campMap').innerHTML = html;
+  $('campMap').querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { const L = LEVELS[+b.dataset.lvl]; if(lvlUnlocked(L)) showLevel(L); });
+  setTimeout(() => { const e = $('campMap').querySelector('.cur'); if(e) e.scrollIntoView({ block:'center' }); }, 50);
+}
+function nextLevel(){ return LEVELS.find(L => lvlUnlocked(L) && !save.camp.stars[L.i]) || LEVELS[0]; }
+function openStarChest(n){
+  const c = save.camp; if(c.chests.includes(n) || campStars() < n) return;
+  c.chests.push(n); const coins = n*20, gems = n >= 30 ? 3 : 1;
+  save.coins += coins; addGems(gems, `${n} yıldız sandığı`, true); persist();
+  toast(`🎁 ${n} yıldız sandığı: +${coins} 🪙 +${gems} 💎`); confetti(); renderCamp();
+}
+let curLevel = null;
+function showLevel(L){
+  curLevel = L; const G0 = GOALS[L.kind], st = save.camp.stars[L.i] || 0, fails = save.camp.fails[L.i] || 0;
+  $('liIcon').textContent = L.boss ? '👾' : G0.icon; $('liTitle').textContent = `Bölüm ${lvlName(L)}`;
+  const tip = fails >= 3 ? `<span>💡 İpucu: ${['Son anda kaçınca kombo büyür.','Altınların olduğu yörünge genelde güvenlidir.','Kızaran yörüngeden uzak dur.','Uzun basma, zamanında dokun!'][fails % 4]}</span>` : '';
+  $('liBody').innerHTML = `<b>${G0.icon} Hedef: ${G0.text(L.val)}</b>
+    <span>⭐ Bitir · ⭐⭐ ${Math.round(L.val*1.0)}+ altın veya kombo · ⭐⭐⭐ hiç çarpmadan bitir</span>
+    ${L.rule ? `<span>📜 Kural: ${L.rule === 'noshield' ? 'Kalkansız' : '%30 hızlı'}</span>` : ''}${L.boss ? '<span>👾 Bölüm sonunda BOSS!</span>' : ''}
+    <span>⏱️ Tahmini süre: ~${L.est} sn · Zorluk: ${DIFFS[save.camp.diff].name}${save.camp.ng ? ' · ➕ Yeni Oyun+' : ''}</span>
+    <span>Yıldızlar: ${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</span>${tip}`;
+  hideScreen('camp'); showScreen('lvlInfo');
+}
+function playLevel(L, fromCp){
+  const m = save.mode; save.mode = 'normal'; PLAY_CTX = { camp: L }; startGame(); save.mode = m;
+  if(fromCp && save.camp.cp && save.camp.cp.i === L.i){ G.campProg = save.camp.cp.prog; G.coins = save.camp.cp.coins || 0; }
+}
+function campSetup(){
+  const L = G.camp, Gx = GALAXIES[L.g], D = DIFFS[save.camp.diff];
+  rand = seededRand(L.seed); rand2 = seededRand(L.seed + 7);
+  G.ease = Gx.ease * D.speed * (save.camp.ng ? 1.2 : 1) * (L.rule === 'fast' ? 1.3 : 1);
+  G.lives = D.lives; G.campHits = 0; G.campProg = 0; G.campT = 0;
+  if(L.rule === 'noshield') G.shield = false;
+  G.banner = { text:`Bölüm ${lvlName(L)}`, sub: GOALS[L.kind].icon + ' ' + GOALS[L.kind].text(L.val), t:2.5 };
+  Music.tr = Gx.tr;
+}
+const campPattern = () => {
+  let r = GALAXIES[G.camp.g].rules;
+  // normal moddaki adalet kuralları: patlama sırasında hareketliler yok, çitler arası zıplama beklemesi kadar boşluk
+  if(G.flare) r = r.filter(k => !['wander','sat','laser','twin','hole','fence','junk'].includes(k));
+  if(G.nextT - (G.lastFence || -99) < G.omega*2.6 + 1) r = r.filter(k => k !== 'fence');
+  return r[rand()*r.length | 0] || 'single';
+};
+function campValue(){
+  const L = G.camp;
+  return L.kind === 'pass' ? G.passed : L.kind === 'coins' ? G.coins : L.kind === 'survive' ? Math.floor(G.time)
+       : L.kind === 'combo' ? 1 + Math.min(G.bestStreak || 0, MAX_MULT-1) : (G.campHits ? 0 : G.passed);
+}
+function campUpdate(){
+  const L = G.camp; if(!L || G.campWon) return;
+  const v = Math.max(campValue(), G.campProg || 0);
+  // kontrol noktası: hedefin yarısı
+  if(!G.cpSaved && v >= L.val/2 && L.kind !== 'combo' && L.kind !== 'flawless'){ G.cpSaved = true; save.camp.cp = { i:L.i, prog: v, coins: G.coins }; persist(); floatText(CX, CY - R2 - 20, '🚩 Kontrol noktası!', '#3dffa0', 18); }
+  if(v >= L.val){
+    if(L.boss && !G.bossDone){ if(!G.boss && !G.bossStarted){ G.bossStarted = true; startBoss(); } return; }
+    campWin();
+  }
+}
+function campWin(){
+  const L = G.camp; G.campWon = true; state = 'over'; Platform.gameplayStop();
+  $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on');
+  const c = save.camp, D = DIFFS[c.diff];
+  let st = 1; if(G.coins >= L.val || (G.bestStreak || 0) >= 3) st++; if(!G.campHits) st++;
+  const key = c.ng ? 'ngStars' : 'stars', first = !c.stars[L.i];
+  const prev = c[key][L.i] || 0; if(st > prev) c[key][L.i] = st;
+  if(!c.ng && st > prev) c.stars[L.i] = st;
+  if(c.diff === 'hard') c.hard[L.i] = true;
+  c.cp = null; delete c.fails[L.i];
+  const coins = Math.round((30 + L.i*5) * D.coin * (c.ng ? 2 : 1)); save.coins += coins;   // toplanan altınlar zaten eklendi
+  let extra = '';
+  if(first){ const stk = STICKERS[L.i]; if(!c.stickers.includes(L.i)) c.stickers.push(L.i); extra += ` · Çıkartma: ${stk}`; }
+  // galaksi bitişi
+  const gx = GALAXIES[L.g], lastOfG = LEVELS.filter(x => x.g === L.g).pop();
+  if(first && L === lastOfG){
+    if(gx.rocket){ addOwn('owned', gx.rocket); extra += ' · 🚀 Galaksi roketi!'; }
+    if(gx.theme){ addOwn('ownedPlanets', gx.theme); extra += ' · 🪐 Yeni gezegen teması!'; }
+    track('galaxy_' + L.g, 1);
+  }
+  track('campStars', 0); track('camp_levels', first ? 1 : 0);
+  persist();
+  $('leTitle').textContent = `Bölüm ${lvlName(L)} tamam! 🎉`;
+  $('leStars').textContent = '⭐'.repeat(st) + '☆'.repeat(3-st);
+  $('leText').textContent = `+${coins + G.coins} 🪙${extra}`;
+  $('bLeNext').hidden = !LEVELS[L.i+1] || !lvlUnlocked(LEVELS[L.i+1]); $('bLeCp').hidden = true;
+  showScreen('lvlEnd'); confetti();
+  if(first && L === lastOfG){ const key2 = 'g' + L.g; setTimeout(() => playStory(key2, () => showScreen('lvlEnd')), 1200); }
+}
+function campFail(){
+  const L = G.camp, c = save.camp;
+  c.fails[L.i] = (c.fails[L.i] || 0) + 1; persist();
+  $('leTitle').textContent = `Bölüm ${lvlName(L)} başarısız 😢`;
+  $('leStars').textContent = '☆☆☆';
+  $('leText').textContent = `İlerleme: ${Math.max(campValue(), G.campProg||0)} / ${L.val}` + (c.fails[L.i] >= 3 ? ' · 💡 Bölüm bilgisinde ipucu var!' : '');
+  $('bLeNext').hidden = true; $('bLeCp').hidden = !(c.cp && c.cp.i === L.i);
+  $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on');
+  showScreen('lvlEnd');
+}
+function campCert(){
+  const cv2 = document.createElement('canvas'); cv2.width = 800; cv2.height = 560; const x = cv2.getContext('2d');
+  const g = x.createLinearGradient(0,0,800,560); g.addColorStop(0,'#0b1030'); g.addColorStop(1,'#3a1a5a'); x.fillStyle = g; x.fillRect(0,0,800,560);
+  x.strokeStyle = '#ffd34d'; x.lineWidth = 10; x.strokeRect(20,20,760,520);
+  x.textAlign = 'center'; x.fillStyle = '#ffd34d'; x.font = '900 48px system-ui'; x.fillText('🏆 SERTİFİKA 🏆', 400, 110);
+  x.fillStyle = '#fff'; x.font = '700 28px system-ui'; x.fillText('Yörünge Kaçışı kampanyasını bitirdi!', 400, 200);
+  x.font = '900 64px system-ui'; x.fillText(`⭐ ${campStars()}`, 400, 310);
+  x.font = '600 22px system-ui'; x.fillText(new Date().toLocaleDateString('tr-TR'), 400, 400); x.fillText(GAME_URL, 400, 470);
+  cv2.toBlob(async b => { const f = new File([b], 'sertifika.png', { type:'image/png' });
+    try{ if(navigator.canShare && navigator.canShare({ files:[f] })) await navigator.share({ files:[f], text:'Yörünge Kaçışı kampanyasını bitirdim! 🏆 ' + GAME_URL }); else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'sertifika.png'; a.click(); } }catch(e){} });
+}
+function renderGallery(kind){
+  $('galTitle').textContent = kind === 'chars' ? '👥 Karakterler' : `🏷️ Çıkartma Albümü (${save.camp.stickers.length}/${LEVELS.length})`;
+  if(kind === 'chars') $('galList').innerHTML = Object.entries(CHARS).map(([k,c]) => save.camp.met.includes(k)
+      ? `<div class="card"><div class="ic">${c.pic}</div><div class="tx"><b>${c.name}</b><span>${c.desc}</span></div></div>`
+      : `<div class="card lock"><div class="ic">❔</div><div class="tx"><b>???</b><span>Hikâyede tanışınca açılır</span></div></div>`).join('');
+  else $('galList').innerHTML = `<div class="cal" style="grid-template-columns:repeat(5,1fr)">${LEVELS.map(L => `<div class="day ${save.camp.stickers.includes(L.i) ? '' : 'done'}" style="font-size:24px">${save.camp.stickers.includes(L.i) ? STICKERS[L.i] : '❔'}<b style="font-size:10px">${lvlName(L)}</b></div>`).join('')}</div>
+     ${Object.keys(save.camp.stars).filter(k => +k < 30).length >= 30 ? '<button class="btn gold" id="bCert">📜 Sertifikanı paylaş</button>' : ''}`;
+  if($('bCert')) $('bCert').onclick = campCert;
+  hideScreen('camp'); showScreen('gallery');
+}
+
 // ---------- BOSS SAVAŞLARI ----------
 // Her 5 seviyede bir boss gelir. Boss gezegenin yerine geçer ve saldırır.
 // Yakın kaçış = 1 hasar, MÜKEMMEL = 2 hasar. 35 saniyede yenemezsen boss kaçar.
@@ -1598,6 +1879,7 @@ function bossDamage(n){
 }
 function endBoss(win){
   const b = G.boss, B = BOSSES[b.kind]; G.boss = null;
+  if(G.camp){ if(win){ G.bossDone = true; } else { G.bossStarted = false; } }
   G.objs = G.objs.filter(o => !(o.boss || o.type === 'arc'));
   G.nextT = G.theta + 2;
   if(win){
@@ -1746,7 +2028,7 @@ function levelUp(){
     G.banner = { text:'3. YÖRÜNGE!', sub: 'Sol yarı: içeri ⬇️   Sağ yarı: dışarı ⬆️', t:3.2 };
     G.nextT = G.theta + 2.6;
   }
-  if(G.level % (wk('boss') ? 3 : 5) === 0) startBoss();
+  if(!G.camp && G.level % (wk('boss') ? 3 : 5) === 0) startBoss();
   shake = 8; G.flash = 1; camPunch(1.12, CX, CY); vib([40,30,40,30,80]);
   beep(523,.12,'triangle',.12); setTimeout(()=>beep(659,.12,'triangle',.12),110); setTimeout(()=>beep(784,.25,'triangle',.12,1046),220);
   updateHud();
@@ -1941,7 +2223,7 @@ function update(dt){
   if(shake > 0) shake = Math.max(0, shake - dt*30);
 
   if(state === 'play'){
-    const ease = G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
+    const ease = G.camp ? G.ease : G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
     if(G.stop > 0) G.omega = 0.15;
     const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1) * (G.tut ? 0.6 : 1) * (wk('speed') ? 1.2 : 1) * (G.card && G.card.id === 'fast' ? 1.3 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
@@ -1965,6 +2247,7 @@ function update(dt){
     updateFlare(dt);
     updateEvent(dt);
     updateBoss(dt);
+    if(G.camp){ campUpdate(); if(state !== 'play') return; }
     if(updateArcs(dt)) return;
     if(state !== 'play') return;
     spawnAhead();
@@ -2050,7 +2333,7 @@ function update(dt){
   }
   else if(state === 'dying'){
     dieTimer -= dt;
-    if(dieTimer <= 0) showOver();
+    if(dieTimer <= 0){ if(G.camp) { state = 'over'; campFail(); } else showOver(); }
   }
 }
 
@@ -2181,7 +2464,7 @@ function draw(){
   ctx.save();
   const playing = G && state !== 'menu';
   const level = G ? G.level : 1;
-  const pl = planetOf(level);
+  const pl = G && G.camp && state !== 'menu' ? { type: GALAXIES[G.camp.g].planet, hue: GALAXIES[G.camp.g].hue } : planetOf(level);
   // arka plan rengini yumuşakça hedefe kaydır
   let dh = ((pl.hue - curHue + 540) % 360) - 180;
   curHue = (curHue + dh*0.03 + 360) % 360;
@@ -2458,6 +2741,10 @@ function drawHudCanvas(){
     ctx.fillText(`${E.name.split('!')[0]} · ${Math.ceil(G.ev.t)} sn`, CX, H - 82);
   }
   if(G.boss) drawBossHud();
+  if(G.camp){ const L = G.camp, v = Math.min(L.val, Math.max(campValue(), G.campProg || 0));
+    ctx.font = '800 14px system-ui, sans-serif'; ctx.fillStyle = '#c8f'; ctx.textAlign = 'center';
+    ctx.fillText(`${GOALS[L.kind].icon} ${GOALS[L.kind].text(L.val)} · ${v}/${L.val}${G.lives > 1 ? '  ' + '❤️'.repeat(G.lives) : ''}`, CX, H - 100);
+    ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.fillRect(CX-80, H-94, 160, 5); ctx.fillStyle = '#c8f'; ctx.fillRect(CX-80, H-94, 160*v/L.val, 5); }
   if(G.card){ ctx.font = '700 12px system-ui, sans-serif'; ctx.fillStyle = '#ffd34d'; ctx.textAlign = 'center';
     const st = cardStars(G.card, G.passed); ctx.fillText(`🃏 ${G.card.text} · ${G.passed}/${G.card.goal*(st >= 2 ? 2 : st >= 1 ? 1.5 : 1)} ${'⭐'.repeat(st)}`, CX, H - 100); }
   if(G.tourney && save.tour){ ctx.font = '700 12px system-ui, sans-serif'; ctx.fillStyle = '#7cf'; ctx.textAlign = 'center'; ctx.fillText(`🏆 Turnuva · Tur ${save.tour.round + 1}/3`, CX, H - 100); }
@@ -2793,7 +3080,7 @@ function renderItems(el, items, ownedKey, selKey, swatch){
 }
 function renderShop(){
   $('sCoins').textContent = save.coins; refreshGems();
-  renderItems($('shopList'), SKINS.filter(k => !k.vipOnly || (k.chain ? save.owned.includes('zincir') : save.vip)), 'owned', 'skin', s => {
+  renderItems($('shopList'), SKINS.filter(k => !k.vipOnly || ((k.chain || k.camp) ? save.owned.includes(k.id) : save.vip)), 'owned', 'skin', s => {
     const bg = s.color === 'rainbow' ? 'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)'
              : s.color === 'lava' ? 'radial-gradient(#ffd34d,#ff5a1f,#8a1500)' : s.color === 'vipgold' ? 'radial-gradient(#fff6c8,#ffd34d,#b88f15)' : s.color;
     return `<div class="sw" style="background:${bg}"></div>`;
@@ -2870,6 +3157,21 @@ $('bThanks').onclick = () => hideScreen('thanks');
 $('bStats').onclick = () => { hideScreen('ach'); renderStats(); showScreen('statsScr'); };
 $('bStatsBack').onclick = () => { hideScreen('statsScr'); renderAch(); showScreen('ach'); };
 $('bShare').onclick = shareScore;
+$('bCamp').onclick = () => { hideScreen('menu'); if(!save.camp.seenStory.includes('intro')) playStory('intro', () => { renderCamp(); showScreen('camp'); }); else { renderCamp(); showScreen('camp'); } };
+$('bCampGo').onclick = () => showLevel(nextLevel());
+$('bStory').onclick = () => { const keys = ['intro','g0','g1','g2','g3'].filter(k => save.camp.seenStory.includes(k)); storyQ = keys.flatMap(k => STORY[k]); storyDone = () => { renderCamp(); showScreen('camp'); }; hideAll(); nextStory(); };
+$('bChars').onclick = () => renderGallery('chars');
+$('bAlbum').onclick = () => renderGallery('album');
+$('bGalBack').onclick = () => { hideScreen('gallery'); renderCamp(); showScreen('camp'); };
+$('bNG').onclick = () => { save.camp.ng = !save.camp.ng; persist(); renderCamp(); };
+$('bLvlPlay').onclick = () => { hideScreen('lvlInfo'); playLevel(curLevel); };
+$('bLvlBack').onclick = () => { hideScreen('lvlInfo'); renderCamp(); showScreen('camp'); };
+$('bLeNext').onclick = () => { hideScreen('lvlEnd'); showLevel(LEVELS[curLevel.i + 1]); };
+$('bLeRetry').onclick = () => { hideScreen('lvlEnd'); playLevel(curLevel); };
+$('bLeCp').onclick = () => { hideScreen('lvlEnd'); playLevel(curLevel, true); };
+$('bLeMap').onclick = () => { hideScreen('lvlEnd'); G = null; state = 'menu'; renderCamp(); showScreen('camp'); };
+$('bStNext').onclick = nextStory;
+$('bStSkip').onclick = () => { storyQ = []; nextStory(); };
 $('bEvents').onclick = () => { hideScreen('menu'); renderEvents(); showScreen('events'); };
 $('eventBanner').onclick = () => $('bEvents').click();
 $('bTourNext').onclick = () => tourNext();

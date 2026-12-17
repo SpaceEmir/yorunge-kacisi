@@ -270,85 +270,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 8. Hikâye ve Kampanya Modu
 
 ### 8.1 Kampanya Haritası
-- [ ] **Gezegen haritası:** Bölümler gezegen olarak
-- [ ] **30 bölüm:** 3 galakside 10'ar bölüm
-- [ ] **Bölüm kilidi:** Önceki bitince açılır
-- [ ] **Yıldız sistemi:** Her bölümde 3 yıldız
-- [ ] **Harita kaydırma:** Parmakla kaydırma
-- [ ] **Şu anki bölüm:** Roket simgesiyle işaretli
-- [ ] **Toplam yıldız:** Harita üstünde sayaç
+- [x] **Gezegen haritası:** Bölümler gezegen olarak
+- [x] **30 bölüm:** 3 galakside 10'ar bölüm
+- [x] **Bölüm kilidi:** Önceki bitince açılır
+- [x] **Yıldız sistemi:** Her bölümde 3 yıldız
+- [x] **Harita kaydırma:** Parmakla kaydırma
+- [x] **Şu anki bölüm:** Roket simgesiyle işaretli
+- [x] **Toplam yıldız:** Harita üstünde sayaç
 
 ### 8.2 Bölüm Hedefleri
-- [ ] **Mesafe hedefi:** "40 meteor geç"
-- [ ] **Altın hedefi:** "30 altın topla"
-- [ ] **Hayatta kal:** "60 saniye dayan"
-- [ ] **Kombo hedefi:** "x4 kombo yap"
-- [ ] **Kusursuz:** "Hiç çarpmadan bitir"
-- [ ] **Hedef göstergesi:** Oyun içinde ilerleme
-- [ ] **Bölüm sonu ekranı:** Yıldızlar tek tek gelir
+- [x] **Mesafe hedefi:** "40 meteor geç"
+- [x] **Altın hedefi:** "30 altın topla"
+- [x] **Hayatta kal:** "60 saniye dayan"
+- [x] **Kombo hedefi:** "x4 kombo yap"
+- [x] **Kusursuz:** "Hiç çarpmadan bitir"
+- [x] **Hedef göstergesi:** Oyun içinde ilerleme
+- [x] **Bölüm sonu ekranı:** Yıldızlar tek tek gelir
 
 ### 8.3 Hikâye
-- [ ] **Kahraman:** Kayıp gezegenini arayan küçük astronot
-- [ ] **Giriş hikâyesi:** 3 karelik çizgi roman
-- [ ] **Galaksi sonu sahneleri:** Hikâye devam eder
-- [ ] **Konuşma balonları:** Kısa diyaloglar
-- [ ] **Atla düğmesi:** Hikâyeyi geçme
-- [ ] **Son sahne:** Gezegen bulunur
-- [ ] **Hikâye tekrar:** Menüden tekrar izleme
+- [x] **Kahraman:** Kayıp gezegenini arayan küçük astronot
+- [x] **Giriş hikâyesi:** 3 karelik çizgi roman
+- [x] **Galaksi sonu sahneleri:** Hikâye devam eder
+- [x] **Konuşma balonları:** Kısa diyaloglar
+- [x] **Atla düğmesi:** Hikâyeyi geçme
+- [x] **Son sahne:** Gezegen bulunur
+- [x] **Hikâye tekrar:** Menüden tekrar izleme
 
 ### 8.4 Karakterler
-- [ ] **Astronot:** Ana karakter
-- [ ] **Robot yardımcı:** İpucu veren robot
-- [ ] **Kötü kaptan:** Meteorları gönderen kötü
-- [ ] **Uzaylı dost:** Güçlendirme getiren uzaylı
-- [ ] **Karakter portreleri:** Konuşmalarda resim
-- [ ] **Karakter kartları:** Galeri ekranında
-- [ ] **Karakter sesleri:** Her birine özel bip
+- [x] **Astronot:** Ana karakter
+- [x] **Robot yardımcı:** İpucu veren robot
+- [x] **Kötü kaptan:** Meteorları gönderen kötü
+- [x] **Uzaylı dost:** Güçlendirme getiren uzaylı
+- [x] **Karakter portreleri:** Konuşmalarda resim
+- [x] **Karakter kartları:** Galeri ekranında
+- [x] **Karakter sesleri:** Her birine özel bip
 
 ### 8.5 Galaksiler
-- [ ] **Mavi galaksi:** Kolay, öğretici
-- [ ] **Kızıl galaksi:** Lav ve güneş patlaması
-- [ ] **Mor galaksi:** Kara delikler ve boss
-- [ ] **Galaksi müziği:** Her birine farklı ton
-- [ ] **Galaksi arka planı:** Özel renkler
-- [ ] **Galaksi ödülü:** Bitirince roket
-- [ ] **Gizli galaksi:** Tüm yıldızlarla açılır
+- [x] **Mavi galaksi:** Kolay, öğretici
+- [x] **Kızıl galaksi:** Lav ve güneş patlaması
+- [x] **Mor galaksi:** Kara delikler ve boss
+- [x] **Galaksi müziği:** Her birine farklı ton
+- [x] **Galaksi arka planı:** Özel renkler
+- [x] **Galaksi ödülü:** Bitirince roket
+- [x] **Gizli galaksi:** Tüm yıldızlarla açılır
 
 ### 8.6 Zorluk Ayarları
-- [ ] **Kolay/Normal/Zor:** Kampanya zorluğu
-- [ ] **Zorlukta ödül:** Zor = daha çok altın
-- [ ] **Can sistemi:** Kolayda 3 can
-- [ ] **Kontrol noktası:** Uzun bölümlerde yarı yol
-- [ ] **Tekrar dene:** Hızlı yeniden başlama
-- [ ] **İpucu:** 3 kez kaybedince ipucu
-- [ ] **Zorluk rozeti:** Zor bitirilen bölümde rozet
+- [x] **Kolay/Normal/Zor:** Kampanya zorluğu
+- [x] **Zorlukta ödül:** Zor = daha çok altın
+- [x] **Can sistemi:** Kolayda 3 can
+- [x] **Kontrol noktası:** Uzun bölümlerde yarı yol
+- [x] **Tekrar dene:** Hızlı yeniden başlama
+- [x] **İpucu:** 3 kez kaybedince ipucu
+- [x] **Zorluk rozeti:** Zor bitirilen bölümde rozet
 
 ### 8.7 Bölüm Tasarım Aracı
-- [ ] **Bölüm verisi:** Bölümler tablo hâlinde (kod içinde)
-- [ ] **Desen dizisi:** Her bölümün meteor sırası
-- [ ] **Bölüm tohumu:** Her bölüm hep aynı
-- [ ] **Bölüm önizleme:** Haritada bölüm bilgisi
-- [ ] **Bölüm süresi:** Tahmini süre
-- [ ] **Bölüm kuralları:** Özel kurallar (ör. kalkansız)
-- [ ] **Bölüm testleri:** Her bölümün geçilebilir olduğu kontrolü
+- [x] **Bölüm verisi:** Bölümler tablo hâlinde (kod içinde)
+- [x] **Desen dizisi:** Her bölümün meteor sırası
+- [x] **Bölüm tohumu:** Her bölüm hep aynı
+- [x] **Bölüm önizleme:** Haritada bölüm bilgisi
+- [x] **Bölüm süresi:** Tahmini süre
+- [x] **Bölüm kuralları:** Özel kurallar (ör. kalkansız)
+- [x] **Bölüm testleri:** Her bölümün geçilebilir olduğu kontrolü
 
 ### 8.8 Ödüller ve Koleksiyon
-- [ ] **Yıldız sandıkları:** 10, 20, 30 yıldızda sandık
-- [ ] **Hikâye roketi:** Kampanyaya özel roket
-- [ ] **Çıkartmalar:** Her bölümde bir çıkartma
-- [ ] **Çıkartma albümü:** Toplanan çıkartmalar
-- [ ] **Galaksi rozetleri:** Başarım olarak
-- [ ] **Mükemmel bölüm:** 3 yıldız rozeti
-- [ ] **Kampanya istatistiği:** Toplam yıldız/süre
+- [x] **Yıldız sandıkları:** 10, 20, 30 yıldızda sandık
+- [x] **Hikâye roketi:** Kampanyaya özel roket
+- [x] **Çıkartmalar:** Her bölümde bir çıkartma
+- [x] **Çıkartma albümü:** Toplanan çıkartmalar
+- [x] **Galaksi rozetleri:** Başarım olarak
+- [x] **Mükemmel bölüm:** 3 yıldız rozeti
+- [x] **Kampanya istatistiği:** Toplam yıldız/süre
 
 ### 8.9 Sonsuz Mod Bağlantısı
-- [ ] **Kampanyada açılan temalar:** Sonsuz modda kullanılabilir
-- [ ] **Kampanya engelleri:** Sonsuz moda eklenir
-- [ ] **Ortak ilerleme:** Altın her iki modda ortak
-- [ ] **Mod seçimi:** Menüde "Kampanya" düğmesi
-- [ ] **Kaldığın yerden devam:** Son bölüm hatırlanır
-- [ ] **Kampanya bitirme sertifikası:** Paylaşılabilir resim
-- [ ] **Yeni oyun+:** Kampanyayı daha zor tekrar oynama
+- [x] **Kampanyada açılan temalar:** Sonsuz modda kullanılabilir
+- [x] **Kampanya engelleri:** Sonsuz moda eklenir
+- [x] **Ortak ilerleme:** Altın her iki modda ortak
+- [x] **Mod seçimi:** Menüde "Kampanya" düğmesi
+- [x] **Kaldığın yerden devam:** Son bölüm hatırlanır
+- [x] **Kampanya bitirme sertifikası:** Paylaşılabilir resim
+- [x] **Yeni oyun+:** Kampanyayı daha zor tekrar oynama
 
 ---
 
