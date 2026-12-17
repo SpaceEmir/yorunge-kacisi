@@ -12,9 +12,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Güneş patlaması:** Bir yörünge önce kırmızı yanıp söner, sonra kısa bir süre tehlikeli olur; diğer yörüngeye geçmen gerekir (Seviye 5'ten itibaren)
 
 ### 1.2 Yeni Güçlendirmeler
-- [ ] **Çift altın:** 10 saniye boyunca toplanan her altın 2 sayılır
-- [ ] **Hayalet:** 5 saniye boyunca meteorların içinden geçebilirsin
-- [ ] **Mini roket:** 6 saniye boyunca roket küçülür, meteorlara çarpmak zorlaşır
+- [x] **Çift altın:** 10 saniye boyunca toplanan her altın 2 sayılır
+- [x] **Hayalet:** 5 saniye boyunca meteorların içinden geçebilirsin
+- [x] **Mini roket:** 6 saniye boyunca roket küçülür, meteorlara çarpmak zorlaşır
 
 ### 1.3 Kombo ve Puanlama
 - [ ] **Mükemmel kaçış:** Çok son anda kaçarsan "MÜKEMMEL!" yazar ve +5 bonus puan kazanırsın

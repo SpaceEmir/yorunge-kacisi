@@ -24,7 +24,7 @@ h2{font-size:28px}
 .stats{display:flex;gap:18px;font-size:16px;font-weight:600;flex-wrap:wrap;justify-content:center}
 .big{font-size:72px;font-weight:800;line-height:1}
 .tag{font-size:13px;opacity:.6;letter-spacing:2px;text-transform:uppercase}
-.legend{display:flex;gap:14px;font-size:13px;opacity:.8}
+.legend{display:flex;gap:6px 12px;font-size:13px;opacity:.8;flex-wrap:wrap;justify-content:center;max-width:330px}
 #hud{position:fixed;top:0;left:0;right:0;height:70px;pointer-events:none;display:none}
 #hud.on{display:block}
 #hudCoins{position:absolute;left:16px;top:16px;font-weight:700;font-size:20px}
@@ -52,7 +52,7 @@ h2{font-size:28px}
   <h1>Yörünge<br>Kaçışı</h1>
   <p class="sub">Dokunarak iç ve dış yörünge arasında geç, meteorlardan kaç, altınları topla!</p>
   <p class="tip">💡 Meteordan <b>son anda</b> kaçarsan KOMBO yaparsın ve puanın katlanır!</p>
-  <div class="legend"><span>🛡️ Kalkan</span><span>🧲 Mıknatıs</span><span>⏳ Yavaş zaman</span></div>
+  <div class="legend"><span>🛡️ Kalkan</span><span>🧲 Mıknatıs</span><span>⏳ Yavaş</span><span>💰 2x</span><span>👻 Hayalet</span><span>🔹 Mini</span></div>
   <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span></div>
   <button class="btn" id="bPlay">▶ OYNA</button>
   <button class="btn ghost" id="bShop">🚀 Roketler</button>
@@ -147,8 +147,11 @@ const POWERS = {
   shield: { icon:'🛡️', color:'#5ad1ff', name:'KALKAN!'       },
   magnet: { icon:'🧲', color:'#ff5a8a', name:'MIKNATIS!'     },
   slow:   { icon:'⏳', color:'#b98cff', name:'YAVAŞ ZAMAN!'  },
+  dbl:    { icon:'💰', color:'#ffd34d', name:'ÇİFT ALTIN!'   },
+  ghost:  { icon:'👻', color:'#e8f0ff', name:'HAYALET!'      },
+  mini:   { icon:'🔹', color:'#3dffa0', name:'MİNİ ROKET!'   },
 };
-const MAGNET_TIME = 8, SLOW_TIME = 5;
+const MAGNET_TIME = 8, SLOW_TIME = 5, DBL_TIME = 10, GHOST_TIME = 5, MINI_TIME = 6;
 
 // ---------- SES ----------
 let AC = null;
@@ -194,7 +197,7 @@ addEventListener('resize', resize);
 resize();
 
 const ringR   = i => i===0 ? R1 : R2;
-const playerR = () => PR*0.24;
+const playerR = () => PR*0.24*(G && G.mini > 0 && state !== 'menu' ? 0.55 : 1);
 const coinR   = () => PR*0.17;
 const powR    = () => PR*0.24;
 const rockR   = o => PR*0.27*o.size;
@@ -223,7 +226,7 @@ function newGame(){
     streak:0, comboT:0, nears:0, level:1,
     shield:false, magnet:0, slow:0, sinceP:0,
     switchTh:-99, switchFrom:1, flash:0, banner:null,
-    time:0, flare:null, flareCD:4
+    time:0, flare:null, flareCD:4, dbl:0, ghost:0, mini:0
   };
 }
 const angOf = th => G.flipAng + G.dir*(th - G.flipTh);
@@ -271,7 +274,7 @@ function spawnAhead(){
       G.nextT += gap();
     } else if(G.level >= 3 && r < 0.24 && !G.flare){
       // GEZGİN METEOR: iki yörünge arasında gidip gelir
-      addRock(G.nextT, -1, { wander:true, ph:Math.random()*6, ws:1.4+Math.random()*.8, rp:.5 });
+      addRock(G.nextT, -1, { wander:true, size:.85, ph:Math.random()*6, ws:1.3+Math.random()*.7, rp:.5 });
       G.nextT += gap() + 0.3;
     } else if(G.level >= 2 && r < 0.40){
       // ZİKZAK: sırayla iki yörüngede meteorlar
@@ -458,6 +461,9 @@ function takePower(o, x, y){
   if(o.kind === 'shield') G.shield = true;
   if(o.kind === 'magnet') G.magnet = MAGNET_TIME;
   if(o.kind === 'slow')   G.slow = SLOW_TIME;
+  if(o.kind === 'dbl')    G.dbl = DBL_TIME;
+  if(o.kind === 'ghost')  G.ghost = GHOST_TIME;
+  if(o.kind === 'mini')   G.mini = MINI_TIME;
   burst(x, y, P.color, 18, 160);
   floatText(x, y - 20, P.name, P.color, 20);
   beep(600,.25,'triangle',.12,1200);
@@ -477,6 +483,9 @@ function update(dt){
     if(G.inv > 0) G.inv -= dt;
     if(G.slow > 0) G.slow -= dt;
     if(G.magnet > 0) G.magnet -= dt;
+    if(G.dbl > 0) G.dbl -= dt;
+    if(G.ghost > 0) G.ghost -= dt;
+    if(G.mini > 0) G.mini -= dt;
     if(G.flash > 0) G.flash = Math.max(0, G.flash - dt*3);
     if(G.banner && (G.banner.t -= dt) <= 0) G.banner = null;
     if(G.comboT > 0){ G.comboT -= dt; if(G.comboT <= 0 && G.streak > 0){ G.streak = 0; } }
@@ -503,12 +512,14 @@ function update(dt){
       if(Math.abs(d) < 0.9){
         const op = objPos(o), dist = Math.hypot(op.x-p.x, op.y-p.y);
         if(o.type === 'coin' && (dist < coinR()+pr || o.pull >= 1)){
-          o.dead = true; G.coins++; save.coins++; updateHud();
+          const v = G.dbl > 0 ? 2 : 1;
+          o.dead = true; G.coins += v; save.coins += v; updateHud();
+          if(v > 1) floatText(op.x, op.y - 14, '+2', '#ffd34d', 14);
           burst(op.x, op.y, '#ffd34d', 10, 120);
           beep(1200,.08,'square',.05,1800);
         } else if(o.type === 'power' && dist < powR()+pr){
           o.dead = true; takePower(o, op.x, op.y);
-        } else if(o.type === 'rock' && G.inv <= 0 && dist < rockR(o) + pr*0.75){
+        } else if(o.type === 'rock' && G.inv <= 0 && G.ghost <= 0 && dist < rockR(o) + pr*0.75){
           if(hurt(op.x, op.y, o)) return;
         }
       }
@@ -620,7 +631,9 @@ function draw(){
       ctx.beginPath(); ctx.arc(p.x, p.y, playerR()*2.4 + Math.sin(T*8)*3, 0, Math.PI*2); ctx.stroke();
     }
     if(!(G.inv > 0 && Math.floor(T*12)%2)){
+      if(G.ghost > 0) ctx.globalAlpha = .35 + .15*Math.sin(T*10);
       drawRocket(p.x, p.y, angOf(G.theta) + G.dir*Math.PI/2, col);
+      ctx.globalAlpha = 1;
     }
     if(G.shield){
       ctx.strokeStyle = '#5ad1ff'; ctx.lineWidth = 2.5; ctx.shadowColor = '#5ad1ff'; ctx.shadowBlur = 12;
@@ -683,6 +696,9 @@ function drawHudCanvas(){
   if(G.shield) act.push(['🛡️', 1, '#5ad1ff']);
   if(G.magnet > 0) act.push(['🧲', G.magnet/MAGNET_TIME, '#ff5a8a']);
   if(G.slow > 0) act.push(['⏳', G.slow/SLOW_TIME, '#b98cff']);
+  if(G.dbl > 0) act.push(['💰', G.dbl/DBL_TIME, '#ffd34d']);
+  if(G.ghost > 0) act.push(['👻', G.ghost/GHOST_TIME, '#e8f0ff']);
+  if(G.mini > 0) act.push(['🔹', G.mini/MINI_TIME, '#3dffa0']);
   act.forEach((a,i)=>{
     const x = CX + (i - (act.length-1)/2)*56, y = H - 46;
     ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.fill();
