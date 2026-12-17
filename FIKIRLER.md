@@ -83,6 +83,9 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **VIP sandığı:** Hediye sandığı reklamsız açılır
 - [x] **VIP bilgi ekranı:** Avantajların listesi
 
+### 5.8.2 Gerçek Para
+- [ ] 
+
 ### 5.9 Elmas Kazanma Yolları
 - [x] **Reklamla elmas:** Günde 1 kez reklam izle, +1 elmas
 - [x] **7. gün elması:** Günlük ödülün 7. günü +5 elmas
@@ -182,40 +185,40 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 7. Boss Savaşları ve Etkinlikler
 
 ### 7.1 Boss Sistemi
-- [ ] **Boss gelişi:** Her 5 seviyede bir boss
-- [ ] **Boss can çubuğu:** Ekranın üstünde
-- [ ] **Boss hasarı:** Yakın kaçış yaptıkça boss hasar alır
-- [ ] **Boss uyarısı:** "⚠️ BOSS GELİYOR" yazısı ve müzik
-- [ ] **Boss ödülü:** Yenince çok altın ve elmas
-- [ ] **Boss kaçarsa:** 30 sn'de yenemezsen gider
-- [ ] **Boss sayacı:** Yenilen boss istatistiği
+- [x] **Boss gelişi:** Her 5 seviyede bir boss
+- [x] **Boss can çubuğu:** Ekranın üstünde
+- [x] **Boss hasarı:** Yakın kaçış yaptıkça boss hasar alır
+- [x] **Boss uyarısı:** "⚠️ BOSS GELİYOR" yazısı ve müzik
+- [x] **Boss ödülü:** Yenince çok altın ve elmas
+- [x] **Boss kaçarsa:** 30 sn'de yenemezsen gider
+- [x] **Boss sayacı:** Yenilen boss istatistiği
 
 ### 7.2 Meteor Kralı
-- [ ] **Dev meteor boss:** Gezegenin etrafında dönen dev kaya
-- [ ] **Parça fırlatma:** Yörüngelere küçük taşlar atar
-- [ ] **Öfke modu:** Canı azalınca hızlanır
-- [ ] **Çatlak görünüm:** Hasar aldıkça çatlar
-- [ ] **Yenilme efekti:** Büyük patlama
-- [ ] **Özel müzik:** Daha sert ritim
-- [ ] **Başarım:** "Kral Avcısı"
+- [x] **Dev meteor boss:** Gezegenin etrafında dönen dev kaya
+- [x] **Parça fırlatma:** Yörüngelere küçük taşlar atar
+- [x] **Öfke modu:** Canı azalınca hızlanır
+- [x] **Çatlak görünüm:** Hasar aldıkça çatlar
+- [x] **Yenilme efekti:** Büyük patlama
+- [x] **Özel müzik:** Daha sert ritim
+- [x] **Başarım:** "Kral Avcısı"
 
 ### 7.3 Uzay Ahtapotu
-- [ ] **Kollu boss:** Yörüngelere uzanan kollar
-- [ ] **Kol uyarısı:** Kol gelmeden yörünge kızarır
-- [ ] **Mürekkep:** Ekranın bir kısmını karartır
-- [ ] **Kol kesme:** Yakın kaçışla kol düşer
-- [ ] **Sevimli tasarım:** Büyük gözler
-- [ ] **Yenilme animasyonu:** Kaçıp gider
-- [ ] **Başarım:** "Ahtapot Terbiyecisi"
+- [x] **Kollu boss:** Yörüngelere uzanan kollar
+- [x] **Kol uyarısı:** Kol gelmeden yörünge kızarır
+- [x] **Mürekkep:** Ekranın bir kısmını karartır
+- [x] **Kol kesme:** Yakın kaçışla kol düşer
+- [x] **Sevimli tasarım:** Büyük gözler
+- [x] **Yenilme animasyonu:** Kaçıp gider
+- [x] **Başarım:** "Ahtapot Terbiyecisi"
 
 ### 7.4 Robot Gemi
-- [ ] **Lazer atan gemi:** Hedefli lazer çizgileri
-- [ ] **Hedef işareti:** Lazer öncesi nişangah
-- [ ] **Kalkan aşaması:** Bir süre hasar almaz
-- [ ] **Mini dronlar:** Etrafında dönen küçük dronlar
-- [ ] **Bozulma efekti:** Hasar alınca kıvılcım
-- [ ] **Yenilme:** Parçalara ayrılır
-- [ ] **Başarım:** "Robot Avcısı"
+- [x] **Lazer atan gemi:** Hedefli lazer çizgileri
+- [x] **Hedef işareti:** Lazer öncesi nişangah
+- [x] **Kalkan aşaması:** Bir süre hasar almaz
+- [x] **Mini dronlar:** Etrafında dönen küçük dronlar
+- [x] **Bozulma efekti:** Hasar alınca kıvılcım
+- [x] **Yenilme:** Parçalara ayrılır
+- [x] **Başarım:** "Robot Avcısı"
 
 ### 7.5 Haftalık Etkinlik
 - [ ] **Haftanın etkinliği:** Her hafta farklı kural (ör. çift altın)
