@@ -83,8 +83,12 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **VIP sandığı:** Hediye sandığı reklamsız açılır
 - [x] **VIP bilgi ekranı:** Avantajların listesi
 
-### 5.8.2 Gerçek Para
-- [ ] 
+### 5.8.2 Gerçek Para (Emir'in fikri)
+- [x] **Elmas paketleri:** Mağazada gerçek parayla 60, 170 ve 480 elmaslık paketler
+- [x] **Ödeme bağlantı noktası:** Ödeme ayarları tek yerde (`PAY_CONFIG`), satın alma `Store.buy()` üzerinden
+- [x] **Deneme modu:** Kendi bilgisayarında (localhost) ücretsiz denenir, canlı sitede "Yakında" yazar
+- [x] **Ebeveyn koruması:** Ebeveyn kilidi açıksa satın almadan önce soru sorulur, ekranda "velinden izin al" uyarısı
+- [ ] **Gerçek ödeme hesabı:** Bir velinin açacağı ödeme hesabı bağlanınca canlı sitede çalışır (bunu velinle birlikte yapmalısın)
 
 ### 5.9 Elmas Kazanma Yolları
 - [x] **Reklamla elmas:** Günde 1 kez reklam izle, +1 elmas

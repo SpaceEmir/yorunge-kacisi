@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## 2.1.0 (17 Aralık 2026)
+- 🚀 Normal, Günlük, Zen, Turbo, Ritim ve Düello modları ilk hâli gibi: sadece meteorlar (+ altın ve güçlendirmeler)
+- 🌌 Yeni Macera modu: çitler, lazerler, kara delikler, boss'lar, güneş patlamaları, gezegen olayları ve 3. yörünge
+- 💳 Gerçek parayla elmas paketleri (ödeme hesabı bağlanınca çalışır; şimdilik canlı sitede "Yakında")
+
 ## 2.0.0 (17 Aralık 2026)
 - 💎 Elmas para birimi, premium mağaza, paketler, VIP ve reklamsız paket (gerçek ödeme henüz yok)
 - 🌍 3. yörünge, zıplama, 7 yeni engel, 7 yeni güçlendirme, x10 kombo, gezegen olayları, öğretici
