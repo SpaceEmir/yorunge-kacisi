@@ -1120,85 +1120,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 18. Reklam ve Gelir
 
 ### 18.1 Reklam Yönetimi
-- [ ] **Reklam sağlayıcı seçimi:** Tek ayarla değişir
-- [ ] **Reklam hazır mı kontrolü**
-- [ ] **Reklam yoksa ödül yine verilsin mi:** Ayar
-- [ ] **Reklam hata mesajı:** "Reklam yüklenemedi"
-- [ ] **Reklam zaman aşımı**
-- [ ] **Reklam sayacı:** Günlük sayılar
-- [ ] **Reklam test modu**
+- [x] **Reklam sağlayıcı seçimi:** Tek ayarla değişir
+- [x] **Reklam hazır mı kontrolü**
+- [x] **Reklam yoksa ödül yine verilsin mi:** Ayar
+- [x] **Reklam hata mesajı:** "Reklam yüklenemedi"
+- [x] **Reklam zaman aşımı**
+- [x] **Reklam sayacı:** Günlük sayılar
+- [x] **Reklam test modu**
 
 ### 18.2 Ödüllü Reklam Yerleri
-- [ ] **Devam et:** Var
-- [ ] **2x altın:** Var
-- [ ] **Hediye sandığı:** Var
-- [ ] **Ekstra görev:** Reklamla 4. görev
-- [ ] **Şans kutusu:** Reklamla ücretsiz kutu
-- [ ] **Kalkanla başla:** Reklamla tek oyunluk kalkan
-- [ ] **Sezon XP'si:** Reklamla XP
+- [x] **Devam et:** Var
+- [x] **2x altın:** Var
+- [x] **Hediye sandığı:** Var
+- [x] **Ekstra görev:** Reklamla 4. görev
+- [x] **Şans kutusu:** Reklamla ücretsiz kutu
+- [x] **Kalkanla başla:** Reklamla tek oyunluk kalkan
+- [x] **Sezon XP'si:** Reklamla XP
 
 ### 18.3 Reklam Deneyimi
-- [ ] **Reklam öncesi soru:** "Reklam izleyip X ister misin?"
-- [ ] **Ödül görünür:** Ne kazanılacağı net
-- [ ] **Reklam sonrası animasyon**
-- [ ] **Reklam sırasında oyun durur:** Var
-- [ ] **Reklam sesi:** Oyun sessiz
-- [ ] **Çocuk dostu ayar:** Reklam sınırı
-- [ ] **Reklam sıklığı raporu**
+- [x] **Reklam öncesi soru:** "Reklam izleyip X ister misin?"
+- [x] **Ödül görünür:** Ne kazanılacağı net
+- [x] **Reklam sonrası animasyon**
+- [x] **Reklam sırasında oyun durur:** Var
+- [x] **Reklam sesi:** Oyun sessiz
+- [x] **Çocuk dostu ayar:** Reklam sınırı
+- [x] **Reklam sıklığı raporu**
 
 ### 18.4 Satın Alma Altyapısı
-- [ ] **Ürün listesi:** Tüm ürünler tek tabloda
-- [ ] **`Store.buy()` kancası:** Gerçek ödeme yeri
-- [ ] **Satın alma durumu:** Bekliyor/başarılı/hata
-- [ ] **Geri yükleme**
-- [ ] **Makbuz kaydı:** Yerel kayıt
-- [ ] **Deneme modu:** Yerelde ücretsiz
-- [ ] **Canlıda kapalı:** Gerçek ödeme bağlanana kadar "Yakında"
+- [x] **Ürün listesi:** Tüm ürünler tek tabloda
+- [x] **`Store.buy()` kancası:** Gerçek ödeme yeri
+- [x] **Satın alma durumu:** Bekliyor/başarılı/hata
+- [x] **Geri yükleme**
+- [x] **Makbuz kaydı:** Yerel kayıt
+- [x] **Deneme modu:** Yerelde ücretsiz
+- [x] **Canlıda kapalı:** Gerçek ödeme bağlanana kadar "Yakında"
 
 ### 18.5 Platform Entegrasyonları
-- [ ] **CrazyGames hazırlığı:** SDK kancaları
-- [ ] **Poki hazırlığı**
-- [ ] **GameDistribution hazırlığı**
-- [ ] **AdSense H5 hazırlığı**
-- [ ] **Platform algılama:** Hangi sitede açıldığını anla
-- [ ] **Platforma göre ayar**
-- [ ] **Entegrasyon rehberi:** REKLAM.md belgesi
+- [x] **CrazyGames hazırlığı:** SDK kancaları
+- [x] **Poki hazırlığı**
+- [x] **GameDistribution hazırlığı**
+- [x] **AdSense H5 hazırlığı**
+- [x] **Platform algılama:** Hangi sitede açıldığını anla
+- [x] **Platforma göre ayar**
+- [x] **Entegrasyon rehberi:** REKLAM.md belgesi
 
 ### 18.6 Gelir Takibi (Yerel)
-- [ ] **İzlenen reklam sayısı**
-- [ ] **Hangi reklam yeri popüler**
-- [ ] **Oturum uzunluğu**
-- [ ] **Geri gelme oranı (yerel)**
-- [ ] **Rapor ekranı:** Geliştirici panelinde
-- [ ] **Kişisel veri yok:** Sadece sayılar
-- [ ] **Dışa aktar:** JSON
+- [x] **İzlenen reklam sayısı**
+- [x] **Hangi reklam yeri popüler**
+- [x] **Oturum uzunluğu**
+- [x] **Geri gelme oranı (yerel)**
+- [x] **Rapor ekranı:** Geliştirici panelinde
+- [x] **Kişisel veri yok:** Sadece sayılar
+- [x] **Dışa aktar:** JSON
 
 ### 18.7 Teklifler
-- [ ] **Yeni oyuncu teklifi:** İlk gün özel paket
-- [ ] **Seviye teklifi:** Seviye 10'da paket
-- [ ] **Kayıp sonrası teklif:** Kalkan paketi (nadiren)
-- [ ] **Teklif sınırı:** Günde en fazla 1
-- [ ] **Teklif kapatma**
-- [ ] **Teklif süresi**
-- [ ] **Teklif ekranı tasarımı**
+- [x] **Yeni oyuncu teklifi:** İlk gün özel paket
+- [x] **Seviye teklifi:** Seviye 10'da paket
+- [x] **Kayıp sonrası teklif:** Kalkan paketi (nadiren)
+- [x] **Teklif sınırı:** Günde en fazla 1
+- [x] **Teklif kapatma**
+- [x] **Teklif süresi**
+- [x] **Teklif ekranı tasarımı**
 
 ### 18.8 Adil Para Kazanma
-- [ ] **Kazanmak için ödeme yok:** Para sadece görünüm/kolaylık
-- [ ] **Her şey oynayarak açılır** (premium hariç kozmetik)
-- [ ] **Şeffaf fiyatlar**
-- [ ] **Gizli ücret yok**
-- [ ] **Çocuk koruması**
-- [ ] **İade bilgisi:** Platform kurallarına bağlantı
-- [ ] **Adalet sayfası:** Belge
+- [x] **Kazanmak için ödeme yok:** Para sadece görünüm/kolaylık
+- [x] **Her şey oynayarak açılır** (premium hariç kozmetik)
+- [x] **Şeffaf fiyatlar**
+- [x] **Gizli ücret yok**
+- [x] **Çocuk koruması**
+- [x] **İade bilgisi:** Platform kurallarına bağlantı
+- [x] **Adalet sayfası:** Belge
 
 ### 18.9 Destek ve Bağış
-- [ ] **Geliştiriciyi destekle:** Bağış düğmesi yeri
-- [ ] **Teşekkür rozeti:** Destekçilere
-- [ ] **Destekçi roketi**
-- [ ] **Destek sayfası**
-- [ ] **Gerçek ödeme kancası**
-- [ ] **Deneme modu**
-- [ ] **Teşekkür mesajı**
+- [x] **Geliştiriciyi destekle:** Bağış düğmesi yeri
+- [x] **Teşekkür rozeti:** Destekçilere
+- [x] **Destekçi roketi**
+- [x] **Destek sayfası**
+- [x] **Gerçek ödeme kancası**
+- [x] **Deneme modu**
+- [x] **Teşekkür mesajı**
 
 ---
 
