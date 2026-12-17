@@ -10,7 +10,14 @@
 html,body{height:100%;overflow:hidden;background:#05060f;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 canvas{display:block;position:fixed;inset:0}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:rgba(5,6,15,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.screen.on{display:flex}
+.screen.on{display:flex;animation:scrIn .25s ease-out}
+.screen.on > *{animation:popIn .3s ease-out backwards}
+.screen.on > *:nth-child(2){animation-delay:.03s}.screen.on > *:nth-child(3){animation-delay:.06s}.screen.on > *:nth-child(4){animation-delay:.09s}
+.screen.on > *:nth-child(5){animation-delay:.12s}.screen.on > *:nth-child(n+6){animation-delay:.15s}
+.screen.closing{display:flex;animation:scrOut .18s ease-in forwards;pointer-events:none}
+@keyframes scrIn{from{opacity:0}to{opacity:1}}
+@keyframes scrOut{from{opacity:1}to{opacity:0;transform:scale(.97)}}
+@keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 h1{font-size:clamp(36px,10vw,60px);line-height:1.05;background:linear-gradient(90deg,#7cf,#c8f);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:28px}
 .sub{opacity:.75;font-size:15px;max-width:330px}
@@ -36,7 +43,7 @@ h2{font-size:28px}
 .mode.sel{border-color:#7cf;background:rgba(119,204,255,.18)}
 #mute{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;z-index:5}
 .iconRow{display:flex;gap:10px}
-.ibtn{width:64px;height:58px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;position:relative;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ibtn{width:56px;height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;position:relative;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .ibtn small{font-size:10px;opacity:.8;font-weight:600}
 .dot{position:absolute;top:-5px;right:-5px;background:#ff4d6d;color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;font-weight:800;display:none}
 .dot.on{display:block}
@@ -90,6 +97,7 @@ h2{font-size:28px}
     <button class="ibtn" id="bMissions">🎯<small>Görevler</small></button>
     <button class="ibtn" id="bDaily">📅<small>Ödül</small><span class="dot" id="dotD">!</span></button>
     <button class="ibtn" id="bAch">🏅<small>Başarım</small><span class="dot" id="dotA"></span></button>
+    <button class="ibtn" id="bSettings">⚙️<small>Ayarlar</small></button>
   </div>
 </div>
 
@@ -116,6 +124,16 @@ h2{font-size:28px}
   <div class="cal" id="cal"></div>
   <button class="btn gold" id="bClaim">Al!</button>
   <button class="btn ghost" data-back="daily">← Geri</button>
+</div>
+
+<!-- AYARLAR -->
+<div class="screen" id="settings">
+  <h2>⚙️ Ayarlar</h2>
+  <button class="btn ghost" data-toggle="music"></button>
+  <button class="btn ghost" data-toggle="sfx"></button>
+  <button class="btn ghost" data-toggle="vib"></button>
+  <p class="tip">Sağ üstteki 🔊 düğmesi bütün sesleri birden kapatır.</p>
+  <button class="btn" data-back="settings">← Geri</button>
 </div>
 
 <!-- MAĞAZA -->
@@ -504,9 +522,23 @@ const rockR   = o => PR*0.27*o.size;
 
 // ---------- EKRAN YÖNETİMİ ----------
 const $ = id => document.getElementById(id);
-function showScreen(id){ $(id).classList.add('on'); }
-function hideScreen(id){ $(id).classList.remove('on'); }
-function hideAll(){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); }
+function showScreen(id){ const e = $(id); clearTimeout(e._ct); e.classList.remove('closing'); e.classList.add('on'); }
+function closeEl(e){
+  if(!e.classList.contains('on')) return;
+  e.classList.remove('on'); e.classList.add('closing');
+  clearTimeout(e._ct); e._ct = setTimeout(() => e.classList.remove('closing'), 180);
+}
+function hideScreen(id){ closeEl($(id)); }
+function hideAll(){ document.querySelectorAll('.screen').forEach(closeEl); }
+function countUp(el, to){
+  const t0 = performance.now(), dur = Math.min(1200, 300 + to*2);
+  clearInterval(el._cu);
+  el._cu = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0)/dur), e = 1 - Math.pow(1-k, 3);
+    el.textContent = Math.round(to*e);
+    if(k >= 1) clearInterval(el._cu);
+  }, 30);
+}
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.opacity=1; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.opacity=0,1600); }
 function refreshMenu(){
   ensureMissions();
@@ -775,7 +807,7 @@ function showOver(){
   if(G.score > best) setModeBest(G.mode, G.score);
   $('oMode').textContent = MODES[G.mode].icon + ' ' + MODES[G.mode].name + ' · Puan';
   persist();
-  $('oScore').textContent = G.score;
+  countUp($('oScore'), G.score);
   $('oBest').textContent = modeBest(G.mode);
   $('oCoins').textContent = G.coins;
   $('oLevel').textContent = G.level;
@@ -1432,6 +1464,13 @@ function renderUpg(){
     row.appendChild(b); l.appendChild(row);
   }
 }
+// ---------- MENÜ DÜĞMELERİ ----------
+$('bSettings').onclick = () => { hideScreen('menu'); refreshToggles(); showScreen('settings'); };
+$('bDaily').onclick = () => { hideScreen('menu'); renderDaily(); showScreen('daily'); };
+$('bClaim').onclick = claimDaily;
+$('bAch').onclick = () => { hideScreen('menu'); renderAch(); showScreen('ach'); };
+$('bMissions').onclick = () => { hideScreen('menu'); renderMissions(); showScreen('missions'); };
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { hideScreen(b.dataset.back); refreshMenu(); showScreen('menu'); });
 $('bShop').onclick = () => { hideScreen('menu'); renderShop(); showScreen('shop'); };
 $('bShopBack').onclick = () => { hideScreen('shop'); refreshMenu(); showScreen('menu'); };
 

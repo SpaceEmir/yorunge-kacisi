@@ -80,9 +80,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Ayrı ayar:** Müzik ve ses efektleri ayrı ayrı açılıp kapanır
 
 ### 3.4 Arayüz
-- [ ] **Ayarlar ekranı:** Müzik, ses, titreşim ayarları
-- [ ] **Animasyonlu geçişler:** Ekranlar yumuşakça açılır ve kapanır
-- [ ] **Sayan puan:** Oyun sonunda puan sıfırdan sayarak yükselir
+- [x] **Ayarlar ekranı:** Müzik, ses, titreşim ayarları
+- [x] **Animasyonlu geçişler:** Ekranlar yumuşakça açılır ve kapanır
+- [x] **Sayan puan:** Oyun sonunda puan sıfırdan sayarak yükselir
 
 ### 3.5 Geri Bildirim
 - [ ] **Titreşim desenleri:** Yakın kaçış, güçlendirme ve ölüm için farklı titreşimler
