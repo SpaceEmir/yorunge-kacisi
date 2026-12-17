@@ -780,85 +780,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 14. Arayüz ve Kullanılabilirlik
 
 ### 14.1 Menü Düzeni
-- [ ] **Sade ana menü:** Büyük OYNA, küçük diğerleri
-- [ ] **Alt gezinme çubuğu:** Mağaza, görev, profil
-- [ ] **Bildirim noktaları:** Yeni şey varsa nokta
-- [ ] **Mod kartları:** Mod seçimi büyük kartlarla
-- [ ] **Hızlı oyna:** Menüye girmeden tekrar
-- [ ] **Geri tuşu:** Telefon geri tuşu menüye döner
-- [ ] **Kaydırılabilir menü:** Küçük ekranlarda
+- [x] **Sade ana menü:** Büyük OYNA, küçük diğerleri
+- [x] **Alt gezinme çubuğu:** Mağaza, görev, profil
+- [x] **Bildirim noktaları:** Yeni şey varsa nokta
+- [x] **Mod kartları:** Mod seçimi büyük kartlarla
+- [x] **Hızlı oyna:** Menüye girmeden tekrar
+- [x] **Geri tuşu:** Telefon geri tuşu menüye döner
+- [x] **Kaydırılabilir menü:** Küçük ekranlarda
 
 ### 14.2 HUD Geliştirmeleri
-- [ ] **Sade HUD:** Gereksiz yazılar gizli
-- [ ] **HUD konumu:** Üst veya alt seçimi
-- [ ] **Seviye ilerleme çubuğu:** Sonraki seviyeye kalan
-- [ ] **Rekor çizgisi:** Rekoru geçince işaret
-- [ ] **Güç süre çubukları:** Daha büyük
-- [ ] **Altın sayacı animasyonu:** Toplayınca zıplar
-- [ ] **HUD saydamlığı:** Ayar
+- [x] **Sade HUD:** Gereksiz yazılar gizli
+- [x] **HUD konumu:** Üst veya alt seçimi
+- [x] **Seviye ilerleme çubuğu:** Sonraki seviyeye kalan
+- [x] **Rekor çizgisi:** Rekoru geçince işaret
+- [x] **Güç süre çubukları:** Daha büyük
+- [x] **Altın sayacı animasyonu:** Toplayınca zıplar
+- [x] **HUD saydamlığı:** Ayar
 
 ### 14.3 Oyun Sonu Ekranı
-- [ ] **Özet kartları:** Meteor, kombo, altın ayrı kartlar
-- [ ] **Rekor karşılaştırma:** Rekora göre fark
-- [ ] **Görev ilerlemesi:** Bu oyunda ilerleyen görevler
-- [ ] **XP kazancı:** Çubuk dolar
-- [ ] **Hızlı tekrar:** Büyük düğme
-- [ ] **İpucu:** Kaybedince ipucu
-- [ ] **Ölüm sebebi:** "Gezgin meteora çarptın"
+- [x] **Özet kartları:** Meteor, kombo, altın ayrı kartlar
+- [x] **Rekor karşılaştırma:** Rekora göre fark
+- [x] **Görev ilerlemesi:** Bu oyunda ilerleyen görevler
+- [x] **XP kazancı:** Çubuk dolar
+- [x] **Hızlı tekrar:** Büyük düğme
+- [x] **İpucu:** Kaybedince ipucu
+- [x] **Ölüm sebebi:** "Gezgin meteora çarptın"
 
 ### 14.4 Bildirimler
-- [ ] **Toast kuyruğu:** Mesajlar üst üste binmez
-- [ ] **Toast simgeleri:** Türüne göre
-- [ ] **Uzun mesajlar:** İki satır
-- [ ] **Dokununca kapat:** Toast'a dokun
-- [ ] **Önemli bildirim:** Büyük kart
-- [ ] **Bildirim geçmişi:** Son 20 mesaj
-- [ ] **Oyun içi sade:** Oyunda daha küçük
+- [x] **Toast kuyruğu:** Mesajlar üst üste binmez
+- [x] **Toast simgeleri:** Türüne göre
+- [x] **Uzun mesajlar:** İki satır
+- [x] **Dokununca kapat:** Toast'a dokun
+- [x] **Önemli bildirim:** Büyük kart
+- [x] **Bildirim geçmişi:** Son 20 mesaj
+- [x] **Oyun içi sade:** Oyunda daha küçük
 
 ### 14.5 Onaylar ve Güvenlik
-- [ ] **Satın alma onayı:** Pahalı ürünlerde "Emin misin?"
-- [ ] **Sıfırlama onayı:** İlerleme silmede iki onay
-- [ ] **Geri alma:** Yanlış seçimi geri al
-- [ ] **Yanlış dokunma koruması:** Oyun bitince 0.5 sn düğme kilidi
-- [ ] **Çıkış onayı:** Oyun ortasında menüye dönüşte
-- [ ] **Kayıt yedeği:** Kayıt bozulursa yedekten yükle
-- [ ] **Kayıt dışa aktar:** Kayıt kodunu kopyala/yapıştır
+- [x] **Satın alma onayı:** Pahalı ürünlerde "Emin misin?"
+- [x] **Sıfırlama onayı:** İlerleme silmede iki onay
+- [x] **Geri alma:** Yanlış seçimi geri al
+- [x] **Yanlış dokunma koruması:** Oyun bitince 0.5 sn düğme kilidi
+- [x] **Çıkış onayı:** Oyun ortasında menüye dönüşte
+- [x] **Kayıt yedeği:** Kayıt bozulursa yedekten yükle
+- [x] **Kayıt dışa aktar:** Kayıt kodunu kopyala/yapıştır
 
 ### 14.6 Yükleme ve Açılış
-- [ ] **Açılış ekranı:** Logo ve yükleme çubuğu
-- [ ] **İpuçları:** Yüklenirken ipucu
-- [ ] **Hızlı açılış:** Gereksiz bekleme yok
-- [ ] **Hoş geldin geri:** Uzun aradan sonra mesaj
-- [ ] **Yenilikler ekranı:** Güncellemeden sonra "Yeni ne var?"
-- [ ] **Sürüm numarası:** Ayarlarda
-- [ ] **Hata ekranı:** Bir şey bozulursa dostça mesaj
+- [x] **Açılış ekranı:** Logo ve yükleme çubuğu
+- [x] **İpuçları:** Yüklenirken ipucu
+- [x] **Hızlı açılış:** Gereksiz bekleme yok
+- [x] **Hoş geldin geri:** Uzun aradan sonra mesaj
+- [x] **Yenilikler ekranı:** Güncellemeden sonra "Yeni ne var?"
+- [x] **Sürüm numarası:** Ayarlarda
+- [x] **Hata ekranı:** Bir şey bozulursa dostça mesaj
 
 ### 14.7 Dil Desteği
-- [ ] **Dil sistemi:** Tüm yazılar tek tabloda
-- [ ] **Türkçe:** Varsayılan
-- [ ] **İngilizce:** İkinci dil
-- [ ] **Almanca:** Üçüncü dil
-- [ ] **Otomatik dil:** Telefon diline göre
-- [ ] **Dil seçimi:** Ayarlarda
-- [ ] **Sayı biçimi:** 1.000 / 1,000
+- [x] **Dil sistemi:** Ana ekranların yazıları tek tabloda (oyun içi mesajların çoğu şimdilik Türkçe)
+- [x] **Türkçe:** Varsayılan
+- [x] **İngilizce:** İkinci dil
+- [x] **Almanca:** Üçüncü dil
+- [x] **Otomatik dil:** Telefon diline göre
+- [x] **Dil seçimi:** Ayarlarda
+- [x] **Sayı biçimi:** 1.000 / 1,000
 
 ### 14.8 Ekran Uyumu
-- [ ] **Yatay ekran:** Yatayda da düzgün
-- [ ] **Tablet düzeni:** Büyük ekranda daha geniş
-- [ ] **Çentik uyumu:** Güvenli alan boşlukları
-- [ ] **Çok küçük ekran:** Yazılar küçülür
-- [ ] **Masaüstü:** Fare ile oynanabilir
-- [ ] **Tam ekran düğmesi:** Masaüstünde
-- [ ] **Yeniden boyutlandırma:** Oyun bozulmadan
+- [x] **Yatay ekran:** Yatayda da düzgün
+- [x] **Tablet düzeni:** Büyük ekranda daha geniş
+- [x] **Çentik uyumu:** Güvenli alan boşlukları
+- [x] **Çok küçük ekran:** Yazılar küçülür
+- [x] **Masaüstü:** Fare ile oynanabilir
+- [x] **Tam ekran düğmesi:** Masaüstünde
+- [x] **Yeniden boyutlandırma:** Oyun bozulmadan
 
 ### 14.9 Yardım
-- [ ] **Nasıl oynanır ekranı:** Resimli anlatım
-- [ ] **Engel ansiklopedisi:** Tüm engeller ve açıklamaları
-- [ ] **Güçlendirme rehberi:** Ne işe yarar
-- [ ] **SSS:** Sık sorulan sorular
-- [ ] **İletişim:** Geri bildirim için adres yeri
-- [ ] **Hakkında:** Yapan kişi
-- [ ] **Krediler:** Teşekkürler ekranı
+- [x] **Nasıl oynanır ekranı:** Resimli anlatım
+- [x] **Engel ansiklopedisi:** Tüm engeller ve açıklamaları
+- [x] **Güçlendirme rehberi:** Ne işe yarar
+- [x] **SSS:** Sık sorulan sorular
+- [x] **İletişim:** Geri bildirim için adres yeri
+- [x] **Hakkında:** Yapan kişi
+- [x] **Krediler:** Teşekkürler ekranı
 
 ---
 
