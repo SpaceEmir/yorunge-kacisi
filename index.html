@@ -56,6 +56,7 @@ h2{font-size:28px}
 .day.today{border-color:#ffd34d;background:rgba(255,211,77,.15);animation:glow 1s ease-in-out infinite alternate}
 .day.big{grid-column:span 2}
 @keyframes glow{from{box-shadow:0 0 0 rgba(255,211,77,0)}to{box-shadow:0 0 18px rgba(255,211,77,.6)}}
+#shop{justify-content:flex-start;overflow-y:auto;padding-top:64px;padding-bottom:40px}
 #shopList{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:360px}
 .item{background:rgba(255,255,255,.07);border:2px solid transparent;border-radius:14px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-family:inherit;font-size:15px}
 .item.sel{border-color:#7cf}
@@ -119,9 +120,12 @@ h2{font-size:28px}
 
 <!-- MAĞAZA -->
 <div class="screen" id="shop">
-  <h2>Roketler</h2>
+  <h2>🛒 Mağaza</h2>
   <div class="stats"><span>🪙 <b id="sCoins">0</b></span></div>
+  <div class="tag">Roketler</div>
   <div id="shopList"></div>
+  <div class="tag">Yükseltmeler</div>
+  <div class="list" id="upgList" style="max-height:none"></div>
   <button class="btn ghost" id="bShopBack">← Geri</button>
 </div>
 
@@ -184,7 +188,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -346,7 +350,17 @@ const POWERS = {
   ghost:  { icon:'👻', color:'#e8f0ff', name:'HAYALET!'      },
   mini:   { icon:'🔹', color:'#3dffa0', name:'MİNİ ROKET!'   },
 };
-const MAGNET_TIME = 8, SLOW_TIME = 5, DBL_TIME = 10, GHOST_TIME = 5, MINI_TIME = 6;
+const DBL_TIME = 10, GHOST_TIME = 5, MINI_TIME = 6;
+
+// ---------- YÜKSELTMELER ----------
+const UPGRADES = [
+  { id:'magnet', icon:'🧲', name:'Mıknatıs süresi',    desc:l=>`${8+l} sn`, max:5, cost:l=>150*(l+1) },
+  { id:'slow',   icon:'⏳', name:'Yavaş zaman süresi', desc:l=>`${5+l} sn`, max:5, cost:l=>150*(l+1) },
+  { id:'shield', icon:'🛡️', name:'Başlangıç kalkanı',  desc:l=>l ? 'Her oyuna kalkanla başlarsın' : 'Her oyuna kalkanla başla', max:1, cost:()=>800 },
+];
+const upg = id => (save.upg && save.upg[id]) || 0;
+const MAGNET_TIME = () => 8 + upg('magnet');
+const SLOW_TIME   = () => 5 + upg('slow');
 
 // ---------- SES ----------
 let AC = null;
@@ -447,7 +461,7 @@ function startGame(){
   const mode = save.mode;
   rand  = mode === 'daily' ? seededRand(hashStr('yorunge-' + todayStr())) : Math.random;
   rand2 = mode === 'daily' ? seededRand(hashStr('gunes-' + todayStr())) : Math.random;
-  newGame(); G.mode = mode; hideAll(); floaters = [];
+  newGame(); G.mode = mode; G.shield = upg('shield') > 0; hideAll(); floaters = [];
   $('hud').classList.add('on'); $('pauseBtn').classList.add('on');
   state = 'play';
   updateHud();
@@ -727,8 +741,8 @@ function takePower(o, x, y){
   const P = POWERS[o.kind];
   track('powers', 1);
   if(o.kind === 'shield') G.shield = true;
-  if(o.kind === 'magnet') G.magnet = MAGNET_TIME;
-  if(o.kind === 'slow')   G.slow = SLOW_TIME;
+  if(o.kind === 'magnet') G.magnet = MAGNET_TIME();
+  if(o.kind === 'slow')   G.slow = SLOW_TIME();
   if(o.kind === 'dbl')    G.dbl = DBL_TIME;
   if(o.kind === 'ghost')  G.ghost = GHOST_TIME;
   if(o.kind === 'mini')   G.mini = MINI_TIME;
@@ -975,8 +989,8 @@ function drawHudCanvas(){
   // aktif güçlendirmeler
   const act = [];
   if(G.shield) act.push(['🛡️', 1, '#5ad1ff']);
-  if(G.magnet > 0) act.push(['🧲', G.magnet/MAGNET_TIME, '#ff5a8a']);
-  if(G.slow > 0) act.push(['⏳', G.slow/SLOW_TIME, '#b98cff']);
+  if(G.magnet > 0) act.push(['🧲', G.magnet/MAGNET_TIME(), '#ff5a8a']);
+  if(G.slow > 0) act.push(['⏳', G.slow/SLOW_TIME(), '#b98cff']);
   if(G.dbl > 0) act.push(['💰', G.dbl/DBL_TIME, '#ffd34d']);
   if(G.ghost > 0) act.push(['👻', G.ghost/GHOST_TIME, '#e8f0ff']);
   if(G.mini > 0) act.push(['🔹', G.mini/MINI_TIME, '#3dffa0']);
@@ -1146,12 +1160,31 @@ function renderShop(){
     };
     list.appendChild(b);
   }
+  renderUpg();
 }
 $('bDaily').onclick = () => { hideScreen('menu'); renderDaily(); showScreen('daily'); };
 $('bClaim').onclick = claimDaily;
 $('bAch').onclick = () => { hideScreen('menu'); renderAch(); showScreen('ach'); };
 $('bMissions').onclick = () => { hideScreen('menu'); renderMissions(); showScreen('missions'); };
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { hideScreen(b.dataset.back); refreshMenu(); showScreen('menu'); });
+function renderUpg(){
+  const l = $('upgList'); l.innerHTML = '';
+  for(const u of UPGRADES){
+    const lv = upg(u.id), maxed = lv >= u.max, c = u.cost(lv);
+    const row = document.createElement('div'); row.className = 'card';
+    const lvTxt = u.max > 1 ? `Seviye ${lv}/${u.max} · ` : '';
+    row.innerHTML = `<div class="ic">${u.icon}</div><div class="tx"><b>${u.name}</b><span>${lvTxt}${u.desc(lv)}</span></div>`;
+    const b = document.createElement('button'); b.className = 'mode';
+    b.textContent = maxed ? '✓ Tamam' : `🪙 ${c}`; b.disabled = maxed;
+    b.onclick = () => {
+      if(save.coins < c){ toast('Yeterli altın yok 🪙'); return; }
+      save.coins -= c; save.upg[u.id] = lv + 1; persist();
+      beep(700,.2,'triangle',.1,1400); toast(`${u.icon} ${u.name} yükseltildi!`);
+      renderShop();
+    };
+    row.appendChild(b); l.appendChild(row);
+  }
+}
 $('bShop').onclick = () => { hideScreen('menu'); renderShop(); showScreen('shop'); };
 $('bShopBack').onclick = () => { hideScreen('shop'); refreshMenu(); showScreen('menu'); };
 

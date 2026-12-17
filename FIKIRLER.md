@@ -51,9 +51,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Takvim görünümü:** 7 günlük ödül takvimi, bugünkü gün parlar
 
 ### 2.4 Yükseltmeler
-- [ ] **Mıknatıs süresi:** Altınla yükseltilir, her seviye +1 saniye
-- [ ] **Yavaş zaman süresi:** Her seviye +1 saniye
-- [ ] **Başlangıç kalkanı:** Satın alınırsa her oyuna kalkanla başlarsın
+- [x] **Mıknatıs süresi:** Altınla yükseltilir, her seviye +1 saniye
+- [x] **Yavaş zaman süresi:** Her seviye +1 saniye
+- [x] **Başlangıç kalkanı:** Satın alınırsa her oyuna kalkanla başlarsın
 
 ### 2.5 Roket Koleksiyonu
 - [ ] **Yeni roketler:** 4 yeni renk ve desen
