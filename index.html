@@ -78,6 +78,7 @@ h2{font-size:28px}
 .pbadge{position:absolute;top:4px;right:6px;font-style:normal;font-size:13px}
 .premTab{border-color:#ffd34d;color:#ffd34d;animation:premGlow 1.4s ease-in-out infinite alternate}
 @keyframes premGlow{from{box-shadow:0 0 0 rgba(255,211,77,0)}to{box-shadow:0 0 14px rgba(255,211,77,.55)}}
+.pcard{border:1px solid rgba(255,211,77,.35)}
 .tabPane{display:none;flex-direction:column;align-items:center;gap:10px;width:100%}
 .tabPane.on{display:flex}
 .item s{opacity:.6;margin-right:4px}
@@ -105,7 +106,7 @@ h2{font-size:28px}
 
 <!-- ANA MENÜ -->
 <div class="screen on" id="menu">
-  <div class="tag">Uzay Macerası</div>
+  <div class="tag">Uzay Macerası <span id="vipBadge"></span></div>
   <h1>Yörünge<br>Kaçışı</h1>
   <p class="sub">Dokunarak iç ve dış yörünge arasında geç, meteorlardan kaç, altınları topla!</p>
   <p class="tip" id="challenge" style="display:none;color:#ffd34d;opacity:1;font-weight:700;font-size:15px"></p>
@@ -169,6 +170,23 @@ h2{font-size:28px}
   <button class="btn ghost" id="bStatsBack">← Geri</button>
 </div>
 
+<!-- ELMAS BİLGİ -->
+<div class="screen" id="gemInfo" style="justify-content:flex-start;overflow-y:auto;padding-top:60px">
+  <h2>💎 Elmas nasıl kazanılır?</h2>
+  <div class="list" id="gemHow" style="max-height:none"></div>
+  <div class="tag">Son kazanılan elmaslar</div>
+  <div class="list" id="gemLogList" style="max-height:none"></div>
+  <button class="btn ghost" id="bGemInfoBack">← Geri</button>
+</div>
+
+<!-- TEŞEKKÜRLER -->
+<div class="screen" id="thanks">
+  <div class="big" id="thanksIcon">👑</div>
+  <h2>Teşekkürler!</h2>
+  <p class="sub"><b id="thanksName"></b> artık aktif. Oyunu desteklediğin için çok teşekkürler! 💛</p>
+  <button class="btn gold" id="bThanks">Harika!</button>
+</div>
+
 <!-- MAĞAZA -->
 <div class="screen" id="shop">
   <h2>🛒 Mağaza</h2>
@@ -191,6 +209,14 @@ h2{font-size:28px}
     <div id="trailList" class="grid2"></div>
   </div>
   <div class="tabPane" data-pane="premium">
+    <div class="card pcard" style="width:100%;max-width:360px"><div class="ic">💎</div><div class="tx"><b>Elmas kazan</b><span>Premium ürünler elmasla alınır</span></div>
+      <button class="mode" id="bGemInfo">Nasıl?</button></div>
+    <button class="btn green" id="bGemAd" style="padding:10px 16px;font-size:15px">🎬 Reklam izle, +1 💎</button>
+    <div class="tag">👑 VIP ve Reklamsız</div>
+    <div class="list" id="vipList" style="max-height:none"></div>
+    <button class="mode" id="bRestore">↺ Satın alımları geri yükle</button>
+    <div class="tag">📦 Paketler</div>
+    <div class="list" id="packList" style="max-height:none"></div>
     <div class="tag">💎 Premium Roketler</div>
     <div id="pShapeList" class="grid2"></div>
     <div class="tag">💎 Premium İzler</div>
@@ -253,6 +279,38 @@ const Ads = {
   showInterstitial(done){ fakeAd(done); }
 };
 
+// ---------- GERÇEK PARA İLE SATIN ALMA ----------
+// ⚠️ Şu an GERÇEK ÖDEME YOK. Kendi bilgisayarında (localhost) deneme amaçlı ücretsiz "satın alınır",
+// canlı sitede "Yakında" yazar. Gerçek ödeme için (ör. platformun ödeme SDK'sı) Store.buy içi değiştirilir.
+const IS_LOCAL = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+const PRODUCTS = {
+  noads: { name:'Reklamsız Paket', icon:'🚫📺', desc:'Geçiş reklamları kapanır. Ödüllü reklamlar istersen yine izlenebilir.' },
+  vip:   { name:'VIP Üyelik',      icon:'👑',   desc:'Her gün 3 💎, her oyunda +%25 altın, reklamsız sandık, VIP roket rengi.' },
+};
+const Store = {
+  buy(id, onSuccess){
+    const pr = PRODUCTS[id];
+    if(!IS_LOCAL){ toast('🔜 Gerçek satın alma yakında geliyor!'); return; }
+    if(confirm(`DENEME satın alma: ${pr.name}\n\nBu bir deneme. Gerçek para çekilmez.`)){
+      onSuccess();
+      save.receipts = (save.receipts || []).concat({ id, t: Date.now(), test: true }); persist();
+      thanks(pr);
+    }
+  },
+  restore(){
+    if(!IS_LOCAL){ toast('🔜 Satın alımları geri yükleme yakında'); return; }
+    const r = save.receipts || [];
+    if(!r.length){ toast('Geri yüklenecek satın alma yok'); return; }
+    for(const x of r){ if(x.id === 'noads') save.noAds = true; if(x.id === 'vip') save.vip = true; }
+    persist(); toast('✅ Satın alımlar geri yüklendi'); renderShop(); refreshMenu();
+  }
+};
+function thanks(pr){
+  confetti();
+  $('thanksIcon').textContent = pr.icon; $('thanksName').textContent = pr.name;
+  showScreen('thanks');
+}
+
 // ---------- PLATFORM OLAYLARI ----------
 // Oyun platformları (CrazyGames, Poki vb.) oyunun ne zaman oynandığını bilmek ister.
 // Platformun SDK'sını eklediğinde bu fonksiyonların içini doldur. Örnek (CrazyGames):
@@ -282,7 +340,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, gems:0, gemLog:[], music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -298,6 +356,7 @@ const SKINS = [
   { id:'pembe',  name:'Şeker',      color:'#ff7ad9', price:600  },
   { id:'lav',    name:'Lav',        color:'lava',    price:1200 },
   { id:'gokk',   name:'Gökkuşağı',  color:'rainbow', price:1500 },
+  { id:'vip',    name:'👑 VIP',     color:'vipgold', price:0, vipOnly:true },
 ];
 const TRAILS = [
   { id:'none',  name:'Normal',   icon:'💨', price:0   },
@@ -339,6 +398,7 @@ const P_PLANETS = [
 ];
 function skinColor(id){
   const s = SKINS.find(k=>k.id===id) || SKINS[0];
+  if(s.color === 'vipgold') return `hsl(${45 + 8*Math.sin(T*4)},100%,${60 + 12*Math.sin(T*6)}%)`;
   if(s.color === 'lava') return `hsl(${10 + 25*Math.abs(Math.sin(T*3))},100%,${50 + 10*Math.sin(T*7)}%)`;
   return s.color === 'rainbow' ? `hsl(${(T*140)%360},100%,65%)` : s.color;
 }
@@ -482,7 +542,7 @@ function renderDaily(){
   const c = $('cal'); c.innerHTML = '';
   DAILY.forEach((v, i) => {
     const cls = i < pos || (i === pos && !ready) ? 'done' : (i === pos ? 'today' : '');
-    c.insertAdjacentHTML('beforeend', `<div class="day ${cls} ${i === 6 ? 'big' : ''}">${i+1}. Gün<b>${i < pos || (i === pos && !ready) ? '✅' : (i === 6 ? '🎁 ' : '🪙 ') + v}</b></div>`);
+    c.insertAdjacentHTML('beforeend', `<div class="day ${cls} ${i === 6 ? 'big' : ''}">${i+1}. Gün<b>${i < pos || (i === pos && !ready) ? '✅' : (i === 6 ? '🎁 ' : '🪙 ') + v + (i === 6 ? ' + 5💎' : '')}</b></div>`);
   });
   $('dailyInfo').textContent = ready ? `Seri: ${streak} gün 🔥 Her gün gel, ödül büyüsün!` : `Bugünün ödülünü aldın. Yarın yine gel! (Seri: ${streak} gün 🔥)`;
   $('bClaim').hidden = !ready;
@@ -494,6 +554,7 @@ function claimDaily(){
   save.login = { last: todayStr(), streak };
   save.coins += v; persist();
   toast(`📅 Günlük ödül: +${v} 🪙`);
+  if((streak - 1) % 7 === 6) setTimeout(() => addGems(5, '7. gün ödülü'), 900);
   beep(784,.1,'triangle',.1); setTimeout(()=>beep(1046,.1,'triangle',.1),100); setTimeout(()=>beep(1318,.3,'triangle',.1),200);
   renderDaily(); refreshMenu();
 }
@@ -655,12 +716,12 @@ function chestLeft(){ return save.chest.day === todayStr() ? CHEST_MAX - save.ch
 function refreshChest(){
   const n = chestLeft(), b = $('bChest');
   b.disabled = n <= 0; b.style.opacity = n > 0 ? 1 : .45;
-  b.textContent = n > 0 ? `🎁 Reklam izle, +${CHEST_COINS} 🪙 (${n} hak)` : '🎁 Yarın yine gel!';
+  b.textContent = n > 0 ? `🎁 ${save.vip ? '👑 Aç' : 'Reklam izle'}, +${CHEST_COINS} 🪙 (${n} hak)` : '🎁 Yarın yine gel!';
 }
 function openChest(){
   if(chestLeft() <= 0) return;
   hideScreen('menu');
-  Ads.showRewarded(() => {
+  (save.vip ? (cb => cb()) : Ads.showRewarded)(() => {
     const used = save.chest.day === todayStr() ? save.chest.used : 0;
     save.chest = { day: todayStr(), used: used + 1 };
     save.coins += CHEST_COINS; persist();
@@ -699,6 +760,72 @@ function addGems(n, reason, quiet){
   if(tgt) flyCoins(n, tgt, '💎');
   if(typeof refreshGems === 'function') refreshGems();
 }
+// ---------- 📦 PAKETLER (elmasla) ----------
+const PACKS = [
+  { id:'starter',  icon:'🎁', name:'Başlangıç Paketi', gems:10, once:true, tag:'%60 İNDİRİM',
+    desc:'500 🪙 + Ateş roketi + Kıvılcım izi',
+    give(){ save.coins += 500; addOwn('owned','ates'); addOwn('ownedTrails','spark'); } },
+  { id:'coinS', icon:'🪙', name:'Küçük Altın Kesesi', gems:5,  desc:'300 🪙', give(){ save.coins += 300; } },
+  { id:'coinM', icon:'💰', name:'Altın Sandığı',      gems:12, tag:'+%10 BONUS', desc:'800 🪙', give(){ save.coins += 800; } },
+  { id:'coinL', icon:'🏦', name:'Altın Hazinesi',     gems:25, tag:'+%20 BONUS', desc:'1800 🪙', give(){ save.coins += 1800; } },
+  { id:'collector', icon:'🌟', name:'Koleksiyoncu Paketi', gems:100, once:true, tag:'EN İYİ DEĞER',
+    desc:'Bütün premium izler (125 💎 yerine)', give(){ P_TRAILS.forEach(t => addOwn('ownedTrails', t.id)); } },
+];
+function addOwn(key, id){ if(!save[key].includes(id)) save[key].push(id); }
+function buyPack(pk){
+  if(pk.once && save.packs.includes(pk.id)) return;
+  if(save.gems < pk.gems){ toast('Yeterli elmas yok 💎'); return; }
+  if(pk.gems >= 20 && !confirm(`${pk.name} için ${pk.gems} 💎 harcansın mı?`)) return;
+  save.gems -= pk.gems; pk.give(); if(pk.once) save.packs.push(pk.id);
+  persist(); confetti(); toast(`${pk.icon} ${pk.name} alındı!`); renderShop();
+}
+function renderPacks(){
+  const l = $('packList'); l.innerHTML = '';
+  for(const pk of PACKS){
+    const done = pk.once && save.packs.includes(pk.id);
+    const row = document.createElement('div'); row.className = 'card pcard';
+    row.innerHTML = `<div class="ic">${pk.icon}</div><div class="tx"><b>${pk.name} ${pk.tag ? `<em class="ptag" style="position:static">${pk.tag}</em>` : ''}</b><span>${pk.desc}${pk.once ? ' · tek seferlik' : ''}</span></div>`;
+    const b = document.createElement('button'); b.className = 'mode'; b.disabled = done;
+    b.textContent = done ? '✓ Alındı' : `💎 ${pk.gems}`; b.onclick = () => buyPack(pk);
+    row.appendChild(b); l.appendChild(row);
+  }
+}
+
+// ---------- 👑 VIP VE REKLAMSIZ ----------
+const VIP_COIN_BONUS = 0.25, VIP_DAILY_GEMS = 3;
+function renderVip(){
+  const l = $('vipList'); l.innerHTML = '';
+  for(const id of ['noads','vip']){
+    const pr = PRODUCTS[id], own = id === 'vip' ? save.vip : (save.noAds || save.vip);
+    const row = document.createElement('div'); row.className = 'card pcard';
+    row.innerHTML = `<div class="ic">${pr.icon}</div><div class="tx"><b>${pr.name}</b><span>${pr.desc}</span></div>`;
+    const b = document.createElement('button'); b.className = 'mode'; b.disabled = own;
+    b.textContent = own ? '✓ Aktif' : (IS_LOCAL ? 'Dene (ücretsiz)' : '🔜 Yakında');
+    b.onclick = () => Store.buy(id, () => { if(id === 'vip'){ save.vip = true; addOwn('owned','vip'); vipDaily(); } else save.noAds = true; persist(); renderShop(); refreshMenu(); });
+    row.appendChild(b); l.appendChild(row);
+  }
+}
+function vipDaily(){
+  if(save.vip && save.vipDay !== todayStr()){ save.vipDay = todayStr(); addGems(VIP_DAILY_GEMS, '👑 VIP günlük elmas'); }
+}
+
+// ---------- 💎 ELMAS KAZANMA YOLLARI ----------
+function gemAdReady(){ return save.gemAdDay !== todayStr(); }
+function watchGemAd(){
+  if(!gemAdReady()) return;
+  Ads.showRewarded(() => { save.gemAdDay = todayStr(); addGems(1, 'Reklam ödülü'); renderShop(); });
+}
+function renderGemInfo(){
+  $('gemHow').innerHTML = [
+    ['🏅','Her başarım','+2 💎'], ['🌍','Tek oyunda her 5 seviye','+1 💎'], ['🎯','Her 5. görev','+1 💎'],
+    ['📅','Günlük ödülün 7. günü','+5 💎'], ['🏆','Yeni rekor (günde bir)','+1 💎'], ['🎬','Günde bir reklam','+1 💎'],
+    ['✨','Nadir elmas meteoru','+1 💎'], ['👑','VIP: her gün','+3 💎'], ['🎁','İlk açılış hediyesi','+5 💎'],
+  ].map(r => `<div class="card"><div class="ic">${r[0]}</div><div class="tx"><b>${r[1]}</b></div><b>${r[2]}</b></div>`).join('');
+  const log = save.gemLog || [];
+  $('gemLogList').innerHTML = log.length ? log.map(g => `<div class="card"><div class="ic">💎</div><div class="tx"><b>+${g.n} · ${g.reason}</b><span>${new Date(g.t).toLocaleString('tr-TR')}</span></div></div>`).join('')
+    : '<p class="tip">Henüz elmas kazanmadın.</p>';
+}
+
 function refreshGems(){ $('mGems').textContent = save.gems; $('sGems').textContent = save.gems; }
 
 // ---------- PAYLAŞIM ----------
@@ -776,6 +903,7 @@ function countUp(el, to){
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.opacity=1; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.opacity=0,1600); }
 function refreshMenu(){
   ensureMissions(); refreshGems();
+  $('vipBadge').textContent = save.vip ? ' · 👑 VIP' : save.noAds ? ' · 🚫📺' : '';
   $('dotD').classList.toggle('on', dailyReady());
   refreshChest();
   if(CHALLENGE){ $('challenge').style.display = 'block'; $('challenge').textContent = `🎯 Arkadaşın ${CHALLENGE} puan yaptı. Geçebilir misin?`; }
@@ -913,6 +1041,7 @@ function spawnAhead(){
       addRock(G.nextT, ring);
       G.sinceP++;
       if(G.sinceP >= 10 && rand() < .5){ addPower(G.nextT, 1-ring); G.sinceP = 0; }
+      else if(rand() < .02) G.objs.push({ type:'gem', th:G.nextT, ring:1-ring });
       else if(rand() < .3) addCoin(G.nextT, 1-ring);
       G.nextT += gap() + rand()*0.75;
     }
@@ -1053,7 +1182,9 @@ function showOver(){
   $('oLevel').textContent = G.level;
   $('oNear').textContent = G.nears;
   $('oNew').style.display = G.isNew && G.score>0 ? 'block' : 'none';
-  if(G.isNew && G.score > 0 && !G.confetti){ G.confetti = true; confetti(); Platform.happyTime(); }
+  if(G.isNew && G.score > 0 && !G.confetti){ G.confetti = true; confetti(); Platform.happyTime();
+    if(save.recordGemDay !== todayStr() && G.score >= 50){ save.recordGemDay = todayStr(); addGems(1, 'Yeni rekor!'); } }
+  if(save.vip && !G.vipBonus && G.coins > 0){ G.vipBonus = Math.ceil(G.coins*VIP_COIN_BONUS); G.coins += G.vipBonus; save.coins += G.vipBonus; persist(); $('oCoins').textContent = G.coins + ' (👑 +' + G.vipBonus + ')'; }
   $('bContinue').hidden = G.continued || G.mode === 'zen';
   $('bDouble').hidden = G.doubled || G.coins === 0;
   $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on');
@@ -1236,6 +1367,9 @@ function update(dt){
           }
           burst(op.x, op.y, '#ffd34d', 10, 120);
           beep(1200,.08,'square',.05,1800);
+        } else if(o.type === 'gem' && dist < powR()+pr){
+          o.dead = true; burst(op.x, op.y, '#c38bff', 24, 200); floatText(op.x, op.y - 20, '💎 ELMAS!', '#c38bff', 22);
+          addGems(1, 'Elmas meteoru');
         } else if(o.type === 'power' && dist < powR()+pr){
           o.dead = true; takePower(o, op.x, op.y);
         } else if(o.type === 'rock' && G.inv <= 0 && G.ghost <= 0 && dist < rockR(o) + pr*0.75){
@@ -1436,6 +1570,13 @@ function draw(){
     for(const o of G.objs){
       const p = objPos(o);
       if(o.type === 'coin') drawCoin(p.x, p.y);
+      else if(o.type === 'gem'){
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(T*2); const r = powR()*(1 + .12*Math.sin(T*8));
+        ctx.shadowColor = '#c38bff'; ctx.shadowBlur = 24; ctx.fillStyle = '#c38bff';
+        ctx.beginPath(); ctx.moveTo(0,-r); ctx.lineTo(r*.8,0); ctx.lineTo(0,r); ctx.lineTo(-r*.8,0); ctx.closePath(); ctx.fill();
+        ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.moveTo(0,-r); ctx.lineTo(r*.3,0); ctx.lineTo(0,r*.2); ctx.lineTo(-r*.3,0); ctx.fill();
+        ctx.restore();
+      }
       else if(o.type === 'power') drawPower(p.x, p.y, o.kind);
       else if(o.sat) drawSat(p.x, p.y, o);
       else {
@@ -1519,6 +1660,7 @@ function draw(){
   ctx.restore();
 
   if(G && (state === 'play' || state === 'pause')) drawHudCanvas();
+  if(save.vip && G && state === 'play'){ ctx.strokeStyle = `rgba(255,211,77,${.35 + .15*Math.sin(T*3)})`; ctx.lineWidth = 4; ctx.strokeRect(2,2,W-4,H-4); }
 }
 
 function drawHudCanvas(){
@@ -1760,7 +1902,7 @@ $('bAgain').onclick = () => {
   // Adil reklam: oyunun ilk 2 dakikasında ve çok kısa oyunlardan sonra geçiş reklamı yok
   if(G && G.time >= 20) runsSinceAd++;
   const warm = (performance.now() - SESSION_START) > 120000;
-  if(warm && runsSinceAd >= 3){ runsSinceAd = 0; hideAll(); Ads.showInterstitial(startGame); }
+  if(warm && runsSinceAd >= 3 && !save.noAds && !save.vip){ runsSinceAd = 0; hideAll(); Ads.showInterstitial(startGame); }
   else startGame();
 };
 $('bMenu').onclick = () => { hideAll(); $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on'); state = 'menu'; G = null; refreshMenu(); showScreen('menu'); };
@@ -1825,9 +1967,9 @@ function renderItems(el, items, ownedKey, selKey, swatch){
 }
 function renderShop(){
   $('sCoins').textContent = save.coins; refreshGems();
-  renderItems($('shopList'), SKINS, 'owned', 'skin', s => {
+  renderItems($('shopList'), SKINS.filter(k => !k.vipOnly || save.vip), 'owned', 'skin', s => {
     const bg = s.color === 'rainbow' ? 'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)'
-             : s.color === 'lava' ? 'radial-gradient(#ffd34d,#ff5a1f,#8a1500)' : s.color;
+             : s.color === 'lava' ? 'radial-gradient(#ffd34d,#ff5a1f,#8a1500)' : s.color === 'vipgold' ? 'radial-gradient(#fff6c8,#ffd34d,#b88f15)' : s.color;
     return `<div class="sw" style="background:${bg}"></div>`;
   });
   renderItems($('shapeList'), SHAPES, 'ownedShapes', 'shape', s => `<div class="sw" style="font-size:26px;line-height:34px">${s.icon}</div>`);
@@ -1836,6 +1978,8 @@ function renderShop(){
   renderItems($('pShapeList'), P_SHAPES, 'ownedShapes', 'shape', ico);
   renderItems($('pTrailList'), P_TRAILS, 'ownedTrails', 'trail', ico);
   renderItems($('pPlanetList'), P_PLANETS, 'ownedPlanets', 'planetTheme', ico);
+  renderPacks(); renderVip();
+  $('bGemAd').disabled = !gemAdReady(); $('bGemAd').textContent = gemAdReady() ? '🎬 Reklam izle, +1 💎' : '✓ Bugünkü reklam elması alındı';
   renderUpg();
   // sekmeler
   document.querySelectorAll('#shopTabs [data-tab]').forEach(b => b.classList.toggle('sel', b.dataset.tab === shopTab));
@@ -1892,6 +2036,11 @@ function renderUpg(){
 }
 // ---------- MENÜ DÜĞMELERİ ----------
 $('bChest').onclick = openChest;
+$('bGemAd').onclick = watchGemAd;
+$('bRestore').onclick = () => Store.restore();
+$('bGemInfo').onclick = () => { hideScreen('shop'); renderGemInfo(); showScreen('gemInfo'); };
+$('bGemInfoBack').onclick = () => { hideScreen('gemInfo'); renderShop(); showScreen('shop'); };
+$('bThanks').onclick = () => hideScreen('thanks');
 $('bStats').onclick = () => { hideScreen('ach'); renderStats(); showScreen('statsScr'); };
 $('bStatsBack').onclick = () => { hideScreen('statsScr'); renderAch(); showScreen('ach'); };
 $('bShare').onclick = shareScore;
@@ -1905,6 +2054,8 @@ $('bShop').onclick = () => { hideScreen('menu'); renderShop(); showScreen('shop'
 $('bShopBack').onclick = () => { hideScreen('shop'); refreshMenu(); showScreen('menu'); };
 
 refreshMenu();
+if(!save.giftGiven){ save.giftGiven = true; setTimeout(() => addGems(5, '🎁 Hoş geldin hediyesi'), 1200); }
+vipDaily();
 if(dailyReady()){ hideScreen('menu'); renderDaily(); showScreen('daily'); }
 
 Platform.loadingFinished();

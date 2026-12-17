@@ -57,40 +57,40 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **Varsayılan:** Seviyeye göre değişen normal temaya dönme
 
 ### 5.6 Premium Paketler
-- [ ] **Başlangıç paketi:** Altın + roket + iz birlikte, indirimli
-- [ ] **Paket kartı:** İçindekileri simgelerle gösterir
-- [ ] **Tek seferlik:** Paket bir kez alınabilir
-- [ ] **Altın paketleri:** Elmasla altın satın alma (küçük/orta/büyük)
-- [ ] **Bonus yüzdesi:** Büyük paketlerde "+%20 bonus" etiketi
-- [ ] **Koleksiyoncu paketi:** Tüm premium izler bir arada
-- [ ] **Paket satın alma kutlaması:** Konfeti ve ses
+- [x] **Başlangıç paketi:** Altın + roket + iz birlikte, indirimli
+- [x] **Paket kartı:** İçindekileri simgelerle gösterir
+- [x] **Tek seferlik:** Paket bir kez alınabilir
+- [x] **Altın paketleri:** Elmasla altın satın alma (küçük/orta/büyük)
+- [x] **Bonus yüzdesi:** Büyük paketlerde "+%20 bonus" etiketi
+- [x] **Koleksiyoncu paketi:** Tüm premium izler bir arada
+- [x] **Paket satın alma kutlaması:** Konfeti ve ses
 
 ### 5.7 Reklamsız Paket
-- [ ] **Reklamsız ürünü:** Geçiş reklamlarını kapatır
-- [ ] **Ödüllü reklamlar kalır:** İsteyen yine reklamla ödül alabilir
-- [ ] **Reklamsız rozeti:** Menüde 🚫📺 simgesi
-- [ ] **Ödeme kancası:** Gerçek ödeme için `Store.buy()` yeri
-- [ ] **Deneme modu:** Yerelde ücretsiz denenir, canlıda "Yakında"
-- [ ] **Satın alımı geri yükle:** "Satın alımları geri yükle" düğmesi (kanca)
-- [ ] **Teşekkür ekranı:** Satın alma sonrası teşekkür mesajı
+- [x] **Reklamsız ürünü:** Geçiş reklamlarını kapatır
+- [x] **Ödüllü reklamlar kalır:** İsteyen yine reklamla ödül alabilir
+- [x] **Reklamsız rozeti:** Menüde 🚫📺 simgesi
+- [x] **Ödeme kancası:** Gerçek ödeme için `Store.buy()` yeri
+- [x] **Deneme modu:** Yerelde ücretsiz denenir, canlıda "Yakında"
+- [x] **Satın alımı geri yükle:** "Satın alımları geri yükle" düğmesi (kanca)
+- [x] **Teşekkür ekranı:** Satın alma sonrası teşekkür mesajı
 
 ### 5.8 VIP Üyelik
-- [ ] **VIP durumu:** Premium üyelik bayrağı
-- [ ] **Günlük VIP elması:** VIP her gün +3 elmas
-- [ ] **Altın bonusu:** VIP'ye her oyunda +%25 altın
-- [ ] **VIP çerçevesi:** HUD'da altın çerçeve
-- [ ] **VIP rengi:** Özel "VIP" roket rengi
-- [ ] **VIP sandığı:** Hediye sandığı reklamsız açılır
-- [ ] **VIP bilgi ekranı:** Avantajların listesi
+- [x] **VIP durumu:** Premium üyelik bayrağı
+- [x] **Günlük VIP elması:** VIP her gün +3 elmas
+- [x] **Altın bonusu:** VIP'ye her oyunda +%25 altın
+- [x] **VIP çerçevesi:** HUD'da altın çerçeve
+- [x] **VIP rengi:** Özel "VIP" roket rengi
+- [x] **VIP sandığı:** Hediye sandığı reklamsız açılır
+- [x] **VIP bilgi ekranı:** Avantajların listesi
 
 ### 5.9 Elmas Kazanma Yolları
-- [ ] **Reklamla elmas:** Günde 1 kez reklam izle, +1 elmas
-- [ ] **7. gün elması:** Günlük ödülün 7. günü +5 elmas
-- [ ] **Rekor elması:** Yeni rekor kırınca +1 elmas (günde bir)
-- [ ] **İlk oyun hediyesi:** Yeni oyuncuya 5 elmas
-- [ ] **Elmas meteoru:** Çok nadir parlayan meteor, kırınca elmas
-- [ ] **Elmas geçmişi:** Son kazanılan elmasların listesi
-- [ ] **Elmas ipucu ekranı:** Elmas nasıl kazanılır açıklaması
+- [x] **Reklamla elmas:** Günde 1 kez reklam izle, +1 elmas
+- [x] **7. gün elması:** Günlük ödülün 7. günü +5 elmas
+- [x] **Rekor elması:** Yeni rekor kırınca +1 elmas (günde bir)
+- [x] **İlk oyun hediyesi:** Yeni oyuncuya 5 elmas
+- [x] **Elmas meteoru:** Çok nadir parlayan meteor, kırınca elmas
+- [x] **Elmas geçmişi:** Son kazanılan elmasların listesi
+- [x] **Elmas ipucu ekranı:** Elmas nasıl kazanılır açıklaması
 
 ---
 
