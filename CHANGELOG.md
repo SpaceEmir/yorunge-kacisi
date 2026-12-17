@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## 2.1.1
+- 🐞 Önemli düzeltme: 2.0'da meteora çarpınca ölünmüyordu (tanımsız bir değişken çarpışmayı kapatıyordu). Artık meteora, çite, lazere ve boss saldırısına çarpınca ölünür
+- ⚖️ Uzun kombolarda altın değeri en fazla +3 ile sınırlandı
+- ☄️ "Son şans" kaldırıldı: meteora çarpınca ölürsün (sadece görünen kalkan/güç korur)
+
 ## 2.1.0 (17 Aralık 2026)
 - 🚀 Normal, Günlük, Zen, Turbo, Ritim ve Düello modları ilk hâli gibi: sadece meteorlar (+ altın ve güçlendirmeler)
 - 🌌 Yeni Macera modu: çitler, lazerler, kara delikler, boss'lar, güneş patlamaları, gezegen olayları ve 3. yörünge

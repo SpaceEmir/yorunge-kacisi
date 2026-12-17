@@ -179,7 +179,7 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **Hedef halkası:** İçinden geçince bonus puan
 - [x] **Sıradaki meteor oku:** Ekran kenarında yaklaşan tehlike oku
 - [x] **Yakın kaçış titreşimi:** Ekran hafif sarsılır
-- [x] **Son şans:** Ölmeden önce 0.3 sn yavaş çekim uyarısı (günde 1)
+- [x] ~~**Son şans:** Ölmeden önce 0.3 sn yavaş çekim uyarısı (günde 1)~~ → Emir'in isteğiyle kaldırıldı: meteora çarpınca ölünür
 - [x] **Puan çarpanı yıldızı:** Toplayınca 10 sn x2 puan
 - [x] **Yörünge kilidi:** Bazı anlarda bir yörünge kapanır (uyarılı)
 - [x] **Mesafe sayacı:** Kaç km uçtuğunu gösterir

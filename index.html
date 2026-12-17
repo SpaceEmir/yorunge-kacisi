@@ -852,8 +852,8 @@ const CONFIG = {
 };
 const LOAD_T0 = performance.now();
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const VERSION = '2.1.0';
-const NEWS = ['🚀 Normal mod ilk hâli gibi: sadece meteorlardan kaç!','🌌 Yeni Macera modu: bütün engeller ve boss\'lar burada','💳 Gerçek parayla elmas paketleri (yakında)','💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
+const VERSION = '2.1.1';
+const NEWS = ['☄️ Meteora çarpınca ölürsün, ilk hâli gibi (Son şans kaldırıldı)','🚀 Normal mod ilk hâli gibi: sadece meteorlardan kaç!','🌌 Yeni Macera modu: bütün engeller ve boss\'lar burada','💳 Gerçek parayla elmas paketleri (yakında)','💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
 window.addEventListener('error', e => { if(String(e.message).includes('ResizeObserver')) return; const b = document.getElementById('errBox'); if(b && state === 'play') b.style.display = 'flex'; console.error(e.message); });
 const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, inviteUsed:false, invitesSent:0, ideas:[], funnel:{}, buys:{}, returnMis:null, v:2, adStats:null, extraMis:'', boxAdDay:'', nextShield:0, offers:{}, firstPlay:0, supporter:false, playDates:[], wish:[], wishNotified:[], deaths:{}, sessionChest:0, goal3:{ d:'', n:0, done:false }, freezeWeek:-1, bdayYear:0, gemSpent:[], cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 const DEFAULTS = JSON.parse(JSON.stringify(save));
@@ -1648,12 +1648,14 @@ function newGame(){
     streak:0, comboT:0, nears:0, level:1,
     shield:false, magnet:0, slow:0, sinceP:0,
     switchTh:-99, switchFrom:1, flash:0, banner:null,
-    time:0, flare:null, flareCD:4, dbl:0, ghost:0, mini:0, chain:0, perfects:0,
+    time:0, flare:null, flareCD:4, dbl:0, ghost:0, mini:0, turbo:0, laserP:0, stop:0, rain:0, clone:0, starT:0, lockT:0, iceT:0, jumpT:0, jumpCD:0, pilotWow:0, planetWow:0, chain:0, perfects:0,
     ease: (save.recent.length >= 2 && save.recent.reduce((a,b)=>a+b,0)/save.recent.length < 8) ? 0.85 : 1
   };
 }
 const angOf = th => G.flipAng + G.dir*(th - G.flipTh);
 const MAX_MULT = 10;
+// Şu an çarpışmadan korunuyor mu? (sadece görünen güçler korur)
+const protectedNow = () => (G.inv > 0) || (G.ghost > 0) || (G.turbo > 0);
 const mult  = () => 1 + Math.min(G.streak, MAX_MULT - 1);
 
 function startGame(){
@@ -2049,13 +2051,7 @@ function hurt(x, y, o){
     beep(260,.2,'sine',.08,180);
     return false;
   }
-  // SON ŞANS: günde bir kez ölüm yerine yavaş çekim ve kurtuluş
-  if(save.lastChanceDay !== todayStr() && G.mode !== 'daily' && !G.camp){
-    save.lastChanceDay = todayStr(); persist();
-    G.inv = 1.3; timeScale = 0.2; shake = 10; if(o){ o.dead = true; shatter(x, y, o); }
-    floatText(p.x, p.y - 30, '🍀 SON ŞANS!', '#3dffa0', 24); toast('🍀 Son şans! (günde bir kez)'); beep(523,.4,'sine',.1,1046);
-    return false;
-  }
+  // ("Son şans" kaldırıldı: meteora çarpınca ölünür. Sadece görünen kalkan veya güç korur.)
   die(); return true;
 }
 
@@ -3085,7 +3081,7 @@ function updateArcs(dt){
       const near = G.switchFrom === o.ring && G.ring !== o.ring && (G.theta - G.switchTh) < o.w + 0.7;
       if(near){ bossDamage((G.theta - G.switchTh) < o.w + 0.4 ? 2 : 1); const p = playerPos(); floatText(p.x, p.y - 26, '✂️ KESTİN!', '#fff', 18); }
     }
-    if(Math.abs(d) < o.w/2 && Math.abs(G.rf - ringF(o.ring)) < 0.35/(nRings()-1) && G.inv <= 0 && G.ghost <= 0 && G.turbo <= 0){
+    if(Math.abs(d) < o.w/2 && Math.abs(G.rf - ringF(o.ring)) < 0.35/(nRings()-1) && !protectedNow()){
       const p = playerPos(); if(hurt(p.x, p.y, null)) return true;
     }
   }
@@ -3769,12 +3765,12 @@ function update(dt){
       if(o.type === 'laser'){
         if(!o.passed) o.th -= 0.35*G.omega*dt;
         if(!o.passed && d < -0.1){ o.passed = true; G.score += 2; updateHud(); }
-        if(Math.abs(d) < 0.07 && G.rf <= ringF(o.k) + 0.25 && G.inv <= 0 && G.ghost <= 0){ const p2 = playerPos(); if(hurt(p2.x, p2.y, null)) return; }
+        if(Math.abs(d) < 0.07 && G.rf <= ringF(o.k) + 0.25 && !protectedNow()){ const p2 = playerPos(); if(hurt(p2.x, p2.y, null)) return; }
         continue;
       }
       if(o.type === 'fence'){
         if(!o.passed && d < -0.08){ o.passed = true; if(G.jumpT > 0){ G.score += 3; track('jumps', 1); const p2 = playerPos(); floatText(p2.x, p2.y - 26, 'ZIPLADIN! +3', '#7cf', 18); updateHud(); } }
-        if(Math.abs(d) < 0.06 && G.jumpT <= 0 && G.inv <= 0 && G.ghost <= 0){ const p2 = playerPos(); if(hurt(p2.x, p2.y, null)) return; }
+        if(Math.abs(d) < 0.06 && !(G.jumpT > 0) && !protectedNow()){ const p2 = playerPos(); if(hurt(p2.x, p2.y, null)) return; }
         continue;
       }
       if(o.type === 'hole'){
@@ -3809,7 +3805,7 @@ function update(dt){
         if(G.duel && o.type !== 'rock') continue;   // düelloda altın/güç yok
         if(o.type === 'coin' && (dist < coinR()+pr || o.pull >= 1)){
           if(G.card && G.card.id === 'nocoin'){ o.dead = true; const p2 = playerPos(); floatText(p2.x, p2.y - 26, '🃏 Altına dokundun!', '#ff5a5a', 18); die(); return; }
-          const v = ((G.dbl > 0 ? 2 : 1) * (G.mode === 'turbo' ? 2 : 1) * (wk('gold') ? 2 : 1) * (goldHour() ? 2 : 1)) + Math.floor((G.streak || 0)/3);
+          const v = ((G.dbl > 0 ? 2 : 1) * (G.mode === 'turbo' ? 2 : 1) * (wk('gold') ? 2 : 1) * (goldHour() ? 2 : 1)) + Math.floor(Math.min(G.streak || 0, MAX_MULT - 1)/3);   // kombo en fazla +3
           o.dead = true; G.coins += v; save.coins += v; updateHud(); track('coins', v);
           if(v > 1) floatText(op.x, op.y - 14, '+' + v, '#ffd34d', 14);
           G.chain++;
@@ -3828,7 +3824,7 @@ function update(dt){
           addGems(1, 'Elmas meteoru');
         } else if(o.type === 'power' && dist < powR()+pr){
           o.dead = true; takePower(o, op.x, op.y);
-        } else if(o.type === 'rock' && G.inv <= 0 && G.ghost <= 0 && G.turbo <= 0 && dist < rockR(o) + pr*0.75){
+        } else if(o.type === 'rock' && !protectedNow() && dist < rockR(o) + pr*0.75){
           if(o.ice){
             o.dead = true; G.iceT = 2; G.inv = 0.5; shatter(op.x, op.y, o); burst(op.x, op.y, '#bfe9ff', 20, 160);
             floatText(p.x, p.y - 26, '❄️ DONDUN!', '#bfe9ff', 18); beep(900,.3,'sine',.08,300);

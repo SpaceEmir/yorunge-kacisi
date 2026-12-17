@@ -59,10 +59,14 @@ window.runAllTests = async function(){
   const out = [], row = (name, ok, info) => out.push({ name, ok, info });
   try{
     save.autoQ = false; save.lastChanceDay = todayStr();
+    // dokunmadan oynayınca meteora çarpıp ölmeli (çarpışma çalışıyor mu?)
+    { const r = []; for(const m of ['normal','adventure','turbo']){ save.mode = m; startGame(); G.shield = false; let i = 0; while(state === 'play' && i < 60*20){ update(1/60); i++; } r.push(m + ':' + (state === 'play' ? 'ÖLMEDİ' : (i/60).toFixed(1) + 'sn')); while(state === 'dying') update(1/60); }
+      row('Meteora çarpınca ölüm', !r.some(x => x.includes('ÖLMEDİ')), r.join(' · ')); }
     const sm = JSON.parse(smoke()); const bad = Object.entries(sm).filter(([k,v]) => v !== 'ok');
     row('Menü düğmeleri', !bad.length, bad.length ? bad.map(x => x.join(':')).join(', ') : Object.keys(sm).length + ' düğme');
     for(const m of ['normal','daily','zen','turbo','rhythm']){ save.mode = m; const r = JSON.parse(runBotDraw(2, 60)); row(`Mod: ${m}`, !r.err, r.err ? r.err.slice(0,120) : `seviye ${r.lvl}`); }
     save.mode = 'normal';
+    deaths.length = 0;
     const fr = JSON.parse(runBot(4, 150)); row('Adalet (bot ölümleri)', fr.deaths.length <= 1 && !fr.errors.length, fr.runs + (fr.deaths.length ? ` · ${fr.deaths.length} ölüm` : ''));
     const fails = []; window.playStory = (k, then) => then && then();
     for(const L of LEVELS){ playLevel(L); let i = 0; while(state === 'play' && i < 60*240){ bot(); update(1/60); i++; } while(state === 'dying') update(1/60); if(!save.camp.stars[L.i]){ fails.push(lvlName(L)); save.camp.stars[L.i] = 1; } }
