@@ -93,6 +93,7 @@ h2{font-size:28px}
   <div class="tag">Uzay Macerası</div>
   <h1>Yörünge<br>Kaçışı</h1>
   <p class="sub">Dokunarak iç ve dış yörünge arasında geç, meteorlardan kaç, altınları topla!</p>
+  <p class="tip" id="challenge" style="display:none;color:#ffd34d;opacity:1;font-weight:700;font-size:15px"></p>
   <p class="tip">💡 Meteordan <b>son anda</b> kaçarsan KOMBO yaparsın ve puanın katlanır!</p>
   <div class="legend"><span>🛡️ Kalkan</span><span>🧲 Mıknatıs</span><span>⏳ Yavaş</span><span>💰 2x</span><span>👻 Hayalet</span><span>🔹 Mini</span></div>
   <div class="modes" id="modes"></div>
@@ -180,6 +181,7 @@ h2{font-size:28px}
   <button class="btn green" id="bContinue">🎬 Reklam izle, devam et</button>
   <button class="btn gold" id="bDouble">🎬 Altınları 2 katına çıkar</button>
   <button class="btn" id="bAgain">↻ Tekrar Oyna</button>
+  <button class="btn ghost" id="bShare">📤 Skorunu paylaş</button>
   <button class="btn ghost" id="bMenu">Ana Menü</button>
 </div>
 
@@ -586,6 +588,50 @@ function flyCoins(n, target){
   target.animate([{ transform:'scale(1)' }, { transform:'scale(1.5)' }, { transform:'scale(1)' }], { duration:400, delay:700 + k*60 });
 }
 
+// ---------- PAYLAŞIM ----------
+const GAME_URL = location.origin + location.pathname;
+const CHALLENGE = (() => { const v = parseInt(new URLSearchParams(location.search).get('hedef')); return v > 0 && v < 1e7 ? v : 0; })();
+
+// Paylaşmak için skorlu bir resim çizer
+function scoreCard(){
+  const c = document.createElement('canvas'); c.width = 600; c.height = 600;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0,0,600,600); g.addColorStop(0,'#0b1030'); g.addColorStop(1,'#2a0f40');
+  x.fillStyle = g; x.fillRect(0,0,600,600);
+  for(let i=0;i<120;i++){ x.fillStyle = `rgba(255,255,255,${Math.random()*.8})`; x.fillRect(Math.random()*600, Math.random()*600, 2, 2); }
+  x.strokeStyle = 'rgba(255,255,255,.2)'; x.setLineDash([6,12]); x.lineWidth = 3;
+  x.beginPath(); x.arc(300,330,170,0,Math.PI*2); x.stroke(); x.setLineDash([]);
+  const pg = x.createRadialGradient(270,300,10,300,330,80); pg.addColorStop(0,'#9fd8ff'); pg.addColorStop(1,'#3b2a8a');
+  x.fillStyle = pg; x.beginPath(); x.arc(300,330,80,0,Math.PI*2); x.fill();
+  x.textAlign = 'center'; x.fillStyle = '#7cf'; x.font = '900 52px system-ui, sans-serif';
+  x.fillText('Yörünge Kaçışı', 300, 90);
+  x.fillStyle = '#fff'; x.font = '900 96px system-ui, sans-serif'; x.fillText(G.score, 300, 360);
+  x.font = '600 24px system-ui, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)';
+  x.fillText(`${MODES[G.mode].icon} ${MODES[G.mode].name} · 🌍 Seviye ${G.level} · ⚡ ${G.nears} yakın kaçış`, 300, 545);
+  x.fillStyle = '#ffd34d'; x.font = '800 26px system-ui, sans-serif'; x.fillText('Beni geçebilir misin? 🚀', 300, 150);
+  return c;
+}
+async function shareScore(){
+  const link = `${GAME_URL}?hedef=${G.score}`;
+  const text = `Yörünge Kaçışı'nda ${G.score} puan yaptım! 🚀 Beni geçebilir misin?`;
+  try{
+    const blob = await new Promise(r => scoreCard().toBlob(r, 'image/png'));
+    const file = new File([blob], 'yorunge-kacisi-skor.png', { type:'image/png' });
+    if(navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], text: text + ' ' + link }); return; }
+    if(navigator.share){ await navigator.share({ title:'Yörünge Kaçışı', text, url: link }); return; }
+  }catch(e){ if(e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(text + ' ' + link); toast('📋 Skor linki kopyalandı!'); }
+  catch(e){ toast(link); }
+}
+function checkChallenge(){
+  if(CHALLENGE && G && !G.beatFriend && G.score > CHALLENGE){
+    G.beatFriend = true;
+    toast(`🎉 Arkadaşının ${CHALLENGE} puanını geçtin!`);
+    const p = playerPos(); floatText(p.x, p.y - 40, 'ARKADAŞINI GEÇTİN! 🎉', '#ffd34d', 20);
+    beep(784,.1,'triangle',.1); setTimeout(()=>beep(1046,.25,'triangle',.1),120);
+  }
+}
+
 // ---------- GERİ BİLDİRİM ----------
 function vib(p){ if(save.vib !== false && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} }
 function confetti(){
@@ -619,6 +665,7 @@ function refreshMenu(){
   ensureMissions();
   $('dotD').classList.toggle('on', dailyReady());
   refreshChest();
+  if(CHALLENGE){ $('challenge').style.display = 'block'; $('challenge').textContent = `🎯 Arkadaşın ${CHALLENGE} puan yaptı. Geçebilir misin?`; }
   const newAch = save.ach.length - save.achSeen;
   $('dotA').textContent = newAch; $('dotA').classList.toggle('on', newAch > 0);
   $('mBest').textContent = modeBest(save.mode); $('mCoins').textContent = save.coins;
@@ -775,6 +822,7 @@ function objPos(o){
 
 function updateHud(){
   $('hudScore').textContent = G.score;
+  checkChallenge();
   $('hudCoins').textContent = '🪙 ' + G.coins;
 }
 function bumpScore(){
@@ -1596,6 +1644,7 @@ function renderUpg(){
 }
 // ---------- MENÜ DÜĞMELERİ ----------
 $('bChest').onclick = openChest;
+$('bShare').onclick = shareScore;
 $('bSettings').onclick = () => { hideScreen('menu'); refreshToggles(); showScreen('settings'); };
 $('bDaily').onclick = () => { hideScreen('menu'); renderDaily(); showScreen('daily'); };
 $('bClaim').onclick = claimDaily;

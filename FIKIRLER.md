@@ -104,9 +104,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Önizleme:** Seçili roket mağazada döner şekilde görünür
 
 ### 4.3 Paylaşım
-- [ ] **Skor paylaş:** Telefonun paylaş menüsüyle skoru gönder (yoksa panoya kopyala)
-- [ ] **Skor kartı:** Paylaşmak için skorlu bir resim oluştur
-- [ ] **Meydan okuma linki:** Linke tıklayan arkadaş "Bu skoru geç!" hedefiyle başlar
+- [x] **Skor paylaş:** Telefonun paylaş menüsüyle skoru gönder (yoksa panoya kopyala)
+- [x] **Skor kartı:** Paylaşmak için skorlu bir resim oluştur
+- [x] **Meydan okuma linki:** Linke tıklayan arkadaş "Bu skoru geç!" hedefiyle başlar
 
 ### 4.4 Uygulama Gibi Çalışma (PWA)
 - [ ] **Ana ekrana ekle:** Telefon ana ekranına uygulama gibi eklenebilir
