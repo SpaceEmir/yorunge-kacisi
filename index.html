@@ -13,16 +13,18 @@ canvas{display:block;position:fixed;inset:0}
 .screen.on{display:flex}
 h1{font-size:clamp(36px,10vw,60px);line-height:1.05;background:linear-gradient(90deg,#7cf,#c8f);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:28px}
-.sub{opacity:.75;font-size:15px;max-width:320px}
+.sub{opacity:.75;font-size:15px;max-width:330px}
+.tip{font-size:13px;opacity:.6;max-width:320px}
 .btn{border:0;border-radius:14px;padding:14px 26px;font-size:18px;font-weight:700;color:#05060f;background:#7cf;cursor:pointer;min-width:240px;box-shadow:0 4px 0 #3a7fa8;font-family:inherit}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #3a7fa8}
 .btn.gold{background:#ffd34d;box-shadow:0 4px 0 #b88f15}
 .btn.green{background:#3dffa0;box-shadow:0 4px 0 #1f9e60}
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);box-shadow:none}
 .btn[hidden]{display:none}
-.stats{display:flex;gap:20px;font-size:17px;font-weight:600}
+.stats{display:flex;gap:18px;font-size:16px;font-weight:600;flex-wrap:wrap;justify-content:center}
 .big{font-size:72px;font-weight:800;line-height:1}
 .tag{font-size:13px;opacity:.6;letter-spacing:2px;text-transform:uppercase}
+.legend{display:flex;gap:14px;font-size:13px;opacity:.8}
 #hud{position:fixed;top:0;left:0;right:0;height:70px;pointer-events:none;display:none}
 #hud.on{display:block}
 #hudCoins{position:absolute;left:16px;top:16px;font-weight:700;font-size:20px}
@@ -48,7 +50,9 @@ h2{font-size:28px}
 <div class="screen on" id="menu">
   <div class="tag">Uzay Macerası</div>
   <h1>Yörünge<br>Kaçışı</h1>
-  <p class="sub">Roketin gezegenin etrafında dönüyor. Dokunarak iç ve dış yörünge arasında geç, meteorlardan kaç, altınları topla!</p>
+  <p class="sub">Dokunarak iç ve dış yörünge arasında geç, meteorlardan kaç, altınları topla!</p>
+  <p class="tip">💡 Meteordan <b>son anda</b> kaçarsan KOMBO yaparsın ve puanın katlanır!</p>
+  <div class="legend"><span>🛡️ Kalkan</span><span>🧲 Mıknatıs</span><span>⏳ Yavaş zaman</span></div>
   <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span></div>
   <button class="btn" id="bPlay">▶ OYNA</button>
   <button class="btn ghost" id="bShop">🚀 Roketler</button>
@@ -68,6 +72,7 @@ h2{font-size:28px}
   <div class="big" id="oScore">0</div>
   <div id="oNew" style="color:#ffd34d;font-weight:800;display:none">✨ YENİ REKOR! ✨</div>
   <div class="stats"><span>🏆 <b id="oBest">0</b></span><span>🪙 +<b id="oCoins">0</b></span></div>
+  <div class="stats" style="font-size:14px;opacity:.8"><span>🌍 Seviye <b id="oLevel">1</b></span><span>⚡ Yakın kaçış <b id="oNear">0</b></span></div>
   <button class="btn green" id="bContinue">🎬 Reklam izle, devam et</button>
   <button class="btn gold" id="bDouble">🎬 Altınları 2 katına çıkar</button>
   <button class="btn" id="bAgain">↻ Tekrar Oyna</button>
@@ -125,17 +130,25 @@ function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); 
 
 // ---------- ROKETLER ----------
 const SKINS = [
-  { id:'klasik', name:'Klasik',     color:'#77ccff', price:0   },
-  { id:'ates',   name:'Ateş',       color:'#ff6a3d', price:100 },
-  { id:'zumrut', name:'Zümrüt',     color:'#3dffa0', price:250 },
-  { id:'mor',    name:'Nebula',     color:'#c38bff', price:500 },
-  { id:'altin',  name:'Altın',      color:'#ffd34d', price:900 },
+  { id:'klasik', name:'Klasik',     color:'#77ccff', price:0    },
+  { id:'ates',   name:'Ateş',       color:'#ff6a3d', price:100  },
+  { id:'zumrut', name:'Zümrüt',     color:'#3dffa0', price:250  },
+  { id:'mor',    name:'Nebula',     color:'#c38bff', price:500  },
+  { id:'altin',  name:'Altın',      color:'#ffd34d', price:900  },
   { id:'gokk',   name:'Gökkuşağı',  color:'rainbow', price:1500 },
 ];
 function skinColor(id){
   const s = SKINS.find(k=>k.id===id) || SKINS[0];
   return s.color === 'rainbow' ? `hsl(${(T*140)%360},100%,65%)` : s.color;
 }
+
+// ---------- GÜÇLENDİRMELER ----------
+const POWERS = {
+  shield: { icon:'🛡️', color:'#5ad1ff', name:'KALKAN!'       },
+  magnet: { icon:'🧲', color:'#ff5a8a', name:'MIKNATIS!'     },
+  slow:   { icon:'⏳', color:'#b98cff', name:'YAVAŞ ZAMAN!'  },
+};
+const MAGNET_TIME = 8, SLOW_TIME = 5;
 
 // ---------- SES ----------
 let AC = null;
@@ -173,8 +186,9 @@ function resize(){
   R1 = m*0.24;      // iç yörünge
   R2 = m*0.40;      // dış yörünge
   stars = [];
-  const n = Math.round(W*H/5000);
-  for(let i=0;i<n;i++) stars.push({ x:Math.random()*W, y:Math.random()*H, s:Math.random()*1.6+.3, p:Math.random()*6 });
+  const maxR = Math.hypot(W, H)/2 + 20;
+  const n = Math.round(W*H/4500);
+  for(let i=0;i<n;i++) stars.push({ r:Math.sqrt(Math.random())*maxR, a:Math.random()*Math.PI*2, s:Math.random()*1.6+.3, p:Math.random()*6 });
 }
 addEventListener('resize', resize);
 resize();
@@ -182,6 +196,7 @@ resize();
 const ringR   = i => i===0 ? R1 : R2;
 const playerR = () => PR*0.24;
 const coinR   = () => PR*0.17;
+const powR    = () => PR*0.24;
 const rockR   = o => PR*0.27*o.size;
 
 // ---------- EKRAN YÖNETİMİ ----------
@@ -190,24 +205,31 @@ function showScreen(id){ $(id).classList.add('on'); }
 function hideScreen(id){ $(id).classList.remove('on'); }
 function hideAll(){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); }
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.opacity=1; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.opacity=0,1600); }
-
 function refreshMenu(){ $('mBest').textContent = save.best; $('mCoins').textContent = save.coins; }
 
 // ---------- OYUN DURUMU ----------
 let state = 'menu';            // menu | play | dying | over | pause
 let G = null, T = 0, demoTheta = 0, shake = 0, dieTimer = 0, runsSinceAd = 0;
-let particles = [];
+let particles = [], floaters = [];
 
+// theta = katedilen yol (hep artar). Ekrandaki açı angOf() ile hesaplanır;
+// seviye atlayınca dönüş yönü tersine döner.
 function newGame(){
   G = {
-    theta: -Math.PI/2, ring: 1, rf: 1, omega: 1.7,
-    score: 0, coins: 0, objs: [], nextT: -Math.PI/2 + 2.4,
-    inv: 0, continued: false, doubled: false, trail: []
+    theta:0, flipTh:0, flipAng:-Math.PI/2, dir:1,
+    ring:1, rf:1, omega:1.7,
+    score:0, passed:0, coins:0, objs:[], nextT:2.4,
+    inv:0, continued:false, doubled:false, trail:[],
+    streak:0, comboT:0, nears:0, level:1,
+    shield:false, magnet:0, slow:0, sinceP:0,
+    switchTh:-99, switchFrom:1, flash:0, banner:null
   };
 }
+const angOf = th => G.flipAng + G.dir*(th - G.flipTh);
+const mult  = () => 1 + Math.min(G.streak, 4);
 
 function startGame(){
-  newGame(); hideAll();
+  newGame(); hideAll(); floaters = [];
   $('hud').classList.add('on');
   state = 'play';
   updateHud();
@@ -216,37 +238,98 @@ function startGame(){
 
 function switchRing(){
   if(state !== 'play') return;
+  G.switchFrom = G.ring; G.switchTh = G.theta;
   G.ring = 1 - G.ring;
   const p = playerPos();
   burst(p.x, p.y, skinColor(save.skin), 5, 60);
   beep(G.ring ? 440 : 660, .07, 'sine', .08);
 }
 
-function spawnAhead(){
-  while(G.nextT < G.theta + Math.PI*1.5){
-    const ring = Math.random()<.5 ? 0 : 1;
-    G.objs.push({ type:'rock', th:G.nextT, ring, size:.8+Math.random()*.45,
-                  rot:Math.random()*6, spin:(Math.random()-.5)*3, shape:rockShape() });
-    if(Math.random() < .3) G.objs.push({ type:'coin', th:G.nextT, ring:1-ring });
-    // zorluk: puan arttıkça meteorlar sıklaşır
-    const minGap = Math.max(0.85, 1.25 - G.score*0.012);
-    G.nextT += minGap + Math.random()*0.75;
-  }
+// ---------- NESNE ÜRETİMİ (desenler) ----------
+const rnd = () => Math.random()<.5 ? 0 : 1;
+function addRock(th, ring){ G.objs.push({ type:'rock', th, ring, size:.8+Math.random()*.45, rot:Math.random()*6, spin:(Math.random()-.5)*3, shape:rockShape() }); }
+function addCoin(th, ring){ G.objs.push({ type:'coin', th, ring }); }
+function addPower(th, ring){
+  const keys = Object.keys(POWERS);
+  G.objs.push({ type:'power', kind:keys[Math.random()*keys.length|0], th, ring });
 }
 function rockShape(){ const a=[]; for(let i=0;i<9;i++) a.push(.75+Math.random()*.35); return a; }
+function gap(){ return Math.max(0.85, 1.25 - G.passed*0.012); }
+
+function spawnAhead(){
+  while(G.nextT < G.theta + Math.PI*1.5){
+    const r = Math.random();
+    if(G.level >= 2 && r < 0.22){
+      // ZİKZAK: sırayla iki yörüngede meteorlar
+      let ring = rnd(); const n = 3 + (Math.random()*3|0);
+      for(let i=0;i<n;i++){
+        addRock(G.nextT, ring);
+        if(Math.random()<.5) addCoin(G.nextT, 1-ring);
+        ring = 1-ring; G.nextT += gap() + 0.05;
+      }
+    } else if(r < 0.38){
+      // KUŞAK: bir yörüngede meteor dizisi, diğerinde altın dizisi
+      const ring = rnd(), n = 3 + (Math.random()*3|0);
+      for(let i=0;i<n;i++){ addRock(G.nextT, ring); addCoin(G.nextT, 1-ring); G.nextT += 0.38; }
+      G.nextT += gap();
+    } else {
+      // TEK METEOR
+      const ring = rnd();
+      addRock(G.nextT, ring);
+      G.sinceP++;
+      if(G.sinceP >= 10 && Math.random() < .5){ addPower(G.nextT, 1-ring); G.sinceP = 0; }
+      else if(Math.random() < .3) addCoin(G.nextT, 1-ring);
+      G.nextT += gap() + Math.random()*0.75;
+    }
+  }
+}
 
 function playerPos(){
-  const r = R1 + (R2-R1)*G.rf;
-  return { x: CX + Math.cos(G.theta)*r, y: CY + Math.sin(G.theta)*r };
+  const r = R1 + (R2-R1)*G.rf, a = angOf(G.theta);
+  return { x: CX + Math.cos(a)*r, y: CY + Math.sin(a)*r };
 }
 function objPos(o){
-  const r = ringR(o.ring);
-  return { x: CX + Math.cos(o.th)*r, y: CY + Math.sin(o.th)*r };
+  const r = ringR(o.ring), a = angOf(o.th);
+  let x = CX + Math.cos(a)*r, y = CY + Math.sin(a)*r;
+  if(o.pull){ // mıknatısla çekilen altın
+    const p = playerPos(), k = Math.min(1, o.pull*o.pull);
+    x += (p.x-x)*k; y += (p.y-y)*k;
+  }
+  return { x, y };
 }
 
 function updateHud(){
   $('hudScore').textContent = G.score;
   $('hudCoins').textContent = '🪙 ' + G.coins;
+}
+function bumpScore(){
+  $('hudScore').style.transform = 'translateX(-50%) scale(1.3)';
+  setTimeout(()=>$('hudScore').style.transform='translateX(-50%)', 90);
+}
+
+function floatText(x, y, text, color='#fff', size=20){
+  floaters.push({ x, y, text, color, size, t:1 });
+}
+
+// ---------- SEVİYE ATLAMA ----------
+function levelUp(){
+  G.level++;
+  // önümüzdeki meteorları patlatıp altına çevir
+  let bonus = 0;
+  for(const o of G.objs){
+    if(o.th > G.theta && o.type === 'rock'){
+      const p = objPos(o); burst(p.x, p.y, '#ffd34d', 8, 140); bonus++;
+    }
+  }
+  G.coins += bonus; save.coins += bonus;
+  // dönüş yönünü ters çevir
+  const a = angOf(G.theta);
+  G.flipAng = a; G.flipTh = G.theta; G.dir *= -1;
+  G.objs = []; G.flipped = true; G.trail = []; G.nextT = G.theta + 1.9; G.inv = Math.max(G.inv, 0.8);
+  G.banner = { text:'SEVİYE ' + G.level, sub: bonus ? `Yön değişti! 🔄  +${bonus} 🪙` : 'Yön değişti! 🔄', t:2.2 };
+  shake = 8; G.flash = 1;
+  beep(523,.12,'triangle',.12); setTimeout(()=>beep(659,.12,'triangle',.12),110); setTimeout(()=>beep(784,.25,'triangle',.12,1046),220);
+  updateHud();
 }
 
 function die(){
@@ -261,13 +344,14 @@ function die(){
 function showOver(){
   state = 'over';
   if(G.isNew === undefined) G.isNew = G.score > save.best;
-  const isNew = G.isNew;
   if(G.score > save.best) save.best = G.score;
   persist();
   $('oScore').textContent = G.score;
   $('oBest').textContent = save.best;
   $('oCoins').textContent = G.coins;
-  $('oNew').style.display = isNew && G.score>0 ? 'block' : 'none';
+  $('oLevel').textContent = G.level;
+  $('oNear').textContent = G.nears;
+  $('oNew').style.display = G.isNew && G.score>0 ? 'block' : 'none';
   $('bContinue').hidden = G.continued;
   $('bDouble').hidden = G.doubled || G.coins === 0;
   $('hud').classList.remove('on');
@@ -284,6 +368,36 @@ function burst(x, y, color, n, speed){
 function updateParticles(dt){
   for(const p of particles){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=.97; p.vy*=.97; p.life-=p.decay*dt; }
   particles = particles.filter(p=>p.life>0);
+  for(const f of floaters){ f.y -= 40*dt; f.t -= dt*1.1; }
+  floaters = floaters.filter(f=>f.t>0);
+}
+
+// ---------- PUAN / KOMBO ----------
+function onRockPassed(o){
+  o.passed = true; G.passed++;
+  const p = playerPos();
+  const near = o.ring !== G.ring && G.switchFrom === o.ring && (G.theta - G.switchTh) < 0.5;
+  if(near){
+    G.streak++; G.nears++; G.comboT = 3; G.flash = Math.max(G.flash, .5);
+    floatText(p.x, p.y - 26, G.streak >= 2 ? `YAKIN! x${mult()}` : 'YAKIN!', '#3dffa0', 22);
+    beep(500 + Math.min(G.streak,8)*90, .12, 'triangle', .1);
+    if(G.streak === 4) toast('🔥 KOMBO USTASI! x5');
+  }
+  const m = mult();
+  G.score += m;
+  if(m > 1 && !near) floatText(p.x, p.y - 26, '+' + m, '#ffd34d', 16);
+  updateHud(); bumpScore();
+  if(G.passed % 20 === 0) levelUp();
+}
+
+function takePower(o, x, y){
+  const P = POWERS[o.kind];
+  if(o.kind === 'shield') G.shield = true;
+  if(o.kind === 'magnet') G.magnet = MAGNET_TIME;
+  if(o.kind === 'slow')   G.slow = SLOW_TIME;
+  burst(x, y, P.color, 18, 160);
+  floatText(x, y - 20, P.name, P.color, 20);
+  beep(600,.25,'triangle',.12,1200);
 }
 
 // ---------- GÜNCELLEME ----------
@@ -293,10 +407,17 @@ function update(dt){
   if(shake > 0) shake = Math.max(0, shake - dt*30);
 
   if(state === 'play'){
-    G.omega = 1.7 + Math.min(G.score*0.035, 1.6);   // hız artar
+    const target = (1.7 + Math.min(G.passed*0.035, 1.6)) * (G.slow > 0 ? 0.55 : 1);
+    G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (G.ring - G.rf) * Math.min(1, dt*14);
     if(G.inv > 0) G.inv -= dt;
+    if(G.slow > 0) G.slow -= dt;
+    if(G.magnet > 0) G.magnet -= dt;
+    if(G.flash > 0) G.flash = Math.max(0, G.flash - dt*3);
+    if(G.banner && (G.banner.t -= dt) <= 0) G.banner = null;
+    if(G.comboT > 0){ G.comboT -= dt; if(G.comboT <= 0 && G.streak > 0){ G.streak = 0; } }
+    G.flipped = false;
     spawnAhead();
 
     const p = playerPos(), pr = playerR();
@@ -307,21 +428,26 @@ function update(dt){
       const d = o.th - G.theta;
       if(o.type === 'rock'){
         o.rot += o.spin*dt;
-        if(!o.passed && d < -0.15){
-          o.passed = true; G.score++; updateHud();
-          $('hudScore').style.transform = 'translateX(-50%) scale(1.25)';
-          setTimeout(()=>$('hudScore').style.transform='translateX(-50%)', 90);
-          if(G.score % 10 === 0){ beep(880,.18,'triangle',.1,1320); toast('🔥 '+G.score+'!'); }
-        }
+        if(!o.passed && d < -0.15) onRockPassed(o);
+        if(G.flipped) break;
+        if(state !== 'play' || o.dead) continue;
       }
-      if(Math.abs(d) < 0.5){
+      if(o.type === 'coin' && G.magnet > 0 && d < 0.9 && d > -0.3) o.pull = (o.pull || 0) + dt*4;
+      if(Math.abs(d) < 0.9){
         const op = objPos(o), dist = Math.hypot(op.x-p.x, op.y-p.y);
-        if(o.type === 'coin' && dist < coinR()+pr){
+        if(o.type === 'coin' && (dist < coinR()+pr || o.pull >= 1)){
           o.dead = true; G.coins++; save.coins++; updateHud();
           burst(op.x, op.y, '#ffd34d', 10, 120);
           beep(1200,.08,'square',.05,1800);
+        } else if(o.type === 'power' && dist < powR()+pr){
+          o.dead = true; takePower(o, op.x, op.y);
         } else if(o.type === 'rock' && G.inv <= 0 && dist < rockR(o) + pr*0.75){
-          die(); return;
+          if(G.shield){
+            G.shield = false; o.dead = true; G.inv = 0.6; shake = 10;
+            burst(op.x, op.y, '#8a7f78', 20, 200); burst(p.x, p.y, '#5ad1ff', 25, 220);
+            floatText(p.x, p.y - 26, 'KALKAN KIRILDI!', '#5ad1ff', 18);
+            beep(300,.3,'square',.1,120);
+          } else { die(); return; }
         }
       }
     }
@@ -339,25 +465,30 @@ function draw(){
   ctx.fillStyle = '#05060f'; ctx.fillRect(0,0,W,H);
   if(shake > 0) ctx.translate((Math.random()-.5)*shake, (Math.random()-.5)*shake);
 
-  // yıldızlar
+  const playing = G && state !== 'menu';
+  const level = G ? G.level : 1;
+  const hue = (210 + (level-1)*55) % 360;
+
+  // dönen yıldızlar
+  const rot = playing ? angOf(G.theta)*0.12 : T*0.03;
+  ctx.fillStyle = '#fff';
   for(const s of stars){
-    ctx.globalAlpha = .35 + .45*Math.sin(T*2 + s.p)**2;
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(s.x, s.y, s.s, s.s);
+    ctx.globalAlpha = .3 + .5*Math.sin(T*2 + s.p)**2;
+    const a = s.a + rot;
+    ctx.fillRect(CX + Math.cos(a)*s.r, CY + Math.sin(a)*s.r, s.s, s.s);
   }
   ctx.globalAlpha = 1;
 
-  // nebula ışıltısı
-  const score = G ? G.score : 0;
-  const hue = (210 + score*4) % 360;
-  const neb = ctx.createRadialGradient(CX,CY,0,CX,CY,R2*1.8);
-  neb.addColorStop(0, `hsla(${hue},80%,50%,.18)`);
+  // nebula
+  const neb = ctx.createRadialGradient(CX,CY,0,CX,CY,R2*1.9);
+  neb.addColorStop(0, `hsla(${hue},80%,50%,.2)`);
   neb.addColorStop(1, 'hsla(0,0%,0%,0)');
-  ctx.fillStyle = neb; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = neb; ctx.fillRect(-20,-20,W+40,H+40);
 
   // yörüngeler
   ctx.lineWidth = 2;
   ctx.setLineDash([4,10]);
+  ctx.lineDashOffset = playing ? -angOf(G.theta)*40 : -T*20;
   for(const r of [R1,R2]){
     ctx.strokeStyle = 'rgba(255,255,255,.18)';
     ctx.beginPath(); ctx.arc(CX,CY,r,0,Math.PI*2); ctx.stroke();
@@ -380,10 +511,11 @@ function draw(){
   ctx.restore();
 
   // nesneler
-  if(G && state !== 'menu'){
+  if(playing){
     for(const o of G.objs){
       const p = objPos(o);
       if(o.type === 'coin') drawCoin(p.x, p.y);
+      else if(o.type === 'power') drawPower(p.x, p.y, o.kind);
       else drawRock(p.x, p.y, o);
     }
   }
@@ -393,7 +525,6 @@ function draw(){
   if(state === 'menu'){
     drawRocket(CX+Math.cos(demoTheta)*R2, CY+Math.sin(demoTheta)*R2, demoTheta+Math.PI/2, col);
   } else if(G && (state === 'play' || state === 'pause')){
-    // iz
     for(let i=0;i<G.trail.length;i++){
       const t = G.trail[i];
       ctx.globalAlpha = i/G.trail.length*.5;
@@ -401,9 +532,19 @@ function draw(){
       ctx.beginPath(); ctx.arc(t.x, t.y, playerR()*.5*(i/G.trail.length), 0, Math.PI*2); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    const p = playerPos();
+    if(G.magnet > 0){
+      ctx.strokeStyle = `rgba(255,90,138,${.25+.2*Math.sin(T*10)})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, playerR()*2.4 + Math.sin(T*8)*3, 0, Math.PI*2); ctx.stroke();
+    }
     if(!(G.inv > 0 && Math.floor(T*12)%2)){
-      const p = playerPos();
-      drawRocket(p.x, p.y, G.theta + Math.PI/2, col);
+      drawRocket(p.x, p.y, angOf(G.theta) + G.dir*Math.PI/2, col);
+    }
+    if(G.shield){
+      ctx.strokeStyle = '#5ad1ff'; ctx.lineWidth = 2.5; ctx.shadowColor = '#5ad1ff'; ctx.shadowBlur = 12;
+      ctx.globalAlpha = .7 + .3*Math.sin(T*6);
+      ctx.beginPath(); ctx.arc(p.x, p.y, playerR()*1.8, 0, Math.PI*2); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
     }
   }
 
@@ -415,14 +556,78 @@ function draw(){
   }
   ctx.globalAlpha = 1;
 
+  // uçan yazılar
+  ctx.textAlign = 'center';
+  for(const f of floaters){
+    ctx.globalAlpha = Math.min(1, f.t*2);
+    ctx.font = `800 ${f.size}px system-ui, sans-serif`;
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.6)';
+    ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  if(G && (state === 'play' || state === 'pause')) drawHudCanvas();
+}
+
+function drawHudCanvas(){
+  // yavaş zaman: mor kenar
+  if(G.slow > 0){
+    const g = ctx.createRadialGradient(CX,CY,Math.min(W,H)*.35,CX,CY,Math.max(W,H)*.75);
+    g.addColorStop(0,'rgba(185,140,255,0)'); g.addColorStop(1,`rgba(185,140,255,${Math.min(.35,G.slow*.2)})`);
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  }
+  // flaş
+  if(G.flash > 0){ ctx.fillStyle = `rgba(255,255,255,${G.flash*.12})`; ctx.fillRect(0,0,W,H); }
+
+  ctx.textAlign = 'center';
+  // kombo
+  if(G.streak > 0){
+    ctx.font = '800 20px system-ui, sans-serif';
+    ctx.fillStyle = `hsl(${140 - G.streak*25},100%,60%)`;
+    ctx.fillText(`KOMBO x${mult()}`, CX, 80);
+    ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(CX-50, 88, 100, 5);
+    ctx.fillStyle = `hsl(${140 - G.streak*25},100%,60%)`; ctx.fillRect(CX-50, 88, 100*Math.max(0,G.comboT/3), 5);
+  }
+  // seviye
+  ctx.font = '600 13px system-ui, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.textAlign = 'left';
+  ctx.fillText('🌍 Seviye ' + G.level, 16, 58);
+  ctx.textAlign = 'center';
+
+  // aktif güçlendirmeler
+  const act = [];
+  if(G.shield) act.push(['🛡️', 1, '#5ad1ff']);
+  if(G.magnet > 0) act.push(['🧲', G.magnet/MAGNET_TIME, '#ff5a8a']);
+  if(G.slow > 0) act.push(['⏳', G.slow/SLOW_TIME, '#b98cff']);
+  act.forEach((a,i)=>{
+    const x = CX + (i - (act.length-1)/2)*56, y = H - 46;
+    ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = a[2]; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(x,y,20,-Math.PI/2,-Math.PI/2+Math.PI*2*a[1]); ctx.stroke();
+    ctx.font = '18px system-ui'; ctx.fillStyle = '#fff'; ctx.fillText(a[0], x, y+6);
+  });
+
+  // seviye yazısı
+  if(G.banner){
+    const b = G.banner, a = Math.min(1, b.t*2, (2.2-b.t)*4);
+    ctx.globalAlpha = Math.max(0,a);
+    const sc = 1 + Math.max(0, (b.t-1.9))*1.5;
+    ctx.save(); ctx.translate(CX, CY - R2 - 40 > 110 ? CY - R2 - 40 : 140); ctx.scale(sc,sc);
+    ctx.font = '900 38px system-ui, sans-serif';
+    ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(b.text, 0, 0);
+    ctx.fillStyle = '#ffd34d'; ctx.fillText(b.text, 0, 0);
+    ctx.font = '700 16px system-ui, sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(b.sub, 0, 26);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+
   // başlangıç ipucu
-  if(state === 'play' && G.score === 0 && G.theta < -Math.PI/2 + 2){
+  if(G.passed === 0 && G.theta < 2.2){
     ctx.fillStyle = 'rgba(255,255,255,.85)';
     ctx.font = '600 18px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Yörünge değiştirmek için dokun 👆', CX, Math.min(H-30, CY + R2 + 50));
+    ctx.fillText('Yörünge değiştirmek için dokun 👆', CX, Math.min(H-90, CY + R2 + 50));
   }
-  ctx.restore();
 }
 
 function drawRocket(x, y, ang, col){
@@ -465,6 +670,18 @@ function drawCoin(x, y){
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#e0a800';
   ctx.beginPath(); ctx.arc(0,0,r*.55,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function drawPower(x, y, kind){
+  const P = POWERS[kind], r = powR()*(1 + .08*Math.sin(T*6));
+  ctx.save();
+  ctx.shadowColor = P.color; ctx.shadowBlur = 20;
+  ctx.fillStyle = 'rgba(10,12,30,.85)'; ctx.strokeStyle = P.color; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.font = `${Math.round(r*1.1)}px system-ui`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff'; ctx.fillText(P.icon, x, y+1);
   ctx.restore();
 }
 
