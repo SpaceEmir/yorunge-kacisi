@@ -71,6 +71,13 @@ h2{font-size:28px}
 .day.today{border-color:#ffd34d;background:rgba(255,211,77,.15);animation:glow 1s ease-in-out infinite alternate}
 .day.big{grid-column:span 2}
 @keyframes glow{from{box-shadow:0 0 0 rgba(255,211,77,0)}to{box-shadow:0 0 18px rgba(255,211,77,.6)}}
+.item{position:relative}
+.item.prem{border-color:rgba(255,211,77,.55);background:linear-gradient(160deg,rgba(255,211,77,.16),rgba(195,139,255,.12));box-shadow:0 0 14px rgba(255,211,77,.15)}
+.item.prem.sel{border-color:#ffd34d}
+.ptag{position:absolute;top:4px;left:6px;font-size:9px;font-style:normal;font-weight:900;color:#05060f;background:#ffd34d;border-radius:6px;padding:1px 5px}
+.pbadge{position:absolute;top:4px;right:6px;font-style:normal;font-size:13px}
+.premTab{border-color:#ffd34d;color:#ffd34d;animation:premGlow 1.4s ease-in-out infinite alternate}
+@keyframes premGlow{from{box-shadow:0 0 0 rgba(255,211,77,0)}to{box-shadow:0 0 14px rgba(255,211,77,.55)}}
 .tabPane{display:none;flex-direction:column;align-items:center;gap:10px;width:100%}
 .tabPane.on{display:flex}
 .item s{opacity:.6;margin-right:4px}
@@ -172,6 +179,7 @@ h2{font-size:28px}
     <button class="mode" data-tab="rockets">🚀 Roketler</button>
     <button class="mode" data-tab="trails">✨ İzler</button>
     <button class="mode" data-tab="upg">⬆️ Yükseltme</button>
+    <button class="mode premTab" data-tab="premium">💎 Premium</button>
   </div>
   <div class="tabPane" data-pane="rockets">
     <div class="tag">Renkler</div>
@@ -181,6 +189,14 @@ h2{font-size:28px}
   </div>
   <div class="tabPane" data-pane="trails">
     <div id="trailList" class="grid2"></div>
+  </div>
+  <div class="tabPane" data-pane="premium">
+    <div class="tag">💎 Premium Roketler</div>
+    <div id="pShapeList" class="grid2"></div>
+    <div class="tag">💎 Premium İzler</div>
+    <div id="pTrailList" class="grid2"></div>
+    <div class="tag">🪐 Gezegen Teması</div>
+    <div id="pPlanetList" class="grid2"></div>
   </div>
   <div class="tabPane" data-pane="upg">
     <div class="list" id="upgList" style="max-height:none"></div>
@@ -266,7 +282,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, gems:0, gemLog:[], music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, gems:0, gemLog:[], music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -293,6 +309,33 @@ const SHAPES = [
   { id:'rocket', name:'Roket', icon:'🚀', price:0   },
   { id:'ufo',    name:'UFO',   icon:'🛸', price:300 },
   { id:'arrow',  name:'Ok',    icon:'➤', price:300 },
+];
+// 💎 PREMIUM ÜRÜNLER (elmasla satılır)
+const P_SHAPES = [
+  { id:'crystal',  name:'Kristal',        icon:'🔷', gems:15, premium:true },
+  { id:'goldwing', name:'Altın Kanat',    icon:'🪽', gems:20, premium:true },
+  { id:'neon',     name:'Neon',           icon:'💡', gems:20, premium:true },
+  { id:'shuttle',  name:'Uzay Mekiği',    icon:'🛰️', gems:25, premium:true },
+  { id:'starship', name:'Yıldız Gemisi',  icon:'🗡️', gems:30, premium:true },
+  { id:'dragon',   name:'Ejderha',        icon:'🐉', gems:40, premium:true },
+  { id:'blackhole',name:'Kara Delik',     icon:'🌀', gems:50, premium:true },
+];
+const P_TRAILS = [
+  { id:'snow',      name:'Kar Tanesi', icon:'❄️', gems:10, premium:true },
+  { id:'notes',     name:'Müzik',      icon:'🎵', gems:10, premium:true },
+  { id:'gem',       name:'Elmas',      icon:'💎', gems:15, premium:true },
+  { id:'fire',      name:'Alev',       icon:'🔥', gems:15, premium:true },
+  { id:'galaxy',    name:'Galaksi',    icon:'🌌', gems:20, premium:true },
+  { id:'lightning', name:'Şimşek',     icon:'⚡', gems:25, premium:true },
+  { id:'rainbowT',  name:'Gökkuşağı',  icon:'🌈', gems:30, premium:true },
+];
+const P_PLANETS = [
+  { id:'auto',  name:'Normal',     icon:'🔄', gems:0 },
+  { id:'candy', name:'Şeker',      icon:'🍬', gems:15, premium:true },
+  { id:'gold',  name:'Altın',      icon:'🟡', gems:20, premium:true },
+  { id:'earth', name:'Dünya',      icon:'🌍', gems:20, premium:true },
+  { id:'eye',   name:'Gözlü',      icon:'👁️', gems:25, premium:true },
+  { id:'disco', name:'Disko',      icon:'🪩', gems:30, premium:true },
 ];
 function skinColor(id){
   const s = SKINS.find(k=>k.id===id) || SKINS[0];
@@ -1022,14 +1065,25 @@ let trailAcc = 0;
 function emitTrail(p, dt){
   if(save.trail === 'none') return;
   trailAcc += dt;
-  const every = save.trail === 'spark' ? 0.02 : 0.07;
+  const every = { spark:.02, fire:.025, rainbowT:.012, galaxy:.02, lightning:.03 }[save.trail] || 0.07;
   while(trailAcc > every){
     trailAcc -= every;
     const a = Math.random()*Math.PI*2, v = 20 + Math.random()*30;
-    if(save.trail === 'spark')
+    const tr = save.trail;
+    if(tr === 'spark')
       particles.push({ x:p.x, y:p.y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:.8, decay:2.2, color: Math.random()<.5 ? '#ffd34d' : '#ff8a3d', size:1+Math.random()*1.8 });
-    else
-      particles.push({ x:p.x, y:p.y, vx:Math.cos(a)*v*.4, vy:Math.sin(a)*v*.4, life:1, decay:1.6, emoji: save.trail === 'star' ? '⭐' : '💖', size:8+Math.random()*5 });
+    else if(tr === 'fire')
+      for(let i=0;i<2;i++) particles.push({ x:p.x+(Math.random()-.5)*6, y:p.y+(Math.random()-.5)*6, vx:Math.cos(a)*v*.3, vy:-20-Math.random()*30, life:1, decay:2.4, color:`hsl(${10+Math.random()*40},100%,${50+Math.random()*20}%)`, size:2.5+Math.random()*3 });
+    else if(tr === 'rainbowT')
+      particles.push({ x:p.x, y:p.y, vx:0, vy:0, life:1, decay:1.5, color:`hsl(${(T*300)%360},100%,60%)`, size:playerR()*.55 });
+    else if(tr === 'galaxy')
+      for(let i=0;i<2;i++) particles.push({ x:p.x, y:p.y, vx:Math.cos(a)*v*.8, vy:Math.sin(a)*v*.8, life:1, decay:.9, color: ['#c38bff','#7cf','#ffffff','#ff7ad9'][Math.random()*4|0], size:.8+Math.random()*1.6 });
+    else if(tr === 'lightning')
+      particles.push({ x:p.x, y:p.y, vx:0, vy:0, life:.6, decay:2.5, bolt:true, color:'#bfe9ff', size:1 });
+    else {
+      const em = { star:'⭐', heart:'💖', snow:'❄️', notes: Math.random()<.5 ? '🎵' : '🎶', gem:'💎' }[tr] || '✨';
+      particles.push({ x:p.x, y:p.y, vx:Math.cos(a)*v*.4, vy:(tr === 'snow' ? 25 : 0) + Math.sin(a)*v*.4, life:1, decay:1.6, emoji: em, size:8+Math.random()*5 });
+    }
   }
 }
 
@@ -1262,6 +1316,47 @@ function drawPlanet(type, hue){
   }
 }
 
+// 💎 Premium gezegen temaları
+function drawThemePlanet(t){
+  ctx.save();
+  const g = ctx.createRadialGradient(CX-PR*.35, CY-PR*.35, PR*.1, CX, CY, PR);
+  if(t === 'candy'){ g.addColorStop(0,'#fff0f8'); g.addColorStop(1,'#ff7ad9'); }
+  else if(t === 'gold'){ g.addColorStop(0,'#fff6c8'); g.addColorStop(.5,'#ffd34d'); g.addColorStop(1,'#9a6a00'); }
+  else if(t === 'earth'){ g.addColorStop(0,'#7fd0ff'); g.addColorStop(1,'#1a4f9a'); }
+  else if(t === 'eye'){ g.addColorStop(0,'#b6ffb0'); g.addColorStop(1,'#2f8a3a'); }
+  else { g.addColorStop(0,'#555'); g.addColorStop(1,'#111'); }
+  ctx.shadowColor = t === 'gold' ? '#ffd34d' : t === 'candy' ? '#ff7ad9' : t === 'disco' ? `hsl(${(T*200)%360},100%,60%)` : '#7cf';
+  ctx.shadowBlur = 40 + (t === 'gold' ? 15*Math.sin(T*3) : 0);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX,CY,PR,0,Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.beginPath(); ctx.arc(CX,CY,PR,0,Math.PI*2); ctx.clip();
+  if(t === 'candy'){
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = PR*.14;
+    for(let i=-4;i<=4;i++){ const o = i*PR*.4 + (T*20 % (PR*.4)); ctx.beginPath(); ctx.moveTo(CX-PR+o, CY-PR); ctx.lineTo(CX+o, CY+PR); ctx.stroke(); }
+  } else if(t === 'gold'){
+    ctx.fillStyle = 'rgba(255,255,255,.6)'; const a = T*2;
+    ctx.beginPath(); ctx.ellipse(CX + Math.cos(a)*PR*.5, CY - PR*.4, PR*.15, PR*.06, -.6, 0, Math.PI*2); ctx.fill();
+  } else if(t === 'earth'){
+    ctx.fillStyle = '#3fae49';
+    for(const [dx,dy,r] of [[-.3,-.2,.35],[.35,.25,.28],[.1,-.55,.2],[-.45,.45,.2]]){
+      const x = CX + ((dx*PR + T*8) % (PR*2.2)) - PR*.1; ctx.beginPath(); ctx.arc(x, CY+dy*PR, r*PR, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.ellipse(CX, CY-PR*.9, PR*.6, PR*.2, 0, 0, Math.PI*2); ctx.fill();
+  } else if(t === 'eye'){
+    const p = G && state !== 'menu' ? playerPos() : { x: CX + Math.cos(demoTheta)*R2, y: CY + Math.sin(demoTheta)*R2 };
+    const a = Math.atan2(p.y-CY, p.x-CX), blink = (T % 4) < .12;
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(CX, CY, PR*.55, blink ? PR*.05 : PR*.4, 0, 0, Math.PI*2); ctx.fill();
+    if(!blink){ ctx.fillStyle = '#2b1a4a'; ctx.beginPath(); ctx.arc(CX + Math.cos(a)*PR*.22, CY + Math.sin(a)*PR*.15, PR*.2, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(CX + Math.cos(a)*PR*.22 - PR*.06, CY + Math.sin(a)*PR*.15 - PR*.06, PR*.06, 0, Math.PI*2); ctx.fill(); }
+  } else if(t === 'disco'){
+    const n = 8, sz = PR*2/n;
+    for(let i=0;i<n;i++) for(let j=0;j<n;j++){
+      ctx.fillStyle = `hsl(${(i*40 + j*25 + T*120) % 360},90%,${45 + 20*Math.sin(T*6 + i + j)}%)`;
+      ctx.fillRect(CX-PR+i*sz+1, CY-PR+j*sz+1, sz-2, sz-2);
+    }
+  }
+  ctx.restore();
+}
+
 function drawScenery(hue){
   // uzak galaksi
   const gx = W*.82, gy = H*.16, gr = Math.min(W,H)*.16;
@@ -1323,7 +1418,7 @@ function draw(){
   ctx.setLineDash([]);
 
   // gezegen
-  drawPlanet(pl.type, pl.hue);
+  if(save.planetTheme && save.planetTheme !== 'auto') drawThemePlanet(save.planetTheme); else drawPlanet(pl.type, pl.hue);
 
   // güneş patlaması
   if(playing && G.flare){
@@ -1385,8 +1480,21 @@ function draw(){
     }
   }
 
+  // şimşek izi: ardışık noktaları zikzakla birleştir
+  const bolts = particles.filter(p => p.bolt);
+  if(bolts.length > 1){
+    ctx.strokeStyle = '#bfe9ff'; ctx.shadowColor = '#7cf'; ctx.shadowBlur = 12; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(bolts[0].x, bolts[0].y);
+    for(let i=1;i<bolts.length;i++){
+      const a = bolts[i-1], b = bolts[i];
+      ctx.globalAlpha = Math.max(0, b.life);
+      ctx.lineTo((a.x+b.x)/2 + (Math.random()-.5)*10, (a.y+b.y)/2 + (Math.random()-.5)*10); ctx.lineTo(b.x, b.y);
+    }
+    ctx.stroke(); ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+  }
   // parçacıklar
   for(const p of particles){
+    if(p.bolt) continue;
     ctx.globalAlpha = Math.max(0,p.life);
     if(p.chunk){
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color; ctx.strokeStyle = '#4b433e'; ctx.lineWidth = 1;
@@ -1500,6 +1608,61 @@ function drawRocket(x, y, ang, col){
     ctx.fillStyle = '#fff';
     for(let i=-1;i<=1;i++){ ctx.globalAlpha = Math.floor(T*6 + i)%2 ? 1 : .3; ctx.beginPath(); ctx.arc(i*s*.55, s*.15, s*.1, 0, Math.PI*2); ctx.fill(); }
     ctx.globalAlpha = 1;
+  } else if(shape === 'crystal'){
+    ctx.globalAlpha = .7;
+    ctx.beginPath(); ctx.moveTo(s*1.2,0); ctx.lineTo(0,-s*.6); ctx.lineTo(-s*.8,0); ctx.lineTo(0,s*.6); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(s*1.2,0); ctx.lineTo(-s*.8,0); ctx.moveTo(0,-s*.6); ctx.lineTo(0,s*.6); ctx.moveTo(s*1.2,0); ctx.lineTo(0,-s*.6); ctx.lineTo(-s*.8,0); ctx.lineTo(0,s*.6); ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.globalAlpha = .5 + .5*Math.sin(T*8);
+    ctx.beginPath(); ctx.arc(s*.35,-s*.15,s*.09,0,Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
+  } else if(shape === 'goldwing'){
+    ctx.beginPath(); ctx.moveTo(s,0); ctx.lineTo(-s*.5,-s*.25); ctx.lineTo(-s*.5,s*.25); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffd34d'; ctx.shadowColor = '#ffd34d'; ctx.shadowBlur = 12 + 8*Math.sin(T*5);
+    ctx.beginPath(); ctx.moveTo(s*.1,-s*.15); ctx.lineTo(-s*.8,-s*.95); ctx.lineTo(-s*.45,-s*.2); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s*.1,s*.15); ctx.lineTo(-s*.8,s*.95); ctx.lineTo(-s*.45,s*.2); ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s*.3,0,s*.13,0,Math.PI*2); ctx.fill();
+  } else if(shape === 'neon'){
+    ctx.fillStyle = 'rgba(0,0,0,.6)';
+    ctx.beginPath(); ctx.moveTo(s,0); ctx.lineTo(-s*.7,-s*.62); ctx.lineTo(-s*.4,0); ctx.lineTo(-s*.7,s*.62); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.shadowBlur = 18; ctx.globalAlpha = .65 + .35*Math.sin(T*12); ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s*.6,0); ctx.lineTo(-s*.3,0); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  } else if(shape === 'shuttle'){
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#2b2b33';
+    ctx.beginPath(); ctx.moveTo(s*.1,0); ctx.lineTo(-s*.7,-s*.75); ctx.lineTo(-s*.75,-s*.2); ctx.lineTo(-s*.75,s*.2); ctx.lineTo(-s*.7,s*.75); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f2f4f8';
+    ctx.beginPath(); ctx.moveTo(s*1.05,0); ctx.quadraticCurveTo(s*.7,-s*.3,0,-s*.28); ctx.lineTo(-s*.8,-s*.25); ctx.lineTo(-s*.8,s*.25); ctx.lineTo(0,s*.28); ctx.quadraticCurveTo(s*.7,s*.3,s*1.05,0); ctx.fill();
+    ctx.fillStyle = '#2b2b33'; ctx.beginPath(); ctx.moveTo(s*1.05,0); ctx.quadraticCurveTo(s*.9,-s*.18,s*.7,-s*.2); ctx.lineTo(s*.7,s*.2); ctx.quadraticCurveTo(s*.9,s*.18,s*1.05,0); ctx.fill();
+    ctx.fillStyle = col; ctx.fillRect(-s*.5,-s*.08,s*.9,s*.16);
+  } else if(shape === 'starship'){
+    ctx.beginPath(); ctx.moveTo(s*1.5,0); ctx.lineTo(-s*.6,-s*.18); ctx.lineTo(-s*.6,s*.18); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-s*.1,-s*.12); ctx.lineTo(-s*.7,-s*.7); ctx.lineTo(-s*.5,-s*.12); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-s*.1,s*.12); ctx.lineTo(-s*.7,s*.7); ctx.lineTo(-s*.5,s*.12); ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = '#bfe9ff'; ctx.fillRect(s*.3,-s*.05,s*.5,s*.1);
+  } else if(shape === 'dragon'){
+    // dalgalanan kuyruk
+    ctx.strokeStyle = col; ctx.lineWidth = s*.22; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-s*.3,0);
+    for(let i=1;i<=6;i++) ctx.lineTo(-s*.3 - i*s*.22, Math.sin(T*10 - i*.9)*s*.25*(i/6));
+    ctx.stroke(); ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.ellipse(s*.2,0,s*.75,s*.38,0,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(0,0,0,.25)';
+    for(let i=0;i<4;i++){ ctx.beginPath(); ctx.arc(-s*.25 + i*s*.28, (i%2 ? -1 : 1)*s*.1, s*.1, 0, Math.PI*2); ctx.fill(); }
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(s*.1,-s*.3); ctx.lineTo(-s*.35,-s*.85); ctx.lineTo(-s*.15,-s*.3); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s*.1,s*.3); ctx.lineTo(-s*.35,s*.85); ctx.lineTo(-s*.15,s*.3); ctx.fill();
+    ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.arc(s*.65,-s*.12,s*.08,0,Math.PI*2); ctx.arc(s*.65,s*.12,s*.08,0,Math.PI*2); ctx.fill();
+  } else if(shape === 'blackhole'){
+    ctx.save(); ctx.rotate(-ang + T*3);
+    ctx.strokeStyle = 'rgba(170,90,255,.8)'; ctx.lineWidth = 2.5; ctx.shadowColor = '#a05aff'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.ellipse(0,0,s*1.3,s*.45,0,0,Math.PI*2); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#0b0614'; ctx.shadowColor = '#a05aff'; ctx.shadowBlur = 20;
+    ctx.beginPath(); ctx.moveTo(s,0); ctx.lineTo(-s*.7,-s*.62); ctx.lineTo(-s*.4,0); ctx.lineTo(-s*.7,s*.62); ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0; ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#a05aff'; ctx.beginPath(); ctx.arc(s*.18,0,s*.15,0,Math.PI*2); ctx.fill();
   } else if(shape === 'arrow'){
     ctx.beginPath(); ctx.moveTo(s*1.2,0); ctx.lineTo(-s*.2,-s*.7); ctx.lineTo(-s*.05,-s*.18); ctx.lineTo(-s*.8,-s*.18);
     ctx.lineTo(-s*.8,s*.18); ctx.lineTo(-s*.05,s*.18); ctx.lineTo(-s*.2,s*.7); ctx.closePath(); ctx.fill();
@@ -1639,13 +1802,22 @@ function renderItems(el, items, ownedKey, selKey, swatch){
     const owned = save[ownedKey].includes(it.id), sel = save[selKey] === it.id;
     const b = document.createElement('button');
     b.className = 'item' + (sel ? ' sel' : '') + (owned ? '' : ' locked');
-    const deal = it === dealItem() && !owned;
-    const price = priceOf(it);
-    b.innerHTML = `${swatch(it)}<div>${deal ? '🏷️ ' : ''}${it.name}</div><small>${sel ? '✓ Seçili' : owned ? 'Seç' : (deal ? `<s>${it.price}</s>` : '') + '🪙 ' + price}</small>`;
+    const gem = !!it.gems;
+    if(it.premium) b.className += ' prem';
+    const deal = !gem && it === dealItem() && !owned;
+    const price = gem ? it.gems : priceOf(it);
+    const cur = gem ? '💎 ' : '🪙 ';
+    const tag = it.premium && owned ? '<em class="ptag">PREMIUM</em>' : it.premium ? '<em class="pbadge">💎</em>' : '';
+    b.innerHTML = `${tag}${swatch(it)}<div>${deal ? '🏷️ ' : ''}${it.name}</div><small>${sel ? '✓ Seçili' : owned ? 'Seç' : (deal ? `<s>${it.price}</s>` : '') + cur + price}</small>`;
     b.onclick = () => {
       if(owned){ save[selKey] = it.id; }
-      else if(save.coins >= price){ save.coins -= price; save[ownedKey].push(it.id); save[selKey] = it.id; beep(700,.2,'triangle',.1,1400); toast(it.name + ' alındı!'); }
-      else { toast('Yeterli altın yok 🪙'); return; }
+      else if(gem ? save.gems >= price : save.coins >= price){
+        if(gem) save.gems -= price; else save.coins -= price;
+        save[ownedKey].push(it.id); save[selKey] = it.id; beep(700,.2,'triangle',.1,1400);
+        toast((it.premium ? '💎 ' : '') + it.name + ' alındı!');
+        if(it.premium) confetti();
+      }
+      else { toast(gem ? 'Yeterli elmas yok 💎 (Premium sekmesinde nasıl kazanılır yazıyor)' : 'Yeterli altın yok 🪙'); return; }
       persist(); renderShop();
     };
     el.appendChild(b);
@@ -1660,6 +1832,10 @@ function renderShop(){
   });
   renderItems($('shapeList'), SHAPES, 'ownedShapes', 'shape', s => `<div class="sw" style="font-size:26px;line-height:34px">${s.icon}</div>`);
   renderItems($('trailList'), TRAILS, 'ownedTrails', 'trail', s => `<div class="sw" style="font-size:26px;line-height:34px">${s.icon}</div>`);
+  const ico = s => `<div class="sw" style="font-size:26px;line-height:34px">${s.icon}</div>`;
+  renderItems($('pShapeList'), P_SHAPES, 'ownedShapes', 'shape', ico);
+  renderItems($('pTrailList'), P_TRAILS, 'ownedTrails', 'trail', ico);
+  renderItems($('pPlanetList'), P_PLANETS, 'ownedPlanets', 'planetTheme', ico);
   renderUpg();
   // sekmeler
   document.querySelectorAll('#shopTabs [data-tab]').forEach(b => b.classList.toggle('sel', b.dataset.tab === shopTab));
@@ -1687,7 +1863,7 @@ function drawPreview(){
       const b = a - i*.18, px = 120 + Math.cos(b)*70, py = 120 + Math.sin(b)*70;
       pctx.globalAlpha = 1 - i/6;
       if(save.trail === 'spark'){ pctx.fillStyle = i%2 ? '#ffd34d' : '#ff8a3d'; pctx.beginPath(); pctx.arc(px, py, 4, 0, Math.PI*2); pctx.fill(); }
-      else { pctx.font = '18px system-ui'; pctx.textAlign = 'center'; pctx.fillText(save.trail === 'star' ? '⭐' : '💖', px, py+6); }
+      else { const ti = [...TRAILS, ...P_TRAILS].find(t => t.id === save.trail); pctx.font = '18px system-ui'; pctx.textAlign = 'center'; pctx.fillText(ti ? ti.icon : '✨', px, py+6); }
     }
     pctx.globalAlpha = 1;
   }

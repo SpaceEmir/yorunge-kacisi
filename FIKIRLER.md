@@ -21,40 +21,40 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **Elmas kaydı:** Elmaslar kayıtta ayrı tutulur, eski kayıtlarla uyumlu
 
 ### 5.2 Premium Sekmesi
-- [ ] **💎 Premium sekmesi:** Mağazada yeni, parlayan sekme
-- [ ] **Premium kartları:** Altın çerçeveli, ışıltılı ürün kartları
-- [ ] **Elmasla fiyat:** Premium ürünler elmasla satılır
-- [ ] **Kilit rozeti:** Alınmamış premium ürünlerde 💎 rozeti
-- [ ] **Premium etiketi:** Satın alınan ürünlerde "PREMIUM" yazısı
-- [ ] **Önizleme:** Premium ürün seçilince önizlemede hemen görünür
-- [ ] **Sıralama:** Ucuzdan pahalıya sıralı liste
+- [x] **💎 Premium sekmesi:** Mağazada yeni, parlayan sekme
+- [x] **Premium kartları:** Altın çerçeveli, ışıltılı ürün kartları
+- [x] **Elmasla fiyat:** Premium ürünler elmasla satılır
+- [x] **Kilit rozeti:** Alınmamış premium ürünlerde 💎 rozeti
+- [x] **Premium etiketi:** Satın alınan ürünlerde "PREMIUM" yazısı
+- [x] **Önizleme:** Premium ürün seçilince önizlemede hemen görünür
+- [x] **Sıralama:** Ucuzdan pahalıya sıralı liste
 
 ### 5.3 Premium Roketler
-- [ ] **Kristal roket:** Yarı saydam, ışık kıran roket
-- [ ] **Altın kanat:** Kanatları parlayan altın roket
-- [ ] **Neon roket:** Yanıp sönen neon çizgili roket
-- [ ] **Kara delik roket:** Etrafında dönen karanlık halka
-- [ ] **Ejderha roketi:** Pul desenli, kuyruklu özel şekil
-- [ ] **Uzay mekiği:** Beyaz-siyah klasik mekik şekli
-- [ ] **Yıldız gemisi:** Uzun, sivri bilim kurgu gemisi
+- [x] **Kristal roket:** Yarı saydam, ışık kıran roket
+- [x] **Altın kanat:** Kanatları parlayan altın roket
+- [x] **Neon roket:** Yanıp sönen neon çizgili roket
+- [x] **Kara delik roket:** Etrafında dönen karanlık halka
+- [x] **Ejderha roketi:** Pul desenli, kuyruklu özel şekil
+- [x] **Uzay mekiği:** Beyaz-siyah klasik mekik şekli
+- [x] **Yıldız gemisi:** Uzun, sivri bilim kurgu gemisi
 
 ### 5.4 Premium İzler
-- [ ] **Gökkuşağı izi:** Renk değiştiren kalın iz
-- [ ] **Alev izi:** Arkasında dalgalanan ateş
-- [ ] **Elmas izi:** Parlayan küçük elmaslar bırakır
-- [ ] **Müzik notası izi:** Uçan nota simgeleri
-- [ ] **Galaksi izi:** Mor-mavi yıldız tozu
-- [ ] **Şimşek izi:** Zikzak elektrik çizgileri
-- [ ] **Kar tanesi izi:** Dönerek düşen kar taneleri
+- [x] **Gökkuşağı izi:** Renk değiştiren kalın iz
+- [x] **Alev izi:** Arkasında dalgalanan ateş
+- [x] **Elmas izi:** Parlayan küçük elmaslar bırakır
+- [x] **Müzik notası izi:** Uçan nota simgeleri
+- [x] **Galaksi izi:** Mor-mavi yıldız tozu
+- [x] **Şimşek izi:** Zikzak elektrik çizgileri
+- [x] **Kar tanesi izi:** Dönerek düşen kar taneleri
 
 ### 5.5 Premium Gezegen Temaları
-- [ ] **Tema seçimi:** Gezegen görünümünü kendin seçebilme
-- [ ] **Şeker gezegeni:** Pembe-beyaz şekerli gezegen
-- [ ] **Altın gezegen:** Parlayan altın küre
-- [ ] **Gözlü gezegen:** Sana bakan sevimli göz
-- [ ] **Dünya:** Kıtaları olan mavi-yeşil gezegen
-- [ ] **Disko gezegeni:** Renkli kareli, dönen ışıklar
-- [ ] **Varsayılan:** Seviyeye göre değişen normal temaya dönme
+- [x] **Tema seçimi:** Gezegen görünümünü kendin seçebilme
+- [x] **Şeker gezegeni:** Pembe-beyaz şekerli gezegen
+- [x] **Altın gezegen:** Parlayan altın küre
+- [x] **Gözlü gezegen:** Sana bakan sevimli göz
+- [x] **Dünya:** Kıtaları olan mavi-yeşil gezegen
+- [x] **Disko gezegeni:** Renkli kareli, dönen ışıklar
+- [x] **Varsayılan:** Seviyeye göre değişen normal temaya dönme
 
 ### 5.6 Premium Paketler
 - [ ] **Başlangıç paketi:** Altın + roket + iz birlikte, indirimli
