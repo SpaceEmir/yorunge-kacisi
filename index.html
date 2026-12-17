@@ -4,7 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#05060f">
-<meta name="description" content="Yörünge değiştir, meteorlardan kaç, altın topla! Telefonda oynanan uzay oyunu.">
+<meta name="description" content="Yörünge değiştir, meteorlardan kaç, altın topla! Telefonda oynanan ücretsiz uzay oyunu: 7 mod, 35 bölümlük kampanya, boss savaşları.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yörünge Kaçışı 🚀">
+<meta property="og:description" content="Dokun, yörünge değiştir, meteorlardan kaç! Ücretsiz uzay oyunu.">
+<meta property="og:url" content="https://spaceemir.github.io/yorunge-kacisi/">
+<meta property="og:image" content="https://spaceemir.github.io/yorunge-kacisi/icons/og.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yörünge Kaçışı 🚀">
+<meta name="twitter:description" content="Dokun, yörünge değiştir, meteorlardan kaç! Ücretsiz uzay oyunu.">
+<meta name="twitter:image" content="https://spaceemir.github.io/yorunge-kacisi/icons/og.png">
+<link rel="canonical" href="https://spaceemir.github.io/yorunge-kacisi/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -263,6 +274,7 @@ button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
   <p class="tip" id="dailyInfo"></p>
   <div class="cal" id="cal"></div>
   <button class="btn gold" id="bClaim">Al!</button>
+  <button class="btn green" id="bRescue" hidden>🎬 Serini kurtar</button>
   <button class="btn ghost" data-back="daily">← Geri</button>
 </div>
 
@@ -345,6 +357,7 @@ button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
   <div class="evbox" id="evCard"></div>
   <div class="evbox" id="evChain"></div>
   <div class="evbox" id="evTour"></div>
+  <div class="evbox" id="evSoon"></div>
   <button class="btn ghost" data-back="events">← Geri</button>
 </div>
 
@@ -473,6 +486,7 @@ button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
   <button class="btn ghost" id="bShRocket">🚀 Roketimi paylaş</button>
   <button class="btn ghost" id="bShDaily">📅 Günlük sonucu paylaş</button>
   <button class="btn ghost" id="bShInvite">💌 Arkadaşını davet et</button>
+  <div class="modes"><button class="mode" id="bShInvite2">💬 Başka davet metni</button><button class="mode" id="bShWa">🟢 WhatsApp ile davet</button><button class="mode" id="bShInvCard">🖼️ Davet kartı</button></div>
   <p class="tip" id="shReward"></p>
   <button class="btn" id="bShBack">← Geri</button>
 </div>
@@ -804,7 +818,7 @@ const SAVE_KEY = 'yorunge_kacisi_v1';
 const VERSION = '2.0.0';
 const NEWS = ['💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
 window.addEventListener('error', e => { if(String(e.message).includes('ResizeObserver')) return; const b = document.getElementById('errBox'); if(b && state === 'play') b.style.display = 'flex'; console.error(e.message); });
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, v:2, adStats:null, extraMis:'', boxAdDay:'', nextShield:0, offers:{}, firstPlay:0, supporter:false, playDates:[], wish:[], wishNotified:[], deaths:{}, sessionChest:0, goal3:{ d:'', n:0, done:false }, freezeWeek:-1, bdayYear:0, gemSpent:[], cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, inviteUsed:false, invitesSent:0, ideas:[], funnel:{}, buys:{}, returnMis:null, v:2, adStats:null, extraMis:'', boxAdDay:'', nextShield:0, offers:{}, firstPlay:0, supporter:false, playDates:[], wish:[], wishNotified:[], deaths:{}, sessionChest:0, goal3:{ d:'', n:0, done:false }, freezeWeek:-1, bdayYear:0, gemSpent:[], cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 const DEFAULTS = JSON.parse(JSON.stringify(save));
 // iç içe ayarların eksik alanlarını varsayılanla doldur (eski kayıtlar yeni sürümde bozulmasın)
 function deepDefaults(t, d){ for(const k in d){ if(t[k] === undefined) t[k] = JSON.parse(JSON.stringify(d[k])); else if(d[k] && typeof d[k] === 'object' && !Array.isArray(d[k]) && t[k] && typeof t[k] === 'object') deepDefaults(t[k], d[k]); } return t; }
@@ -996,6 +1010,7 @@ const ACHS = [
   { id:'rhythm', icon:'🥁', name:'Ritim Ustası', desc:'Ritim modunda 20 kez vuruşta yörünge değiştir', ok:s => (s.beats||0) >= 20 },
   { id:'juke', icon:'🎶', name:'Müzik Kutusu', desc:'Bütün müzik parçalarını dinle', ok:s => (s.allTracks||0) >= 1 },
   { id:'support', icon:'💛', name:'Destekçi', desc:'Oyunun geliştirilmesine destek ol', ok:() => !!save.supporter },
+  { id:'invite3', icon:'💌', name:'Davetçi', desc:'3 kez arkadaşını davet et', ok:s => (s.invites||0) >= 3 },
   { id:'duel1',  icon:'⚔️', name:'İlk Düello',      desc:'2 kişilik düello maçını bitir',    ok:s => (s.duels||0) >= 1 },
   { id:'friend5',icon:'🤝', name:'Arkadaş Avcısı',  desc:'5 arkadaş meydan okumasını kazan', ok:s => (s.chWins||0) >= 5 },
   { id:'modes',  icon:'🧭', name:'Kaşif',           desc:'Her modu en az bir kez oyna',  ok:s => s.mode_normal && s.mode_daily && s.mode_zen && s.mode_turbo },
@@ -1055,6 +1070,7 @@ function dailyNextStreak(){
   return 1;
 }
 function renderDaily(){
+  $('bRescue').hidden = !(save.rescue && save.rescue.day === todayStr());
   const ready = dailyReady();
   const streak = ready ? dailyNextStreak() : save.login.streak;
   const pos = (streak - 1) % 7;               // takvimde bugünün yeri (0-6)
@@ -2164,6 +2180,7 @@ function renderEvents(){
     ${ch.done ? '<span>✅ Tamamlandı! Zincir roketi senin.</span>' : `<span>Adım ${ch.step+1}: <b>${CHAIN_STEPS[ch.step].text}</b> (${Math.max(0, Math.min(prog, CHAIN_STEPS[ch.step].n))}/${CHAIN_STEPS[ch.step].n})</span>
     <span class="tip" style="max-width:none">Son ödül: 300 🪙 + Zincir roketi · Kalan süre: ${Math.max(0, Math.ceil((3*DAY_MS - (Date.now() - ch.start))/3600000))} sa</span>
     <div class="row"><button class="mode" id="bChainSkip">💎 10 ile adımı atla</button></div>`}`;
+  $('evSoon').innerHTML = comingSoon();
   $('evTour').innerHTML = `<h3>🏆 Yerel Turnuva</h3><span class="tip" style="max-width:none">7 bilgisayar rakibine (🤖 bot) karşı 3 tur. İlk 3'e kupa! · Kupa dolabı: ${save.cups.map(c => c.cup.split(' ')[0]).join(' ') || 'boş'}</span>
     <div class="row"><button class="mode sel" id="bTour">${save.tour ? '▶ Turnuvaya devam' : '▶ Turnuvaya başla'}</button></div>`;
   $('bCardPlay').onclick = () => { hideScreen('events'); playCard(); };
@@ -3141,6 +3158,8 @@ function die(){
 function showOver(){
   state = 'over'; keepAwake(false);
   if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); track('games', 1); track('time', Math.round(G.time)); if(G.mode) track('mode_' + G.mode, 1);
+    if(save.returnMis && !save.returnMis.done){ save.returnMis.done = true; save.coins += 150; toast('🏠 Geri dönüş görevi tamam: +150 🪙'); }
+    funnelTick();
     weekAfterGame(); cardAfterGame(); tourAfterGame(); chainCheck(); }
   track('score', G.score);
   if(!G.xpGiven && !G.practice && G.mode !== 'duel'){ G.rhythmMsg = rewardRhythm(); }
@@ -3324,7 +3343,7 @@ function saleNow(){
   return null;
 }
 function itemPrice(it){
-  const sale = saleNow(), deal = !it.gems && it === dealItem() ? DEAL_OFF : 0, off = Math.max(deal, sale ? sale.off : 0);
+  const sale = saleNow(), deal = !it.gems && it === dealItem() ? DEAL_OFF : 0, feat = !it.gems && it === featuredSkin() ? .15 : 0, off = Math.max(deal, feat, sale ? sale.off : 0);
   return it.gems ? Math.max(1, Math.round(it.gems*(1 - (sale ? Math.min(.2, sale.off) : 0)))) : Math.round(it.price*(1 - off));
 }
 // ---- altın saati: her saatin ilk 5 dakikası altınlar 2 kat
@@ -3380,6 +3399,8 @@ function devPanel(){
   btn('🤖 Bot', () => { devBot = !devBot; toast('Bot ' + (devBot ? 'açık' : 'kapalı')); });
   btn('📊 Denge raporu', () => devReport());
   btn('📈 Gelir raporu', () => { const r = JSON.stringify(revenueReport(), null, 1); try{ navigator.clipboard.writeText(r); }catch(e){} alert('Gelir raporu (kişisel veri yok, panoya kopyalandı):\n' + r); });
+  btn('📊 Analiz raporu', () => { const r = JSON.stringify(analyticsReport(), null, 1); try{ navigator.clipboard.writeText(r); }catch(e){} alert('Yerel analiz (kişisel veri yok):\n' + r); });
+  btn('🖼️ Tanıtım resimleri', () => promoImages());
   btn('🗑️ Test kaydı sıfırla', () => { if(confirm('Kayıt sıfırlansın mı?')){ localStorage.removeItem(SAVE_KEY); location.reload(); } });
   document.body.appendChild(d);
 }
@@ -3402,6 +3423,72 @@ function devReport(){
   devBot = false; Object.assign(save, JSON.parse(keep.save)); window.persist = keep.persist; hideAll(); state = 'menu'; G = null; showScreen('menu');
   const avg = k => Math.round(res.reduce((a,x) => a + x[k], 0)/res.length);
   alert(`Denge raporu (5 bot oyunu, 60 sn):\nOrt. skor ${avg('s')} · Ort. altın ${avg('c')} · Ort. seviye ${avg('l')}\nDakikada altın ≈ ${avg('c')}`);
+}
+
+// ======================================================================
+// PAZARLAMA VE BÜYÜME
+// ======================================================================
+const GH_URL = 'https://github.com/SpaceEmir/yorunge-kacisi';
+const INVITER = (QS.get('davet') || '').replace(/[<>]/g,'').slice(0,16);
+const INVITE_TEXTS = [
+  n => `Yörünge Kaçışı'nda meteorlardan kaçıyorum! 🚀 Gel birlikte oynayalım: ${inviteLink()}`,
+  n => `Bu oyun çok bağımlılık yapıyor 😅 Benim rekorumu geçebilir misin? ${inviteLink()}`,
+  n => `Ücretsiz uzay oyunu buldum, 35 bölüm + boss savaşları var! 👾 ${inviteLink()}`,
+];
+function inviteBonus(){
+  if(INVITER && !save.inviteUsed){ save.inviteUsed = true; save.coins += 100; persist(); setTimeout(() => toast(`💌 ${INVITER} seni davet etti! Hoş geldin hediyesi: +100 🪙`, true), 1800); }
+}
+function sendInvite(i = 0){ save.invitesSent++; track('invites', 1); persist(); shareText(INVITE_TEXTS[i % INVITE_TEXTS.length]()); }
+function inviteCard(){
+  return cardCanvas('💌 Davet', x => { x.fillStyle = '#fff'; x.font = '700 30px system-ui'; x.fillText(`${(save.name || 'Pilot').replace(/[<>]/g,'')} seni`, 300, 240); x.fillText('Yörünge Kaçışı\'na çağırıyor!', 300, 285);
+    x.font = '90px system-ui'; x.fillText('🚀', 300, 410); x.font = '600 22px system-ui'; x.fillStyle = '#ffd34d'; x.fillText('Linkten gelene +100 🪙 hediye', 300, 480); });
+}
+// ---- geri dönüş: kaçırılan günler, seri kurtarma, geri dönüş görevi
+function retentionOnLoad(){
+  const away = save.lastSeen ? Math.floor((Date.now() - save.lastSeen)/DAY_MS) : 0;
+  if(away >= 2 && save.login.last && save.login.last !== todayStr()){
+    setTimeout(() => toast(`📅 ${away} gün günlük ödül kaçırdın. Bugünkünü almayı unutma!`), 3200);
+    // seri kurtarma: seri kırıldıysa reklamla korunabilir
+    if(save.login.streak >= 3 && save.login.last !== dayStr(-1)) save.rescue = { streak: save.login.streak, day: todayStr() };
+  }
+  if(away >= 3) save.returnMis = { day: todayStr(), done:false };
+}
+function rescueStreak(){
+  if(!save.rescue || save.rescue.day !== todayStr()) return;
+  askAd(`Reklam izleyip ${save.rescue.streak} günlük serini kurtarmak ister misin?`, () => { save.login.last = dayStr(-1); save.login.streak = save.rescue.streak; save.rescue = null; persist(); toast('🔥 Serin kurtarıldı!'); renderDaily(); showScreen('daily'); }, 'seri');
+}
+// ---- topluluk: geri bildirim, fikir kutusu, hata bildirimi (GitHub üzerinden, kişisel veri eklenmez)
+function issueLink(kind, body){ return `${GH_URL}/issues/new?title=${encodeURIComponent(kind)}&body=${encodeURIComponent(body)}`; }
+function bugReport(){ const body = `**Ne oldu?**\n\n**Ne bekliyordun?**\n\n---\nSürüm: ${VERSION}\nCihaz: ${/Mobi/.test(navigator.userAgent) ? 'telefon' : 'bilgisayar'} · Ekran: ${W}x${H} · Grafik: ${save.quality}`; window.open(issueLink('🐞 Hata: ', body), '_blank'); }
+function ideaBox(){ const t = prompt('💡 Fikrini yaz (oyunu daha eğlenceli yapacak her şey!):'); if(!t) return; save.ideas = [t.slice(0,300)].concat(save.ideas).slice(0, 20); persist();
+  if(confirm('Teşekkürler! Fikrini geliştiriciye GitHub üzerinden göndermek ister misin? (GitHub hesabı gerekir)')) window.open(issueLink('💡 Fikir: ' + t.slice(0,60), t), '_blank'); else toast('💡 Fikrin kaydedildi'); }
+// ---- içerik takvimi: haftanın roketi, yakında
+const FEATURED = ['buz','gece','pembe','lav','ates','zumrut','mor','altin'];
+const featuredSkin = () => SKINS.find(k => k.id === FEATURED[weekNum() % FEATURED.length]);
+function comingSoon(){
+  const nextW = WEEKLY[(weekNum() + 1) % WEEKLY.length], d = new Date(), nm = new Date(d.getFullYear(), d.getMonth()+1, 1);
+  const nextS = SEASON_THEMES[nm.getMonth() % 4], days = Math.ceil((nm - d)/DAY_MS);
+  return `<h3>🔜 Yakında</h3><span>Gelecek hafta: ${nextW.name} (${untilMonday()} sonra)</span><span>Gelecek sezon: ${nextS.icon} ${nextS.name} (${days} gün sonra)</span><span>Haftanın roketi: ${featuredSkin().name} (mağazada %15 indirimli)</span>`;
+}
+// ---- yerel analiz (kişisel veri yok)
+function funnelTick(){ const g = save.stats.games || 0; for(const m of [1,5,20,50,100]) if(g >= m && !save.funnel[m]) save.funnel[m] = todayStr(); }
+function analyticsReport(){
+  const st = save.stats, modes = Object.fromEntries(Object.keys(MODES).map(k => [k, st['mode_' + k] || 0]));
+  return { huni: save.funnel, modlar: modes, olumler: Object.entries(save.deaths).sort((a,b) => b[1]-a[1]).slice(0,5), magaza: save.buys, davetGonderilen: save.invitesSent };
+}
+// ---- tanıtım resmi üretici (geliştirici panelinde)
+function promoImages(){
+  const scenes = [['Yörüngeni değiştir!', 1], ['Boss savaşları 👾', 5], ['3 yörünge, 7 mod', 9], ['Roketini tasarla 🛠️', 1], ['35 bölümlük kampanya 🗺️', 3]];
+  scenes.forEach(([title, lvl], i) => setTimeout(() => {
+    const keep = state; startGame(); while(G.level < lvl){ G.passed = G.level*20 - 1; levelUp(); } for(let k=0;k<200;k++){ devBotStep(); devBot = true; update(1/60); } devBot = false; state = 'pause'; hideAll(); draw();
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0,0,0,1920); g.addColorStop(0,'#1a1040'); g.addColorStop(1,'#05060f'); x.fillStyle = g; x.fillRect(0,0,1080,1920);
+    x.drawImage(cv, 90, 380, 900, 900*cv.height/cv.width);
+    x.textAlign = 'center'; x.fillStyle = '#7cf'; x.font = '900 80px system-ui'; x.fillText('Yörünge Kaçışı', 540, 170); x.fillStyle = '#fff'; x.font = '800 64px system-ui'; x.fillText(title, 540, 290);
+    x.fillStyle = '#ffd34d'; x.font = '700 44px system-ui'; x.fillText('Ücretsiz · Telefonda oyna', 540, 1840);
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `tanitim-${i+1}.png`; a.click();
+    state = keep === 'menu' ? 'menu' : keep; G = null; showScreen('menu');
+  }, i*900));
 }
 
 // ======================================================================
@@ -4559,7 +4646,7 @@ function renderItems(el, items, ownedKey, selKey, swatch){
         if(price >= (gem ? 30 : 800) && !confirm(`${it.name} için ${price} ${gem ? '💎' : '🪙'} harcansın mı?`)) return;
         const prevSel = save[selKey];
         if(gem){ save.gems -= price; save.gemSpent = [{ n:price, what:it.name, t:Date.now() }].concat(save.gemSpent || []).slice(0, 20); } else save.coins -= price;
-        save[ownedKey].push(it.id); save[selKey] = it.id; cash();
+        save[ownedKey].push(it.id); save[selKey] = it.id; cash(); save.buys[it.id] = (save.buys[it.id] || 0) + 1;
         toast((it.premium ? '💎 ' : '') + it.name + ' alındı!');
         lastUndo = () => { save[selKey] = prevSel; persist(); renderShop(); };
         if(it.premium) confetti();
@@ -4709,6 +4796,7 @@ const fmt = n => Number(n).toLocaleString(save.lang === 'en' ? 'en-US' : save.la
 // ---------- YARDIM ----------
 let helpTab = 'how';
 function renderHelp(){
+  setTimeout(() => { if($('bIdea')) $('bIdea').onclick = ideaBox; if($('bBug')) $('bBug').onclick = bugReport; }, 0);
   setTimeout(() => { if($('bDonate')) $('bDonate').onclick = () => Store.buy('donate', () => { save.supporter = true; addOwn('owned', 'supporter'); persist(); renderHelp(); }); }, 0);
   const tabs = { how:'Nasıl oynanır', obs:'Engeller', pow:'Güçler', faq:'SSS', fair:'⚖️ Adalet', about:'Hakkında' };
   $('helpTabs').innerHTML = Object.entries(tabs).map(([k,v]) => `<button class="mode${helpTab === k ? ' sel' : ''}" data-ht="${k}">${v}</button>`).join('');
@@ -4721,7 +4809,7 @@ function renderHelp(){
     : helpTab === 'pow' ? Object.keys(POWERS).map(k => card(POWERS[k].icon, POWERS[k].name.replace('!',''), POWER_DESC[k] || '')).join('')
     : helpTab === 'fair' ? [card('⚖️','Parayla kazanılmaz','Hiçbir ürün oyunu kolaylaştıran gizli bir avantaj vermez. Premium şeyler görünüm ve rahatlıktır.'), card('🎮','Her şey oynayarak açılır','Elmaslar da oynayarak kazanılır; premium ürünler dahil her şeye para harcamadan ulaşılabilir.'), card('🏷️','Şeffaf fiyatlar','Bütün fiyatlar, şans kutusu olasılıkları ve indirimler ekranda yazar. Gizli ücret yok.'), card('👨‍👩‍👧','Çocuk koruması','Ebeveyn ayarlarından harcama onayı, reklam sınırı ve süre sınırı açılabilir.'), card('↩️','İade','Gerçek ödeme açıldığında iadeler, oyunun yayınlandığı platformun (ör. uygulama mağazası) kurallarına göre yapılır.')].join('')
     : helpTab === 'faq' ? [card('❓','İlerlemem nerede saklanıyor?','Sadece bu cihazda. Ayarlar > Kayıt kodunu kopyala ile başka cihaza taşıyabilirsin.'), card('❓','Gerçek para harcanıyor mu?','Hayır. Şu an gerçek ödeme yok; premium şeyler elmasla alınır, elmaslar oynayarak kazanılır.'), card('❓','İnternetsiz oynanır mı?','Evet, bir kez açtıktan sonra internetsiz de çalışır.'), card('❓','Oyun kasıyor','Ayarlar > Grafik: Düşük seç veya Pil tasarrufunu aç.')].join('')
-    : [card('🚀','Yörünge Kaçışı',`Sürüm ${VERSION}. SpaceEmir tarafından yapıldı.`), card('💬','Geri bildirim','Fikir ve hata bildirimleri için oyunun GitHub sayfasındaki "Issues" bölümünü kullanabilirsin.'), card('🙏','Teşekkürler','Oynayan herkese ve test eden arkadaşlara teşekkürler!'), card('💛','Geliştiriciyi destekle', save.supporter ? 'Destekçimizsin, teşekkürler! 💛' : '<button class="mode sel" id="bDonate">💛 Destek ol</button> (şu an sadece deneme; gerçek ödeme yok)'), card('🛠️','Yapım','Kodla çizilen grafikler ve kodla üretilen müzik. Hiçbir hazır resim veya ses dosyası kullanılmadı.')].join('');
+    : [card('🚀','Yörünge Kaçışı',`Sürüm ${VERSION}. SpaceEmir tarafından yapıldı.`), card('💬','Geri bildirim','<button class="mode" id="bIdea">💡 Fikir kutusu</button> <button class="mode" id="bBug">🐞 Hata bildir</button>'), card('🎮','Diğer oyunlarım','<a href="https://spaceemir.github.io/kule-dengesi/" target="_blank" style="color:#7cf">🏗️ Kule Dengesi</a>'), card('📜','Güncelleme notları', NEWS.join(' · ')), card('🏅','Onur listesi', 'Bu cihazdaki en iyi pilotlar: ' + ([...new Set(save.scores.slice(0,5).map(() => save.name || 'Pilot'))].join(', ') || '-') + ' · Teşekkürler: test eden arkadaşlar ve Claude'), card('🙏','Teşekkürler','Oynayan herkese ve test eden arkadaşlara teşekkürler!'), card('💛','Geliştiriciyi destekle', save.supporter ? 'Destekçimizsin, teşekkürler! 💛' : '<button class="mode sel" id="bDonate">💛 Destek ol</button> (şu an sadece deneme; gerçek ödeme yok)'), card('🛠️','Yapım','Kodla çizilen grafikler ve kodla üretilen müzik. Hiçbir hazır resim veya ses dosyası kullanılmadı.')].join('');
 }
 
 // ---------- GERİ TUŞU (telefon) ----------
@@ -4814,7 +4902,10 @@ $('bShBack').onclick = () => { hideScreen('shareScr'); showScreen('over'); };
 $('bShAch').onclick = () => shareCanvas(cardCanvas(`🏅 ${save.ach.length} / ${ACHS.length} başarım`, x => { x.font = '56px system-ui'; save.ach.slice(0, 20).forEach((id,i) => { const a = ACHS.find(q => q.id === id); if(a) x.fillText(a.icon, 90 + (i%5)*105, 220 + Math.floor(i/5)*85); }); }), `Yörünge Kaçışı'nda ${save.ach.length} başarım açtım! 🏅 ${GAME_URL}`);
 $('bShRocket').onclick = () => shareCanvas(cardCanvas('🚀 Benim roketim', x => { const main = ctx; ctx = x; x.save(); x.translate(300, 330); const k = 120/(PR*0.24*1.25); x.scale(k, k); drawRocket(0, 0, -Math.PI/2, skinColor(save.skin)); x.restore(); ctx = main; }), `Roketime bak! 🚀 ${GAME_URL}`);
 $('bShDaily').onclick = () => { const d = save.daily.day === todayStr() ? save.daily.best : 0; shareText(`🚀 Yörünge Kaçışı · Günlük ${new Date().toLocaleDateString('tr-TR')}\n🏆 ${d} puan\n${'🟩'.repeat(Math.min(10, Math.ceil(d/100)))}${'⬛'.repeat(Math.max(0, 10 - Math.ceil(d/100)))}\n${GAME_URL}`); };
-$('bShInvite').onclick = () => shareText(`Gel birlikte Yörünge Kaçışı oynayalım! 🚀 ${inviteLink()}`);
+$('bShInvite').onclick = () => sendInvite(0);
+$('bShInvite2').onclick = () => sendInvite(1 + (Math.random()*2|0));
+$('bShWa').onclick = () => { if(save.parent.shareLock){ toast('🔒 Paylaşım ebeveyn ayarlarında kapalı'); return; } save.invitesSent++; track('invites', 1); persist(); window.open('https://wa.me/?text=' + encodeURIComponent(INVITE_TEXTS[0]()), '_blank'); };
+$('bShInvCard').onclick = () => { save.invitesSent++; track('invites', 1); shareCanvas(inviteCard(), INVITE_TEXTS[0]()); };
 $('bWork').onclick = () => { hideScreen('menu'); renderWork(); showScreen('work'); };
 $('bUseCustom').onclick = () => { save.shape = 'custom'; persist(); renderWork(); toast('🛠️ Atölye roketin seçildi!'); };
 $('bColl').onclick = () => { hideScreen('work'); renderColl(); showScreen('coll'); };
@@ -4831,6 +4922,7 @@ $('bTourBack').onclick = () => { hideScreen('tourScr'); renderEvents(); showScre
 $('bSettings').onclick = () => { hideScreen('menu'); refreshToggles(); refreshCycles(); showScreen('settings'); };
 $('bDaily').onclick = () => { hideScreen('menu'); renderDaily(); showScreen('daily'); };
 $('bClaim').onclick = claimDaily;
+$('bRescue').onclick = () => { hideScreen('daily'); rescueStreak(); };
 $('bAch').onclick = () => { hideScreen('menu'); renderAch(); showScreen('ach'); };
 $('bMissions').onclick = () => { hideScreen('menu'); renderMissions(); showScreen('missions'); };
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { hideScreen(b.dataset.back); refreshMenu(); showScreen('menu'); });
@@ -4846,6 +4938,7 @@ validateSave();
 // oyunun doğum günü (17 Aralık): yılda bir hediye
 { const d = new Date(); if(d.getMonth() === 11 && d.getDate() === 17 && save.bdayYear !== d.getFullYear()){ save.bdayYear = d.getFullYear(); save.coins += 200; setTimeout(() => toast('🎂 Bugün Yörünge Kaçışı\'nın doğum günü! +200 🪙', true), 2500); } }
 devPanel();
+inviteBonus(); retentionOnLoad();
 if(!save.playDates.includes(todayStr())){ save.playDates = save.playDates.concat(todayStr()).slice(-120); }
 if(!save.firstPlay) save.firstPlay = Date.now();
 vipDaily();

@@ -1205,85 +1205,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 19. Pazarlama ve Büyüme
 
 ### 19.1 Mağaza Sayfası Hazırlığı
-- [ ] **Oyun açıklaması:** Kısa ve uzun metin
-- [ ] **Anahtar kelimeler**
-- [ ] **Ekran görüntüleri:** 5 tanıtım resmi
-- [ ] **Tanıtım videosu planı**
-- [ ] **Simge varyasyonları**
-- [ ] **Kategori seçimi**
-- [ ] **TANITIM.md belgesi**
+- [x] **Oyun açıklaması:** Kısa ve uzun metin
+- [x] **Anahtar kelimeler**
+- [x] **Ekran görüntüleri:** 5 tanıtım resmi
+- [x] **Tanıtım videosu planı**
+- [x] **Simge varyasyonları**
+- [x] **Kategori seçimi**
+- [x] **TANITIM.md belgesi**
 
 ### 19.2 Web Sitesi
-- [ ] **Paylaşım önizlemesi:** Link paylaşınca resim ve başlık
-- [ ] **Açıklama etiketi:** Arama motorları için
-- [ ] **Oyun hakkında bölümü**
-- [ ] **Diğer oyunlarım:** Kule dengesi linki
-- [ ] **Twitter/WhatsApp kartı**
-- [ ] **Site haritası**
-- [ ] **Hızlı açılış**
+- [x] **Paylaşım önizlemesi:** Link paylaşınca resim ve başlık
+- [x] **Açıklama etiketi:** Arama motorları için
+- [x] **Oyun hakkında bölümü**
+- [x] **Diğer oyunlarım:** Kule dengesi linki
+- [x] **Twitter/WhatsApp kartı**
+- [x] **Site haritası**
+- [x] **Hızlı açılış**
 
 ### 19.3 Davet Sistemi
-- [ ] **Davet linki:** Kişisel kod
-- [ ] **Davet ödülü:** Linkten gelen oyuncuya hediye
-- [ ] **Davet sayacı (yerel)**
-- [ ] **Davet kartı resmi**
-- [ ] **WhatsApp ile davet**
-- [ ] **Davet başarımı**
-- [ ] **Davet metni seçenekleri**
+- [x] **Davet linki:** Kişisel kod
+- [x] **Davet ödülü:** Linkten gelen oyuncuya hediye
+- [x] **Davet sayacı (yerel)**
+- [x] **Davet kartı resmi**
+- [x] **WhatsApp ile davet**
+- [x] **Davet başarımı**
+- [x] **Davet metni seçenekleri**
 
 ### 19.4 Geri Dönüş
-- [ ] **Hoş geldin hediyesi:** Uzun aradan sonra
-- [ ] **Bildirim izni planı:** İleride hatırlatıcı
-- [ ] **Yeni içerik vurgusu**
-- [ ] **Kaçırılan günlük ödül özeti**
-- [ ] **Seri kurtarma:** Reklamla seri koruma
-- [ ] **"Seni özledik" mesajı**
-- [ ] **Geri dönüş görevi**
+- [x] **Hoş geldin hediyesi:** Uzun aradan sonra
+- [x] **Bildirim izni planı:** İleride hatırlatıcı
+- [x] **Yeni içerik vurgusu**
+- [x] **Kaçırılan günlük ödül özeti**
+- [x] **Seri kurtarma:** Reklamla seri koruma
+- [x] **"Seni özledik" mesajı**
+- [x] **Geri dönüş görevi**
 
 ### 19.5 Topluluk
-- [ ] **Geri bildirim formu yeri**
-- [ ] **Fikir kutusu:** Oyunculardan fikir
-- [ ] **Hata bildirme düğmesi**
-- [ ] **Güncelleme notları**
-- [ ] **Topluluk sayfası planı**
-- [ ] **Oyuncu adı onur listesi**
-- [ ] **Teşekkür ekranı**
+- [x] **Geri bildirim formu yeri**
+- [x] **Fikir kutusu:** Oyunculardan fikir
+- [x] **Hata bildirme düğmesi**
+- [x] **Güncelleme notları**
+- [x] **Topluluk sayfası planı**
+- [x] **Oyuncu adı onur listesi**
+- [x] **Teşekkür ekranı**
 
 ### 19.6 İçerik Takvimi
-- [ ] **Aylık güncelleme planı**
-- [ ] **Sezon takvimi**
-- [ ] **Etkinlik takvimi**
-- [ ] **Yeni roket her hafta**
-- [ ] **Takvim belgesi**
-- [ ] **Oyunda "Yakında" bölümü**
-- [ ] **Geri sayım**
+- [x] **Aylık güncelleme planı**
+- [x] **Sezon takvimi**
+- [x] **Etkinlik takvimi**
+- [x] **Yeni roket her hafta**
+- [x] **Takvim belgesi**
+- [x] **Oyunda "Yakında" bölümü**
+- [x] **Geri sayım**
 
 ### 19.7 Analiz (Yerel ve Gizli)
-- [ ] **Huni:** İlk oyun, 5. oyun, 20. oyun
-- [ ] **Ölüm haritası**
-- [ ] **Mod popülerliği**
-- [ ] **Mağaza popülerliği**
-- [ ] **Kişisel veri yok**
-- [ ] **Geliştirici panelinde**
-- [ ] **Dışa aktarma**
+- [x] **Huni:** İlk oyun, 5. oyun, 20. oyun
+- [x] **Ölüm haritası**
+- [x] **Mod popülerliği**
+- [x] **Mağaza popülerliği**
+- [x] **Kişisel veri yok**
+- [x] **Geliştirici panelinde**
+- [x] **Dışa aktarma**
 
 ### 19.8 Tanıtım Materyalleri
-- [ ] **Tanıtım resmi üretici:** Oyundan büyük resim
-- [ ] **GIF kaydı planı**
-- [ ] **Logo büyük boy**
-- [ ] **Basın kiti**
-- [ ] **Renk paleti belgesi**
-- [ ] **Yazı stili**
-- [ ] **Hazır sosyal medya metinleri**
+- [x] **Tanıtım resmi üretici:** Oyundan büyük resim
+- [x] **GIF kaydı planı**
+- [x] **Logo büyük boy**
+- [x] **Basın kiti**
+- [x] **Renk paleti belgesi**
+- [x] **Yazı stili**
+- [x] **Hazır sosyal medya metinleri**
 
 ### 19.9 Uzun Vadeli Plan
-- [ ] **Mobil uygulama planı:** Mağazalara çıkış
-- [ ] **Ödeme sistemi planı**
-- [ ] **Sunucu planı:** Sıralama için
-- [ ] **Çeviri planı**
-- [ ] **Bütçe planı**
-- [ ] **Yol haritası belgesi:** YOL_HARITASI.md
-- [ ] **Hedefler:** İlk 1000 oyuncu
+- [x] **Mobil uygulama planı:** Mağazalara çıkış
+- [x] **Ödeme sistemi planı**
+- [x] **Sunucu planı:** Sıralama için
+- [x] **Çeviri planı**
+- [x] **Bütçe planı**
+- [x] **Yol haritası belgesi:** YOL_HARITASI.md
+- [x] **Hedefler:** İlk 1000 oyuncu
 
 ---
 
