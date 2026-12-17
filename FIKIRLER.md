@@ -22,9 +22,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Seviye bonusu:** Seviye atlayınca seviye × 10 bonus puan
 
 ### 1.4 Zorluk ve Denge
-- [ ] **Yumuşak başlangıç:** İlk 8 meteor daha seyrek gelir, yeni oyuncular alışır
-- [ ] **Akıllı zorluk:** İlk oyunlarında çabuk ölen oyuncu için oyun biraz daha yavaş başlar
-- [ ] **Desen tablosu:** Her seviyede hangi meteor desenlerinin ne sıklıkta çıkacağı dengeli bir tablodan seçilir
+- [x] **Yumuşak başlangıç:** İlk 8 meteor daha seyrek gelir, yeni oyuncular alışır
+- [x] **Akıllı zorluk:** İlk oyunlarında çabuk ölen oyuncu için oyun biraz daha yavaş başlar
+- [x] **Desen tablosu:** Her seviyede hangi meteor desenlerinin ne sıklıkta çıkacağı dengeli bir tablodan seçilir
 
 ### 1.5 Oyun Modları
 - [ ] **Günlük meydan okuma:** Her gün herkes için aynı meteor dizilimi, ayrı günlük rekor
