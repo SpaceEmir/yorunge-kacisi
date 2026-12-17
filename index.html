@@ -222,7 +222,8 @@ function newGame(){
     inv:0, continued:false, doubled:false, trail:[],
     streak:0, comboT:0, nears:0, level:1,
     shield:false, magnet:0, slow:0, sinceP:0,
-    switchTh:-99, switchFrom:1, flash:0, banner:null
+    switchTh:-99, switchFrom:1, flash:0, banner:null,
+    time:0, flare:null, flareCD:4
   };
 }
 const angOf = th => G.flipAng + G.dir*(th - G.flipTh);
@@ -247,7 +248,11 @@ function switchRing(){
 
 // ---------- NESNE ÜRETİMİ (desenler) ----------
 const rnd = () => Math.random()<.5 ? 0 : 1;
-function addRock(th, ring){ G.objs.push({ type:'rock', th, ring, size:.8+Math.random()*.45, rot:Math.random()*6, spin:(Math.random()-.5)*3, shape:rockShape() }); }
+function addRock(th, ring, extra){
+  // güneş patlaması sırasında güvenli yörüngeye meteor yerine altın koy
+  if(G.flare && ring === G.flare.safe && th < G.flare.endTh){ addCoin(th, ring); return; }
+  G.objs.push(Object.assign({ type:'rock', th, ring, size:.8+Math.random()*.45, rot:Math.random()*6, spin:(Math.random()-.5)*3, shape:rockShape() }, extra || {}));
+}
 function addCoin(th, ring){ G.objs.push({ type:'coin', th, ring }); }
 function addPower(th, ring){
   const keys = Object.keys(POWERS);
@@ -259,7 +264,16 @@ function gap(){ return Math.max(0.85, 1.25 - G.passed*0.012); }
 function spawnAhead(){
   while(G.nextT < G.theta + Math.PI*1.5){
     const r = Math.random();
-    if(G.level >= 2 && r < 0.22){
+    if(G.level >= 4 && r < 0.10 && !G.flare){
+      // TERS UYDU: sana doğru uçar; önünde boş alan bırakılır
+      G.nextT += 1.4;
+      addRock(G.nextT, rnd(), { sat:true, size:1 });
+      G.nextT += gap();
+    } else if(G.level >= 3 && r < 0.24 && !G.flare){
+      // GEZGİN METEOR: iki yörünge arasında gidip gelir
+      addRock(G.nextT, -1, { wander:true, ph:Math.random()*6, ws:1.4+Math.random()*.8, rp:.5 });
+      G.nextT += gap() + 0.3;
+    } else if(G.level >= 2 && r < 0.40){
       // ZİKZAK: sırayla iki yörüngede meteorlar
       let ring = rnd(); const n = 3 + (Math.random()*3|0);
       for(let i=0;i<n;i++){
@@ -267,7 +281,7 @@ function spawnAhead(){
         if(Math.random()<.5) addCoin(G.nextT, 1-ring);
         ring = 1-ring; G.nextT += gap() + 0.05;
       }
-    } else if(r < 0.38){
+    } else if(r < 0.55){
       // KUŞAK: bir yörüngede meteor dizisi, diğerinde altın dizisi
       const ring = rnd(), n = 3 + (Math.random()*3|0);
       for(let i=0;i<n;i++){ addRock(G.nextT, ring); addCoin(G.nextT, 1-ring); G.nextT += 0.38; }
@@ -289,7 +303,7 @@ function playerPos(){
   return { x: CX + Math.cos(a)*r, y: CY + Math.sin(a)*r };
 }
 function objPos(o){
-  const r = ringR(o.ring), a = angOf(o.th);
+  const r = o.wander ? R1 + (R2-R1)*o.rp : ringR(o.ring), a = angOf(o.th);
   let x = CX + Math.cos(a)*r, y = CY + Math.sin(a)*r;
   if(o.pull){ // mıknatısla çekilen altın
     const p = playerPos(), k = Math.min(1, o.pull*o.pull);
@@ -311,6 +325,55 @@ function floatText(x, y, text, color='#fff', size=20){
   floaters.push({ x, y, text, color, size, t:1 });
 }
 
+// ---------- GÜNEŞ PATLAMASI ----------
+function startFlare(){
+  const ring = rnd(), safe = 1 - ring;
+  G.flare = { ring, safe, phase:'warn', t:1.4, endTh:0 };
+  clearSafeRing();
+  floatText(CX, CY - R2 - 20, '⚠️ GÜNEŞ PATLAMASI!', '#ff7a3d', 20);
+  beep(300,.15,'square',.08); setTimeout(()=>beep(300,.15,'square',.08),250);
+}
+// Patlama bitene kadar güvenli yörüngedeki meteorları altına çevirir (adil olsun diye)
+function clearSafeRing(){
+  const f = G.flare, safe = f.safe;
+  const left = (f.phase === 'warn' ? f.t + 0.7 : f.t) + 0.3;
+  const wmax = (1.7 + Math.min(G.passed*0.035, 1.6)) * 1.1;
+  f.endTh = Math.max(f.endTh, G.theta + wmax*left + 0.6);
+  for(const o of G.objs){
+    if(o.type !== 'rock' || o.passed || o.th < G.theta + 0.25) continue;
+    if((o.ring === safe && (o.th < f.endTh || o.sat)) || (o.wander && o.th < f.endTh + 0.3)){
+      const p = objPos(o); burst(p.x, p.y, '#ffd34d', 6, 100);
+      o.type = 'coin'; o.wander = o.sat = false; if(o.ring < 0) o.ring = safe;
+    }
+  }
+}
+function updateFlare(dt){
+  if(!G.flare){
+    if(G.level >= 5){ G.flareCD -= dt; if(G.flareCD <= 0) startFlare(); }
+    return;
+  }
+  const f = G.flare; f.t -= dt; clearSafeRing();
+  if(f.phase === 'warn' && f.t <= 0){ f.phase = 'on'; f.t = 0.7; shake = 6; beep(120,.6,'sawtooth',.1,60); }
+  else if(f.phase === 'on'){
+    if(Math.abs(G.rf - f.ring) < 0.4 && G.inv <= 0){ const p = playerPos(); if(hurt(p.x, p.y, null)) return; }
+    if(f.t <= 0){ G.flare = null; G.flareCD = 7 + Math.random()*5; }
+  }
+}
+
+// Çarpma: kalkan varsa kırılır, yoksa ölüm. Öldüyse true döner.
+function hurt(x, y, o){
+  const p = playerPos();
+  if(G.shield){
+    G.shield = false; G.inv = 0.8; shake = 10;
+    if(o){ o.dead = true; burst(x, y, '#8a7f78', 20, 200); }
+    burst(p.x, p.y, '#5ad1ff', 25, 220);
+    floatText(p.x, p.y - 26, 'KALKAN KIRILDI!', '#5ad1ff', 18);
+    beep(300,.3,'square',.1,120);
+    return false;
+  }
+  die(); return true;
+}
+
 // ---------- SEVİYE ATLAMA ----------
 function levelUp(){
   G.level++;
@@ -325,7 +388,7 @@ function levelUp(){
   // dönüş yönünü ters çevir
   const a = angOf(G.theta);
   G.flipAng = a; G.flipTh = G.theta; G.dir *= -1;
-  G.objs = []; G.flipped = true; G.trail = []; G.nextT = G.theta + 1.9; G.inv = Math.max(G.inv, 0.8);
+  G.objs = []; G.flare = null; G.flareCD = 5; G.flipped = true; G.trail = []; G.nextT = G.theta + 1.9; G.inv = Math.max(G.inv, 0.8);
   G.banner = { text:'SEVİYE ' + G.level, sub: bonus ? `Yön değişti! 🔄  +${bonus} 🪙` : 'Yön değişti! 🔄', t:2.2 };
   shake = 8; G.flash = 1;
   beep(523,.12,'triangle',.12); setTimeout(()=>beep(659,.12,'triangle',.12),110); setTimeout(()=>beep(784,.25,'triangle',.12,1046),220);
@@ -417,7 +480,9 @@ function update(dt){
     if(G.flash > 0) G.flash = Math.max(0, G.flash - dt*3);
     if(G.banner && (G.banner.t -= dt) <= 0) G.banner = null;
     if(G.comboT > 0){ G.comboT -= dt; if(G.comboT <= 0 && G.streak > 0){ G.streak = 0; } }
-    G.flipped = false;
+    G.flipped = false; G.time += dt;
+    updateFlare(dt);
+    if(state !== 'play') return;
     spawnAhead();
 
     const p = playerPos(), pr = playerR();
@@ -428,6 +493,8 @@ function update(dt){
       const d = o.th - G.theta;
       if(o.type === 'rock'){
         o.rot += o.spin*dt;
+        if(o.sat && !o.passed) o.th -= 0.4*G.omega*dt;
+        if(o.wander) o.rp = .5 + .5*Math.sin(o.ph + G.time*o.ws);
         if(!o.passed && d < -0.15) onRockPassed(o);
         if(G.flipped) break;
         if(state !== 'play' || o.dead) continue;
@@ -442,12 +509,7 @@ function update(dt){
         } else if(o.type === 'power' && dist < powR()+pr){
           o.dead = true; takePower(o, op.x, op.y);
         } else if(o.type === 'rock' && G.inv <= 0 && dist < rockR(o) + pr*0.75){
-          if(G.shield){
-            G.shield = false; o.dead = true; G.inv = 0.6; shake = 10;
-            burst(op.x, op.y, '#8a7f78', 20, 200); burst(p.x, p.y, '#5ad1ff', 25, 220);
-            floatText(p.x, p.y - 26, 'KALKAN KIRILDI!', '#5ad1ff', 18);
-            beep(300,.3,'square',.1,120);
-          } else { die(); return; }
+          if(hurt(op.x, op.y, o)) return;
         }
       }
     }
@@ -510,13 +572,33 @@ function draw(){
   }
   ctx.restore();
 
+  // güneş patlaması
+  if(playing && G.flare){
+    const f = G.flare, r = ringR(f.ring);
+    if(f.phase === 'warn'){
+      ctx.strokeStyle = `rgba(255,80,40,${.3 + .5*Math.abs(Math.sin(T*14))})`; ctx.lineWidth = 6;
+    } else {
+      ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 16 + Math.random()*6; ctx.shadowColor = '#ff5a1f'; ctx.shadowBlur = 30;
+    }
+    ctx.beginPath(); ctx.arc(CX,CY,r,0,Math.PI*2); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+
   // nesneler
   if(playing){
     for(const o of G.objs){
       const p = objPos(o);
       if(o.type === 'coin') drawCoin(p.x, p.y);
       else if(o.type === 'power') drawPower(p.x, p.y, o.kind);
-      else drawRock(p.x, p.y, o);
+      else if(o.sat) drawSat(p.x, p.y, o);
+      else {
+        if(o.wander){
+          const a = angOf(o.th);
+          ctx.strokeStyle = 'rgba(255,120,80,.35)'; ctx.lineWidth = 3; ctx.setLineDash([3,5]);
+          ctx.beginPath(); ctx.moveTo(CX+Math.cos(a)*R1, CY+Math.sin(a)*R1); ctx.lineTo(CX+Math.cos(a)*R2, CY+Math.sin(a)*R2); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        drawRock(p.x, p.y, o);
+      }
     }
   }
 
@@ -658,6 +740,17 @@ function drawRock(x, y, o){
   ctx.fillStyle = '#5f5650';
   ctx.beginPath(); ctx.arc(r*.25,-r*.2,r*.22,0,Math.PI*2); ctx.fill();
   ctx.beginPath(); ctx.arc(-r*.3,r*.25,r*.15,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function drawSat(x, y, o){
+  const s = rockR(o);
+  ctx.save(); ctx.translate(x,y); ctx.rotate(angOf(o.th) + G.dir*Math.PI/2);
+  ctx.fillStyle = '#3d6fb8'; ctx.fillRect(-s*1.5,-s*.35,s*1.0,s*.7); ctx.fillRect(s*.5,-s*.35,s*1.0,s*.7);
+  ctx.strokeStyle = '#9cc4ff'; ctx.lineWidth = 1; ctx.strokeRect(-s*1.5,-s*.35,s*1.0,s*.7); ctx.strokeRect(s*.5,-s*.35,s*1.0,s*.7);
+  ctx.fillStyle = '#c9ced8'; ctx.beginPath(); ctx.arc(0,0,s*.55,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = Math.floor(T*6)%2 ? '#ff3b3b' : '#550000';
+  ctx.beginPath(); ctx.arc(0,-s*.1,s*.18,0,Math.PI*2); ctx.fill();
   ctx.restore();
 }
 
