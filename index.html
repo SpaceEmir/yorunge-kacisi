@@ -226,7 +226,7 @@ function newGame(){
     streak:0, comboT:0, nears:0, level:1,
     shield:false, magnet:0, slow:0, sinceP:0,
     switchTh:-99, switchFrom:1, flash:0, banner:null,
-    time:0, flare:null, flareCD:4, dbl:0, ghost:0, mini:0
+    time:0, flare:null, flareCD:4, dbl:0, ghost:0, mini:0, chain:0, perfects:0
   };
 }
 const angOf = th => G.flipAng + G.dir*(th - G.flipTh);
@@ -392,7 +392,8 @@ function levelUp(){
   const a = angOf(G.theta);
   G.flipAng = a; G.flipTh = G.theta; G.dir *= -1;
   G.objs = []; G.flare = null; G.flareCD = 5; G.flipped = true; G.trail = []; G.nextT = G.theta + 1.9; G.inv = Math.max(G.inv, 0.8);
-  G.banner = { text:'SEVİYE ' + G.level, sub: bonus ? `Yön değişti! 🔄  +${bonus} 🪙` : 'Yön değişti! 🔄', t:2.2 };
+  const lb = (G.level - 1) * 10; G.score += lb;
+  G.banner = { text:'SEVİYE ' + G.level, sub: `Yön değişti! 🔄  +${lb} puan` + (bonus ? `  +${bonus} 🪙` : ''), t:2.2 };
   shake = 8; G.flash = 1;
   beep(523,.12,'triangle',.12); setTimeout(()=>beep(659,.12,'triangle',.12),110); setTimeout(()=>beep(784,.25,'triangle',.12,1046),220);
   updateHud();
@@ -442,9 +443,15 @@ function updateParticles(dt){
 function onRockPassed(o){
   o.passed = true; G.passed++;
   const p = playerPos();
-  const near = o.ring !== G.ring && G.switchFrom === o.ring && (G.theta - G.switchTh) < 0.5;
+  const near = o.ring !== G.ring && G.switchFrom === o.ring && (G.theta - G.switchTh) < 0.6;
+  const perfect = near && (G.theta - G.switchTh) < 0.42;
   if(near){
     G.streak++; G.nears++; G.comboT = 3; G.flash = Math.max(G.flash, .5);
+    if(perfect){
+      G.perfects++; G.score += 5; G.flash = 1;
+      floatText(p.x, p.y - 26, `MÜKEMMEL! +5${G.streak >= 2 ? ' x'+mult() : ''}`, '#ff5af0', 24);
+      burst(p.x, p.y, '#ff5af0', 14, 160);
+    } else
     floatText(p.x, p.y - 26, G.streak >= 2 ? `YAKIN! x${mult()}` : 'YAKIN!', '#3dffa0', 22);
     beep(500 + Math.min(G.streak,8)*90, .12, 'triangle', .1);
     if(G.streak === 4) toast('🔥 KOMBO USTASI! x5');
@@ -508,6 +515,7 @@ function update(dt){
         if(G.flipped) break;
         if(state !== 'play' || o.dead) continue;
       }
+      if(o.type === 'coin' && !o.missed && d < -0.3){ o.missed = true; G.chain = 0; }
       if(o.type === 'coin' && G.magnet > 0 && d < 0.9 && d > -0.3) o.pull = (o.pull || 0) + dt*4;
       if(Math.abs(d) < 0.9){
         const op = objPos(o), dist = Math.hypot(op.x-p.x, op.y-p.y);
@@ -515,6 +523,12 @@ function update(dt){
           const v = G.dbl > 0 ? 2 : 1;
           o.dead = true; G.coins += v; save.coins += v; updateHud();
           if(v > 1) floatText(op.x, op.y - 14, '+2', '#ffd34d', 14);
+          G.chain++;
+          if(G.chain % 10 === 0){
+            G.coins += 5; save.coins += 5; updateHud();
+            floatText(op.x, op.y - 34, `🔗 ZİNCİR ${G.chain}! +5`, '#ffd34d', 18);
+            beep(988,.1,'square',.06); setTimeout(()=>beep(1318,.15,'square',.06),90);
+          }
           burst(op.x, op.y, '#ffd34d', 10, 120);
           beep(1200,.08,'square',.05,1800);
         } else if(o.type === 'power' && dist < powR()+pr){
@@ -683,6 +697,11 @@ function drawHudCanvas(){
     ctx.fillText(`KOMBO x${mult()}`, CX, 80);
     ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(CX-50, 88, 100, 5);
     ctx.fillStyle = `hsl(${140 - G.streak*25},100%,60%)`; ctx.fillRect(CX-50, 88, 100*Math.max(0,G.comboT/3), 5);
+  }
+  // altın zinciri
+  if(G.chain >= 3){
+    ctx.font = '700 13px system-ui, sans-serif'; ctx.fillStyle = '#ffd34d'; ctx.textAlign = 'left';
+    ctx.fillText('🔗 ' + G.chain, 16, 78);
   }
   // seviye
   ctx.font = '600 13px system-ui, sans-serif';

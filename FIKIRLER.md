@@ -17,9 +17,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Mini roket:** 6 saniye boyunca roket küçülür, meteorlara çarpmak zorlaşır
 
 ### 1.3 Kombo ve Puanlama
-- [ ] **Mükemmel kaçış:** Çok son anda kaçarsan "MÜKEMMEL!" yazar ve +5 bonus puan kazanırsın
-- [ ] **Altın zinciri:** Art arda toplanan altınlar zincir oluşturur, her 10 altında +5 bonus altın
-- [ ] **Seviye bonusu:** Seviye atlayınca seviye × 10 bonus puan
+- [x] **Mükemmel kaçış:** Çok son anda kaçarsan "MÜKEMMEL!" yazar ve +5 bonus puan kazanırsın
+- [x] **Altın zinciri:** Art arda toplanan altınlar zincir oluşturur, her 10 altında +5 bonus altın
+- [x] **Seviye bonusu:** Seviye atlayınca seviye × 10 bonus puan
 
 ### 1.4 Zorluk ve Denge
 - [ ] **Yumuşak başlangıç:** İlk 8 meteor daha seyrek gelir, yeni oyuncular alışır
