@@ -56,9 +56,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Başlangıç kalkanı:** Satın alınırsa her oyuna kalkanla başlarsın
 
 ### 2.5 Roket Koleksiyonu
-- [ ] **Yeni roketler:** 4 yeni renk ve desen
-- [ ] **İz efektleri:** Kıvılcım, yıldız ve kalp izleri
-- [ ] **Roket şekilleri:** Klasik roket, UFO ve ok şekli
+- [x] **Yeni roketler:** 4 yeni renk ve desen
+- [x] **İz efektleri:** Kıvılcım, yıldız ve kalp izleri
+- [x] **Roket şekilleri:** Klasik roket, UFO ve ok şekli
 
 ---
 
