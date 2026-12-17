@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#05060f">
+<meta name="description" content="Yörünge değiştir, meteorlardan kaç, altın topla! Telefonda oynanan uzay oyunu.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yörünge">
 <title>Yörünge Kaçışı</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -100,6 +108,7 @@ h2{font-size:28px}
   <p class="tip" id="modeDesc"></p>
   <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span></div>
   <button class="btn" id="bPlay">▶ OYNA</button>
+  <button class="btn ghost" id="bInstall" hidden style="padding:10px 18px;font-size:15px">📲 Ana ekrana ekle</button>
   <button class="btn gold" id="bChest" style="padding:10px 18px;font-size:15px">🎁 Hediye sandığı</button>
   <div class="iconRow">
     <button class="ibtn" id="bShop">🛒<small>Mağaza</small></button>
@@ -1656,6 +1665,19 @@ $('bShopBack').onclick = () => { hideScreen('shop'); refreshMenu(); showScreen('
 
 refreshMenu();
 if(dailyReady()){ hideScreen('menu'); renderDaily(); showScreen('daily'); }
+
+// ---------- UYGULAMA GİBİ ÇALIŞMA (PWA) ----------
+// İnternetsiz oynama için önbellek
+if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+// "Ana ekrana ekle" düğmesi (tarayıcı destekliyorsa)
+let installPrompt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('bInstall').hidden = false; });
+$('bInstall').onclick = async () => {
+  if(installPrompt){ installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $('bInstall').hidden = true; }
+};
+// iPhone'da kendiliğinden ekleme düğmesi yok: bir kez ipucu göster
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+if(isIOS && !standalone && !save.iosTip){ save.iosTip = true; persist(); setTimeout(() => toast('📲 Ana ekrana eklemek için: Paylaş ➜ Ana Ekrana Ekle'), 2500); }
 </script>
 </body>
 </html>

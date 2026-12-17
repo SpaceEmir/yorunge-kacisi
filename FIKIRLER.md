@@ -109,9 +109,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Meydan okuma linki:** Linke tıklayan arkadaş "Bu skoru geç!" hedefiyle başlar
 
 ### 4.4 Uygulama Gibi Çalışma (PWA)
-- [ ] **Ana ekrana ekle:** Telefon ana ekranına uygulama gibi eklenebilir
-- [ ] **Uygulama simgesi:** Oyuna özel simge
-- [ ] **İnternetsiz oynama:** Bir kez açılınca internet olmadan da çalışır
+- [x] **Ana ekrana ekle:** Telefon ana ekranına uygulama gibi eklenebilir
+- [x] **Uygulama simgesi:** Oyuna özel simge
+- [x] **İnternetsiz oynama:** Bir kez açılınca internet olmadan da çalışır
 
 ### 4.5 İstatistik ve Platform Hazırlığı
 - [ ] **İstatistik ekranı:** Toplam oyun, toplam meteor, en uzun kombo, toplam altın
