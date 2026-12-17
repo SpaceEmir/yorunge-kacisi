@@ -1,5 +1,13 @@
 # Değişiklik Günlüğü
 
+## 2.2.0
+- 📱 iPhone uygulaması (ios/ klasörü): Xcode projesi, internetsiz çalışma, App Store satın alma (StoreKit 2), veli onayı, geri yükleme, titreşim
+- 🎁 Uygulamada reklam ağı yok: "Reklam izle" düğmeleri "Hediye al" olur
+- 🔒 Gizlilik politikası ve destek sayfası eklendi
+- 🐞 Oyun sonu ipuçları moda göre (Normal modda çit ipucu çıkmaz)
+- 🐞 Kampanya haritası ilk bölümdeyken başlığı kesmiyor
+- ✏️ Normal mod açıklaması: "Klasik mod"
+
 ## 2.1.3
 - 📱 Küçük telefonlarda uzun ekranlar (oyun sonu vb.) artık kesilmiyor, kaydırılabiliyor
 - 🐞 Duraklat → devam geri sayımı arada tekrar duraklatılırsa oyunu kendiliğinden başlatmıyor

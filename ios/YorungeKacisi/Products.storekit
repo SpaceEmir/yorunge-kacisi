@@ -1,0 +1,107 @@
+{
+  "identifier": "9C1E2A57",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "6740000000",
+      "localizations": [
+        {
+          "description": "60 elmas",
+          "displayName": "Elmas Kesesi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "io.github.spaceemir.yorungekacisi.gems_s",
+      "referenceName": "Elmas Kesesi",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "69.99",
+      "familyShareable": false,
+      "internalID": "6740000001",
+      "localizations": [
+        {
+          "description": "150 + 20 bonus elmas",
+          "displayName": "Elmas Sandığı",
+          "locale": "tr"
+        }
+      ],
+      "productID": "io.github.spaceemir.yorungekacisi.gems_m",
+      "referenceName": "Elmas Sandığı",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "149.99",
+      "familyShareable": false,
+      "internalID": "6740000002",
+      "localizations": [
+        {
+          "description": "400 + 80 bonus elmas",
+          "displayName": "Elmas Hazinesi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "io.github.spaceemir.yorungekacisi.gems_l",
+      "referenceName": "Elmas Hazinesi",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "6740000003",
+      "localizations": [
+        {
+          "description": "Bu ayın sezon kartında premium yolu açar",
+          "displayName": "Sezon Premium",
+          "locale": "tr"
+        }
+      ],
+      "productID": "io.github.spaceemir.yorungekacisi.pass",
+      "referenceName": "Sezon Premium",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "6740000004",
+      "localizations": [
+        {
+          "description": "Geliştiriciye destek ol, Destekçi roketi ve rozeti kazan",
+          "displayName": "Destekçi Paketi",
+          "locale": "tr"
+        }
+      ],
+      "productID": "io.github.spaceemir.yorungekacisi.donate",
+      "referenceName": "Destekçi Paketi",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "6740000005",
+      "localizations": [
+        {
+          "description": "Her gün 3 elmas, her oyunda +%25 altın, VIP roket rengi",
+          "displayName": "VIP Üyelik",
+          "locale": "tr"
+        }
+      ],
+      "productID": "io.github.spaceemir.yorungekacisi.vip",
+      "referenceName": "VIP Üyelik",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "tr",
+    "_storefront": "TUR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

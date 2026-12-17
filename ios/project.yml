@@ -1,0 +1,90 @@
+name: YorungeKacisi
+options:
+  bundleIdPrefix: io.github.spaceemir
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "2.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""          # Apple Developer hesabı açılınca Takım (Team) ID buraya
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"   # sadece iPhone
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  YorungeKacisi:
+    type: application
+    platform: iOS
+    sources:
+      - path: YorungeKacisi
+        excludes:
+          - "www"
+          - "Products.storekit"
+      - path: YorungeKacisi/www
+        type: folder
+        buildPhase: resources
+    preBuildScripts:
+      - name: "Oyun dosyalarını kopyala"
+        script: "\"${PROJECT_DIR}/sync-web.sh\""
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.spaceemir.yorungekacisi
+        PRODUCT_NAME: YorungeKacisi
+        PRODUCT_MODULE_NAME: YorungeKacisi
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: YorungeKacisi/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: YorungeKacisi/Info.plist
+      properties:
+        CFBundleDisplayName: "Yörünge Kaçışı"
+        CFBundleName: "Yörünge Kaçışı"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: tr
+        LSApplicationCategoryType: public.app-category.arcade-games
+        ITSAppUsesNonExemptEncryption: false
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UILaunchScreen:
+          UIColorName: LaunchBg
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).SceneDelegate"
+  YorungeKacisiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: YorungeKacisiTests
+      - path: YorungeKacisi/Products.storekit
+        buildPhase: resources
+    dependencies:
+      - target: YorungeKacisi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.spaceemir.yorungekacisi.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/YorungeKacisi.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/YorungeKacisi"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  YorungeKacisi:
+    build:
+      targets:
+        YorungeKacisi: all
+    test:
+      config: Debug
+      targets:
+        - YorungeKacisiTests
+    run:
+      config: Debug
+      storeKitConfiguration: YorungeKacisi/Products.storekit
+    archive:
+      config: Release

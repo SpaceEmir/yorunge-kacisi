@@ -12,6 +12,9 @@ Telefonda oynanan uzay oyunu: roketin gezegenin etrafında dönüyor, dokunarak 
 - 7 kodla üretilmiş müzik parçası, erişilebilirlik ayarları, İngilizce/Almanca
 - Telefona uygulama gibi eklenebilir, internetsiz de çalışır
 
+## 📱 iPhone uygulaması
+Xcode projesi `ios/` klasöründe. App Store'a çıkarma adımları: [APPSTORE.md](APPSTORE.md). Gizlilik: [privacy.html](privacy.html) · Destek: [destek.html](destek.html)
+
 ## Geliştirici
 - Testler: `/tests/test.html`
 - Geliştirici paneli: adresin sonuna `?dev=1`

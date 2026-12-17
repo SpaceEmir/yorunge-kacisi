@@ -1,2 +1,7 @@
 .claude/
 .DS_Store
+ios/build/
+ios/YorungeKacisi/www/
+ios/YorungeKacisi.xcodeproj/xcuserdata/
+ios/YorungeKacisi.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcresult
