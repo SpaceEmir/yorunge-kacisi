@@ -49,6 +49,8 @@ h2{font-size:28px}
 #jumpBtn{position:fixed;right:18px;bottom:24px;width:72px;height:72px;border-radius:50%;border:3px solid #7cf;background:rgba(119,204,255,.15);color:#fff;font-size:30px;display:none;z-index:5;touch-action:manipulation}
 #jumpBtn.on{display:block}
 #jumpBtn.cd{opacity:.4}
+#skipTut{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);display:none;z-index:6}
+#skipTut.on{display:block}
 body.lefty #jumpBtn{right:auto;left:18px}
 body.lefty #pauseBtn{right:auto;left:12px}
 body.lefty #mute{right:auto;left:62px}
@@ -110,6 +112,7 @@ body.lefty #hudCoins{left:auto;right:16px}
 <div id="hud"><div id="hudCoins">🪙 0</div><div id="hudScore">0</div></div>
 <button id="pauseBtn" aria-label="Duraklat">⏸</button>
 <button id="jumpBtn" aria-label="Zıpla">🦘</button>
+<button id="skipTut" class="mode">Öğreticiyi atla ⏭</button>
 <button id="mute" aria-label="Ses">🔊</button>
 
 <!-- ANA MENÜ -->
@@ -176,6 +179,7 @@ body.lefty #hudCoins{left:auto;right:16px}
   <button class="btn ghost" data-cycle="hand"></button>
   <p class="tip">⌨️ Klavye: Boşluk / ↑ ↓ / A D yörünge · J veya W zıpla · P duraklat<br>🎮 Oyun kolu: A yörünge · B zıpla · yön tuşları içeri/dışarı</p>
   <button class="btn green" id="bPractice">🎮 Kontrolleri dene</button>
+  <button class="btn ghost" id="bTutorial">📖 Öğreticiyi tekrar oyna</button>
   <button class="btn" data-back="settings">← Geri</button>
 </div>
 
@@ -356,7 +360,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, lastChanceDay:'', tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -590,6 +594,14 @@ const POWERS = {
   rain:   { icon:'🌧️', color:'#ffd34d', name:'ALTIN YAĞMURU!'},
   clone:  { icon:'👯', color:'#c8f',    name:'KLON!'         },
   bomb:   { icon:'💣', color:'#ff5a1f', name:'BOMBA!'        },
+  star:   { icon:'⭐', color:'#fff27a', name:'x2 PUAN!'      },
+};
+const POWER_DESC = {
+  shield:'Kalkan: bir çarpmada seni korur.', magnet:'Mıknatıs: yakındaki altınları çeker.', slow:'Yavaş zaman: her şey yavaşlar.',
+  dbl:'Çift altın: altınlar 2 sayılır.', ghost:'Hayalet: meteorların içinden geçersin.', mini:'Mini roket: küçülürsün, çarpmak zorlaşır.',
+  laserP:'Lazer: önündeki meteorları vurur.', turbo:'Turbo: hızlanırsın ve meteorları kırarsın.', stop:'Zaman durdu: rahatça yer değiştir.',
+  rain:'Altın yağmuru: meteorlar altına döner.', clone:'Klon: diğer yörüngedeki kopyan altın toplar.', bomb:'Bomba: ekrandaki meteorlar patlar!',
+  star:'Yıldız: 10 saniye x2 puan!',
 };
 const DBL_TIME = 10, GHOST_TIME = 5, MINI_TIME = 6, LASER_TIME = 5, TURBO_TIME = 3, STOP_TIME = 2, RAIN_TIME = 5, CLONE_TIME = 8;
 
@@ -982,6 +994,71 @@ function startGame(){
   state = 'play'; Platform.gameplayStart();
   updateHud();
   beep(520,.12,'triangle',.1,780);
+  if(!save.tutDone && mode === 'normal') startTutorial();
+}
+
+// ---------- ÖĞRETİCİ ----------
+const TUT = [
+  { text:'👆 Dokun!', sub:'Dokununca yörünge değiştirirsin' },
+  { text:'☄️ Meteordan kaç!', sub:'Meteor gelmeden diğer yörüngeye geç' },
+  { text:'🪙 Altını topla!', sub:'Altının olduğu yörüngeye geç' },
+  { text:'🎉 Hazırsın!', sub:'+50 🪙 · Son anda kaçarsan KOMBO yaparsın!' },
+];
+function startTutorial(){
+  G.tut = { step:0 }; G.practice = true; $('skipTut').classList.add('on');
+  G.banner = { text:TUT[0].text, sub:TUT[0].sub, t:99 };
+}
+function tutNext(){
+  const t = G.tut; t.step++;
+  G.banner = { text:TUT[t.step].text, sub:TUT[t.step].sub, t: t.step === 3 ? 3 : 99 };
+  beep(784,.1,'triangle',.1);
+  if(t.step === 1){ t.rock = { type:'rock', th:G.theta + 2.4, ring:G.ring, size:1, rot:0, spin:1, shape:rockShape() }; G.objs.push(t.rock); }
+  if(t.step === 2){ for(let i=0;i<4;i++) addCoin(G.theta + 2.2 + i*.3, 1 - G.ring); t.need = G.coins + 1; }
+  if(t.step === 3){ endTutorial(true); }
+}
+function endTutorial(reward){
+  if(!G.tut) return;
+  G.tut = null; G.practice = false; save.tutDone = true; $('skipTut').classList.remove('on');
+  G.nextT = G.theta + 2; G.passed = 0;
+  if(reward){ G.coins += 50; save.coins += 50; updateHud(); }
+  else G.banner = null;
+  persist();
+}
+function updateTutorial(){
+  const t = G.tut; if(!t) return;
+  if(t.step === 0 && G.switchTh > -99) tutNext();
+  else if(t.step === 1 && t.rock.passed) tutNext();
+  else if(t.step === 1 && t.rock.dead){ t.rock = { type:'rock', th:G.theta + 2.4, ring:G.ring, size:1, rot:0, spin:1, shape:rockShape() }; G.objs.push(t.rock); G.banner = { text:'Tekrar dene!', sub:'Meteor gelmeden yörünge değiştir', t:99 }; }
+  else if(t.step === 2 && G.coins >= t.need) tutNext();
+  else if(t.step === 2 && !G.objs.some(o => o.type === 'coin')){ for(let i=0;i<4;i++) addCoin(G.theta + 2.2 + i*.3, 1 - G.ring); }
+}
+
+// İLK KARŞILAŞMA İPUÇLARI
+const HINTS = {
+  wander:'Gezgin meteor yörüngeler arasında gidip gelir. Zamanlamana dikkat!',
+  sat:'Uydu sana doğru uçar, normal meteordan hızlı gelir.',
+  flare:'Güneş patlaması: kızaran yörüngeden uzak dur!',
+  fence:'Çit bütün yörüngeleri kapatır. 🦘 düğmesiyle ZIPLA!',
+  laser:'Lazer iç yörüngeleri keser. Dış yörüngeye geç!',
+  hole:'Kara delik seni ortaya çeker. Merkezine değme!',
+  mine:'Mayın yaklaşınca büyür. Erken kaç!',
+  ice:'Buz meteoru seni öldürmez ama yavaşlatır.',
+  pierce:'Kırmızı meteor kalkanı deler!',
+  twin:'İkiz meteorlar yer değiştirir. Turuncu yanıp sönünce dikkat!',
+  junk:'Uzay çöpü yağmuru: küçük parçalar art arda gelir.',
+  wall:'Duvar: iki yörünge kapalı, boşluğu bul!',
+};
+function hintFor(o){
+  return o.type === 'fence' ? 'fence' : o.type === 'laser' ? 'laser' : o.type === 'hole' ? 'hole' : o.wander ? 'wander' : o.sat ? 'sat' :
+         o.mine ? 'mine' : o.ice ? 'ice' : o.pierce ? 'pierce' : o.twin ? 'twin' : o.junk ? 'junk' : o.wall ? 'wall' : null;
+}
+function checkHints(){
+  for(const o of G.objs){
+    const d = o.th - G.theta; if(d > 2 || d < 0) continue;
+    const h = hintFor(o);
+    if(h && !save.seen.includes(h)){ save.seen.push(h); persist(); toast('💡 ' + HINTS[h]); return; }
+  }
+  if(G.flare && !save.seen.includes('flare')){ save.seen.push('flare'); persist(); toast('💡 ' + HINTS.flare); }
 }
 
 // dir: +1 dışarı, -1 içeri, 0 = iki yörüngede gidip gel / üçte dışarı (en dıştaysa içeri)
@@ -999,6 +1076,7 @@ function switchRing(dir = 0){
   if(n === 2) to = 1 - G.ring;
   else if(dir === 0) to = G.ring < n-1 ? G.ring + 1 : 0;
   else { if(evOn('rev')) dir = -dir; to = Math.max(0, Math.min(n-1, G.ring + dir)); }
+  if(evOn('lock') && to === G.ev.ring){ beep(150,.08,'square',.06); return; }
   if(to === G.ring) return;
   G.switchFrom = G.ring; G.switchTh = G.theta;
   G.ring = to;
@@ -1068,7 +1146,7 @@ function spawnAhead(){
       // DUVAR (3 yörünge): iki yörüngede meteor, birinde boşluk
       G.nextT += 0.55;   // iki yörünge birden geçilebilsin diye ek boşluk
       const hole = rnd();
-      for(let r=0;r<3;r++) if(r !== hole) addRock(G.nextT, r); else if(rand() < .6) addCoin(G.nextT, r);
+      for(let r=0;r<3;r++) if(r !== hole) addRock(G.nextT, r, { wall:true }); else if(rand() < .6) addCoin(G.nextT, r);
       G.nextT += gap() + 0.25;
     } else if(pat === 'sat'){
       // TERS UYDU: sana doğru uçar; önünde boş alan bırakılır
@@ -1128,6 +1206,7 @@ function spawnAhead(){
       G.sinceP++;
       if(G.sinceP >= 10 && rand() < .5){ addPower(G.nextT, oth); G.sinceP = 0; }
       else if(rand() < .02) G.objs.push({ type:'gem', th:G.nextT, ring:oth });
+      else if(rand() < .06) G.objs.push({ type:'hoop', th:G.nextT, ring:oth });
       else if(rand() < .3) addCoin(G.nextT, oth);
       G.nextT += gap() + rand()*0.75;
     }
@@ -1170,6 +1249,7 @@ const EVENTS = {
   rev:   { name:'🔃 TERS KONTROL!',   time:8,  color:'#c38bff', three:true },
   speed: { name:'⚡ HIZ PATLAMASI! x2 puan', time:5, color:'#7cf' },
   calm:  { name:'😌 SAKİN BÖLGE',     time:5,  color:'#3dffa0' },
+  lock:  { name:'🔒 YÖRÜNGE KİLİDİ!',  time:5,  color:'#ff9a3d', three:true },
 };
 function updateEvent(dt){
   if(G.mode === 'zen' && !G.ev) { /* zen'de de olaylar olur */ }
@@ -1190,6 +1270,11 @@ function updateEvent(dt){
     if(e.kind === 'belt'){
       for(let th = G.theta + 1; th < G.theta + 3.2; th += 0.3)
         for(let r=0;r<nRings();r++) if(!G.objs.some(o => o.type === 'rock' && o.ring === r && Math.abs(o.th - th) < 0.25)) addCoin(th, r);
+    }
+    if(e.kind === 'lock'){
+      e.ring = G.ring === 1 ? (rand2() < .5 ? 0 : 2) : 1;   // oyuncunun olmadığı bir yörünge kilitlenir
+      const end = G.theta + G.omega*5*1.3 + 1;
+      for(const o of G.objs) if(o.type === 'rock' && !o.passed && o.ring !== e.ring && o.th > G.theta + 0.3 && o.th < end){ o.type = 'coin'; o.wander = o.sat = false; if(o.ring < 0) o.ring = 0; }
     }
     if(e.kind === 'calm'){
       const end = G.theta + G.omega*5 + 1;
@@ -1250,11 +1335,18 @@ function hurt(x, y, o){
     beep(300,.3,'square',.1,120);
     return false;
   }
-  if(G.mode === 'zen'){
+  if(G.mode === 'zen' || G.tut){
     G.streak = 0; G.comboT = 0; G.inv = 1; shake = 8;
     if(o){ o.dead = true; shatter(x, y, o); }
     floatText(p.x, p.y - 26, 'Ops! 🧘', '#c8f', 18);
     beep(260,.2,'sine',.08,180);
+    return false;
+  }
+  // SON ŞANS: günde bir kez ölüm yerine yavaş çekim ve kurtuluş
+  if(save.lastChanceDay !== todayStr() && G.mode !== 'daily'){
+    save.lastChanceDay = todayStr(); persist();
+    G.inv = 1.3; timeScale = 0.2; shake = 10; if(o){ o.dead = true; shatter(x, y, o); }
+    floatText(p.x, p.y - 30, '🍀 SON ŞANS!', '#3dffa0', 24); toast('🍀 Son şans! (günde bir kez)'); beep(523,.4,'sine',.1,1046);
     return false;
   }
   die(); return true;
@@ -1321,7 +1413,7 @@ function showOver(){
   if(save.vip && !G.vipBonus && G.coins > 0){ G.vipBonus = Math.ceil(G.coins*VIP_COIN_BONUS); G.coins += G.vipBonus; save.coins += G.vipBonus; persist(); $('oCoins').textContent = G.coins + ' (👑 +' + G.vipBonus + ')'; }
   $('bContinue').hidden = G.continued || G.mode === 'zen';
   $('bDouble').hidden = G.doubled || G.coins === 0;
-  $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on');
+  $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on'); $('skipTut').classList.remove('on');
   showScreen('over');
 }
 
@@ -1408,7 +1500,7 @@ function onRockPassed(o){
   const perfect = near && (G.theta - G.switchTh) < 0.42;
   if(near){
     G.streak++; G.nears++; G.comboT = 3; G.bestStreak = Math.max(G.bestStreak || 0, G.streak); G.flash = Math.max(G.flash, .5);
-    vib(perfect ? [20,30,20] : 15);
+    vib(perfect ? [20,30,20] : 15); shake = Math.max(shake, perfect ? 5 : 3);
     if(perfect){
       G.perfects++; G.score += 5; G.flash = 1;
       floatText(p.x, p.y - 26, `MÜKEMMEL! +5${G.streak >= 2 ? ' x'+mult() : ''}`, '#ff5af0', 24);
@@ -1423,7 +1515,7 @@ function onRockPassed(o){
   if(near) track('near', 1);
   if(perfect) track('perfect', 1);
   if(near) track('combo', G.streak);
-  const m = mult() * (evOn('speed') ? 2 : 1);
+  const m = mult() * (evOn('speed') ? 2 : 1) * (G.starT > 0 ? 2 : 1);
   G.score += m;
   if(m > 1 && !near) floatText(p.x, p.y - 26, '+' + m, '#ffd34d', 16);
   updateHud(); bumpScore();
@@ -1456,6 +1548,7 @@ function takePower(o, x, y){
   if(o.kind === 'rain')   G.rain = RAIN_TIME;
   if(o.kind === 'clone')  G.clone = CLONE_TIME;
   if(o.kind === 'bomb')   bombAll();
+  if(o.kind === 'star')   G.starT = 10;
   // GÜÇ BİRLEŞTİRME: 1.5 sn içinde ikinci güç alınırsa süper bonus
   if(G.lastPowT !== undefined && G.time - G.lastPowT < 1.5){
     G.score += 20; updateHud(); G.flash = 1;
@@ -1464,6 +1557,7 @@ function takePower(o, x, y){
   G.lastPowT = G.time;
   burst(x, y, P.color, 18, 160);
   floatText(x, y - 20, P.name, P.color, 20);
+  if(!save.seen.includes('p_' + o.kind)){ save.seen.push('p_' + o.kind); persist(); toast(`${P.icon} ${POWER_DESC[o.kind] || P.name}`); }
   beep(600,.25,'triangle',.12,1200);
 }
 
@@ -1476,7 +1570,7 @@ function update(dt){
   if(state === 'play'){
     const ease = G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
     if(G.stop > 0) G.omega = 0.15;
-    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1);
+    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1) * (G.tut ? 0.6 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*({ slow:10, normal:14, fast:20 }[save.sens] || 14));
@@ -1487,13 +1581,14 @@ function update(dt){
     if(G.ghost > 0) G.ghost -= dt;
     if(G.mini > 0) G.mini -= dt;
     if(G.iceT > 0) G.iceT -= dt;
-    for(const k of ['laserP','turbo','stop','rain','clone']) if(G[k] > 0) G[k] -= dt;
+    for(const k of ['laserP','turbo','stop','rain','clone','starT','lockT']) if(G[k] > 0) G[k] -= dt;
     if(G.jumpT > 0) G.jumpT -= dt;
     if(G.jumpCD > 0) G.jumpCD -= dt;
     if(G.flash > 0) G.flash = Math.max(0, G.flash - dt*3);
     if(G.banner && (G.banner.t -= dt) <= 0) G.banner = null;
     if(G.comboT > 0){ G.comboT -= dt; if(G.comboT <= 0 && G.streak > 0){ G.streak = 0; } }
     G.flipped = false; G.time += dt;
+    if(G.tut) updateTutorial(); else if(Math.floor(G.time*4) !== Math.floor((G.time-dt)*4)) checkHints();
     updateFlare(dt);
     updateEvent(dt);
     if(state !== 'play') return;
@@ -1560,6 +1655,8 @@ function update(dt){
           }
           burst(op.x, op.y, '#ffd34d', 10, 120);
           beep(1200,.08,'square',.05,1800);
+        } else if(o.type === 'hoop' && dist < powR()*.8){
+          o.dead = true; G.score += 5; updateHud(); floatText(op.x, op.y - 24, '🎯 +5', '#ff5af0', 20); burst(op.x, op.y, '#ff5af0', 16, 140); beep(1318,.12,'triangle',.08);
         } else if(o.type === 'gem' && dist < powR()+pr){
           o.dead = true; burst(op.x, op.y, '#c38bff', 24, 200); floatText(op.x, op.y - 20, '💎 ELMAS!', '#c38bff', 22);
           addGems(1, 'Elmas meteoru');
@@ -1750,6 +1847,11 @@ function draw(){
   // gezegen
   if(save.planetTheme && save.planetTheme !== 'auto') drawThemePlanet(save.planetTheme); else drawPlanet(pl.type, pl.hue);
 
+  // yörünge kilidi
+  if(playing && evOn('lock')){
+    ctx.strokeStyle = 'rgba(255,154,61,.75)'; ctx.lineWidth = 8; ctx.setLineDash([10,8]);
+    ctx.beginPath(); ctx.arc(CX,CY,ringR(G.ev.ring),0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+  }
   // güneş patlaması
   if(playing && G.flare){
     const f = G.flare, r = ringR(f.ring);
@@ -1766,6 +1868,10 @@ function draw(){
     for(const o of G.objs){
       const p = objPos(o);
       if(o.type === 'coin') drawCoin(p.x, p.y);
+      else if(o.type === 'hoop'){
+        ctx.strokeStyle = '#ff5af0'; ctx.lineWidth = 3; ctx.shadowColor = '#ff5af0'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, powR()*1.1, powR()*1.1*(.6 + .2*Math.sin(T*4)), angOf(o.th), 0, Math.PI*2); ctx.stroke(); ctx.shadowBlur = 0;
+      }
       else if(o.type === 'gem'){
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(T*2); const r = powR()*(1 + .12*Math.sin(T*8));
         ctx.shadowColor = '#c38bff'; ctx.shadowBlur = 24; ctx.fillStyle = '#c38bff';
@@ -1820,6 +1926,12 @@ function draw(){
     }
     ctx.globalAlpha = 1;
     const p = playerPos();
+    if(state === 'play' && !G.tut){
+      const nx = G.objs.find(o => o.type === 'rock' && !o.passed && o.ring === G.ring && o.th - G.theta > 0.25 && o.th - G.theta < 0.9);
+      if(nx){ const a = angOf(G.theta) + G.dir*0.32, r = ringR(G.ring) + PR*.42;
+        ctx.fillStyle = `rgba(255,80,80,${.5 + .5*Math.sin(T*16)})`; ctx.font = '900 16px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('!', CX + Math.cos(a)*r, CY + Math.sin(a)*r + 5); }
+    }
     if(G.laserShot && (G.laserShot.t -= 1/60) > 0){
       ctx.strokeStyle = '#ff3b6b'; ctx.lineWidth = 3; ctx.shadowColor = '#ff3b6b'; ctx.shadowBlur = 12;
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(G.laserShot.x, G.laserShot.y); ctx.stroke(); ctx.shadowBlur = 0;
@@ -1931,7 +2043,7 @@ function drawHudCanvas(){
   ctx.font = '600 13px system-ui, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,.55)';
   ctx.textAlign = 'left';
-  ctx.fillText('🌍 Seviye ' + G.level, 16, 58);
+  ctx.fillText('🌍 Seviye ' + G.level + '   📏 ' + (G.theta*0.1).toFixed(1) + ' km', 16, 58);
   ctx.textAlign = 'center';
 
   // aktif güçlendirmeler
@@ -1947,6 +2059,7 @@ function drawHudCanvas(){
   if(G.stop > 0) act.push(['⏸️', G.stop/STOP_TIME, '#7cf']);
   if(G.rain > 0) act.push(['🌧️', G.rain/RAIN_TIME, '#ffd34d']);
   if(G.clone > 0) act.push(['👯', G.clone/CLONE_TIME, '#c8f']);
+  if(G.starT > 0) act.push(['⭐', G.starT/10, '#fff27a']);
   act.forEach((a,i)=>{
     const x = CX + (i - (act.length-1)/2)*56, y = H - 46;
     ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.fill();
@@ -2191,6 +2304,8 @@ function pollPad(){
 }
 
 // Deneme alanı: meteor yok, istediğin kadar dene
+$('skipTut').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); endTutorial(false); });
+$('bTutorial').onclick = () => { const m = save.mode; save.mode = 'normal'; save.tutDone = false; startGame(); save.mode = m; };
 $('bPractice').onclick = () => {
   const m = save.mode; save.mode = 'zen'; startGame(); save.mode = m;
   G.practice = true; G.banner = { text:'DENEME ALANI', sub:'Meteor yok. Çıkmak için ⏸', t:3 };

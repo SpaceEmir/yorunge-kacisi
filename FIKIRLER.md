@@ -160,22 +160,22 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **Kontrol öğreticisi:** Ayarlar'da deneme alanı
 
 ### 6.8 Öğretici
-- [ ] **İlk oyun öğreticisi:** Adım adım "dokun", "kaç", "topla"
-- [ ] **Yavaş öğretici:** Öğreticide oyun yavaş akar
-- [ ] **İpucu balonları:** Yeni engel ilk görünce açıklama
-- [ ] **Güçlendirme açıklaması:** İlk alınınca ne yaptığı yazar
-- [ ] **Öğreticiyi tekrar oyna:** Ayarlardan
-- [ ] **Öğreticiyi atla:** Deneyimli oyuncu için
-- [ ] **Öğretici ödülü:** Bitirince 50 altın
+- [x] **İlk oyun öğreticisi:** Adım adım "dokun", "kaç", "topla"
+- [x] **Yavaş öğretici:** Öğreticide oyun yavaş akar
+- [x] **İpucu balonları:** Yeni engel ilk görünce açıklama
+- [x] **Güçlendirme açıklaması:** İlk alınınca ne yaptığı yazar
+- [x] **Öğreticiyi tekrar oyna:** Ayarlardan
+- [x] **Öğreticiyi atla:** Deneyimli oyuncu için
+- [x] **Öğretici ödülü:** Bitirince 50 altın
 
 ### 6.9 Çeşitli Mekanikler
-- [ ] **Hedef halkası:** İçinden geçince bonus puan
-- [ ] **Sıradaki meteor oku:** Ekran kenarında yaklaşan tehlike oku
-- [ ] **Yakın kaçış titreşimi:** Ekran hafif sarsılır
-- [ ] **Son şans:** Ölmeden önce 0.3 sn yavaş çekim uyarısı (günde 1)
-- [ ] **Puan çarpanı yıldızı:** Toplayınca 10 sn x2 puan
-- [ ] **Yörünge kilidi:** Bazı anlarda bir yörünge kapanır (uyarılı)
-- [ ] **Mesafe sayacı:** Kaç km uçtuğunu gösterir
+- [x] **Hedef halkası:** İçinden geçince bonus puan
+- [x] **Sıradaki meteor oku:** Ekran kenarında yaklaşan tehlike oku
+- [x] **Yakın kaçış titreşimi:** Ekran hafif sarsılır
+- [x] **Son şans:** Ölmeden önce 0.3 sn yavaş çekim uyarısı (günde 1)
+- [x] **Puan çarpanı yıldızı:** Toplayınca 10 sn x2 puan
+- [x] **Yörünge kilidi:** Bazı anlarda bir yörünge kapanır (uyarılı)
+- [x] **Mesafe sayacı:** Kaç km uçtuğunu gösterir
 
 ---
 
