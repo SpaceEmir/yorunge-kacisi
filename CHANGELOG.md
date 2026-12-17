@@ -1,0 +1,19 @@
+# Değişiklik Günlüğü
+
+## 2.0.0 (17 Aralık 2026)
+- 💎 Elmas para birimi, premium mağaza, paketler, VIP ve reklamsız paket (gerçek ödeme henüz yok)
+- 🌍 3. yörünge, zıplama, 7 yeni engel, 7 yeni güçlendirme, x10 kombo, gezegen olayları, öğretici
+- 👾 3 boss, haftalık etkinlik, mevsim temaları, görev zinciri, günün kartı, botlu turnuva
+- 🗺️ 35 bölümlük kampanya, hikâye ve karakterler
+- 🛠️ Roket atölyesi, koleksiyon ve şans kutusu
+- 🧑‍🚀 Profil ve XP, sıralama, hayalet yarış, QR kod, arkadaş düellosu, kulüp, 2 kişilik mod
+- 🎫 Aylık sezon kartı
+- 🖼️ Görsel katmanlar, kalite ayarları, fotoğraf modu
+- 🎵 7 müzik parçası, ritim modu, stereo ses, müzik kutusu
+- 🧭 Yeni menü, bildirim kuyruğu, İngilizce/Almanca, yardım
+- ♿ Erişilebilirlik ve ebeveyn ayarları
+- ⚖️ Ekonomi dengesi, indirimler, istek listesi, geliştirici paneli
+- ⚙️ Performans iyileştirmeleri, hata yakalama, otomatik test sayfası
+
+## 1.x
+- İlk sürüm, kombo, güçlendirmeler, modlar, görevler, başarımlar, günlük ödül, mağaza, PWA

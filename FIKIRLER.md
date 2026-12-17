@@ -1035,85 +1035,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 17. Performans ve Teknik
 
 ### 17.1 Çizim Performansı
-- [ ] **Yıldızları önbelleğe çiz:** Arka plan tek resim
-- [ ] **Gölge azaltma:** shadowBlur az kullan
-- [ ] **Parçacık havuzu:** Nesneleri yeniden kullan
-- [ ] **Ekran dışı çizme yok**
-- [ ] **Gradyan önbelleği**
-- [ ] **Yazı önbelleği:** Sabit yazılar resim olarak
-- [ ] **FPS ölçümü:** İç ölçüm
+- [x] **Yıldızları önbelleğe çiz:** Arka plan tek resim
+- [x] **Gölge azaltma:** shadowBlur az kullan
+- [x] **Parçacık havuzu:** Nesneleri yeniden kullan
+- [x] **Ekran dışı çizme yok**
+- [x] **Gradyan önbelleği**
+- [x] **Yazı önbelleği:** Sabit yazılar resim olarak
+- [x] **FPS ölçümü:** İç ölçüm
 
 ### 17.2 Kod Düzeni
-- [ ] **Bölümlere ayırma:** Kod başlıkları net
-- [ ] **Sabitler tablosu:** Ayarlar tek yerde
-- [ ] **Yorumlar:** Türkçe açıklamalar
-- [ ] **Tekrar eden kodu azalt**
-- [ ] **Global değişkenleri topla**
-- [ ] **Hata yakalama:** Bir hata oyunu dondurmasın
-- [ ] **Kod boyutu takibi**
+- [x] **Bölümlere ayırma:** Kod başlıkları net
+- [x] **Sabitler tablosu:** Ayarlar tek yerde
+- [x] **Yorumlar:** Türkçe açıklamalar
+- [x] **Tekrar eden kodu azalt**
+- [x] **Global değişkenleri topla**
+- [x] **Hata yakalama:** Bir hata oyunu dondurmasın
+- [x] **Kod boyutu takibi**
 
 ### 17.3 Kayıt Sistemi
-- [ ] **Kayıt şeması:** Tüm alanlar belgelenir
-- [ ] **Varsayılan birleştirme:** Yeni alanlar otomatik
-- [ ] **Kayıt sıkıştırma**
-- [ ] **Kayıt kodu:** Başka cihaza taşıma
-- [ ] **Kayıt sıfırlama:** Onaylı
-- [ ] **Kayıt hatası bildirimi**
-- [ ] **Kayıt testi**
+- [x] **Kayıt şeması:** Tüm alanlar belgelenir
+- [x] **Varsayılan birleştirme:** Yeni alanlar otomatik
+- [x] **Kayıt sıkıştırma**
+- [x] **Kayıt kodu:** Başka cihaza taşıma
+- [x] **Kayıt sıfırlama:** Onaylı
+- [x] **Kayıt hatası bildirimi**
+- [x] **Kayıt testi**
 
 ### 17.4 Otomatik Testler
-- [ ] **Test sayfası:** test.html
-- [ ] **Bot testleri:** Her modda hayatta kalma
-- [ ] **Menü testi:** Tüm düğmeler
-- [ ] **Kayıt testi:** Eski kayıt yükleme
-- [ ] **Adalet testi:** İmkânsız desen yok
-- [ ] **Performans testi:** 1000 kare süresi
-- [ ] **Test raporu:** Sonuç tablosu
+- [x] **Test sayfası:** test.html
+- [x] **Bot testleri:** Her modda hayatta kalma
+- [x] **Menü testi:** Tüm düğmeler
+- [x] **Kayıt testi:** Eski kayıt yükleme
+- [x] **Adalet testi:** İmkânsız desen yok
+- [x] **Performans testi:** 1000 kare süresi
+- [x] **Test raporu:** Sonuç tablosu
 
 ### 17.5 Önbellek ve Çevrimdışı
-- [ ] **Sürümlü önbellek:** Yeni sürümde yenilenir
-- [ ] **Güncelleme bildirimi:** "Yeni sürüm var, yenile"
-- [ ] **Çevrimdışı göstergesi**
-- [ ] **Önbellek boyutu küçük**
-- [ ] **Yalnız gerekli dosyalar**
-- [ ] **Yedek sayfa:** Hiçbir şey yoksa
-- [ ] **Hata kaydı:** Çevrimdışı hatalar
+- [x] **Sürümlü önbellek:** Yeni sürümde yenilenir
+- [x] **Güncelleme bildirimi:** "Yeni sürüm var, yenile"
+- [x] **Çevrimdışı göstergesi**
+- [x] **Önbellek boyutu küçük**
+- [x] **Yalnız gerekli dosyalar**
+- [x] **Yedek sayfa:** Hiçbir şey yoksa
+- [x] **Hata kaydı:** Çevrimdışı hatalar
 
 ### 17.6 Pil ve Isınma
-- [ ] **Arka planda dur:** Sekme gizliyken döngü yavaş
-- [ ] **Menüde düşük FPS**
-- [ ] **Pil modu:** Efektler azalır
-- [ ] **Uyku önleme:** Oyunda ekran kapanmasın
-- [ ] **Isınma uyarısı:** Uzun oyunda kalite düşür
-- [ ] **Animasyon optimizasyonu**
-- [ ] **Ses düğümlerini temizle**
+- [x] **Arka planda dur:** Sekme gizliyken döngü yavaş
+- [x] **Menüde düşük FPS**
+- [x] **Pil modu:** Efektler azalır
+- [x] **Uyku önleme:** Oyunda ekran kapanmasın
+- [x] **Isınma uyarısı:** Uzun oyunda kalite düşür
+- [x] **Animasyon optimizasyonu**
+- [x] **Ses düğümlerini temizle**
 
 ### 17.7 Yükleme Hızı
-- [ ] **Tek dosya:** Az istek
-- [ ] **Simge boyutları küçük**
-- [ ] **Yazı tipi indirme yok:** Sistem yazı tipi
-- [ ] **Geç yükleme:** Nadir ekranlar sonra oluşturulur
-- [ ] **Sıkıştırma notları**
-- [ ] **İlk boyama hızlı**
-- [ ] **Yükleme süresi ölçümü**
+- [x] **Tek dosya:** Az istek
+- [x] **Simge boyutları küçük**
+- [x] **Yazı tipi indirme yok:** Sistem yazı tipi
+- [x] **Geç yükleme:** Nadir ekranlar sonra oluşturulur
+- [x] **Sıkıştırma notları**
+- [x] **İlk boyama hızlı**
+- [x] **Yükleme süresi ölçümü**
 
 ### 17.8 Tarayıcı Uyumu
-- [ ] **Safari uyumu:** iPhone'da test notları
-- [ ] **Eski Android:** Yedek kodlar
-- [ ] **Titreşim yoksa sessizce geç**
-- [ ] **Paylaşım yoksa kopyala**
-- [ ] **AudioContext yedekleri**
-- [ ] **Dokunma ve fare birlikte**
-- [ ] **Uyum listesi:** Belge
+- [x] **Safari uyumu:** iPhone'da test notları
+- [x] **Eski Android:** Yedek kodlar
+- [x] **Titreşim yoksa sessizce geç**
+- [x] **Paylaşım yoksa kopyala**
+- [x] **AudioContext yedekleri**
+- [x] **Dokunma ve fare birlikte**
+- [x] **Uyum listesi:** Belge
 
 ### 17.9 Sürüm Yönetimi
-- [ ] **Sürüm numarası:** Oyunda görünür
-- [ ] **Değişiklik günlüğü:** CHANGELOG.md
-- [ ] **Yenilikler ekranı ile bağlantı**
-- [ ] **Etiketler:** Git sürüm etiketleri
-- [ ] **Geri alma planı:** Bozuk sürümde eskiye dönüş
-- [ ] **Test sonrası yayın:** Her yayında test
-- [ ] **README güncel:** Özellik listesi
+- [x] **Sürüm numarası:** Oyunda görünür
+- [x] **Değişiklik günlüğü:** CHANGELOG.md
+- [x] **Yenilikler ekranı ile bağlantı**
+- [x] **Etiketler:** Git sürüm etiketleri
+- [x] **Geri alma planı:** Bozuk sürümde eskiye dönüş
+- [x] **Test sonrası yayın:** Her yayında test
+- [x] **README güncel:** Özellik listesi
 
 ---
 

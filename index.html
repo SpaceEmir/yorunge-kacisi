@@ -51,6 +51,9 @@ h2{font-size:28px}
 #jumpBtn{position:fixed;right:18px;bottom:24px;width:72px;height:72px;border-radius:50%;border:3px solid #7cf;background:rgba(119,204,255,.15);color:#fff;font-size:30px;display:none;z-index:5;touch-action:manipulation}
 #jumpBtn.on{display:block}
 #jumpBtn.cd{opacity:.4}
+#updBar{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#222844;border:1px solid #7cf;border-radius:12px;padding:6px 10px;display:none;z-index:30;font-size:14px;gap:8px;align-items:center}
+#updBar.on{display:flex}
+#netIcon{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));font-size:12px;opacity:.8;z-index:5;pointer-events:none}
 #undoBtn{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);display:none;z-index:12}
 #undoBtn.on{display:block}
 #skipTut{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);display:none;z-index:6}
@@ -175,6 +178,8 @@ button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 <button id="jumpBtn" aria-label="Zıpla">🦘</button>
 <button id="skipTut" class="mode">Öğreticiyi atla ⏭</button>
 <button id="undoBtn" class="mode">↶ Geri al</button>
+<div id="updBar">🆕 Yeni sürüm hazır! <button class="mode sel" onclick="location.reload()">Yenile</button></div>
+<div id="netIcon"></div>
 <div id="errBox"><div style="font-size:60px">🛠️</div><h2>Bir şeyler ters gitti</h2><p class="sub">Endişelenme, ilerlemen kayıtlı. Sayfayı yenile.</p><button class="btn" onclick="location.reload()">↻ Yenile</button></div>
 <button id="mute" aria-label="Ses">🔊</button>
 
@@ -688,12 +693,24 @@ function fakeAd(cb){
 }
 
 // ---------- KAYIT ----------
+// ---------- AYARLAR TABLOSU (oyunun dengesini değiştiren sayılar tek yerde) ----------
+const CONFIG = {
+  minGap: 0.85,          // iki meteor arası en az boşluk (radyan)
+  baseSpeed: 1.7,        // başlangıç hızı
+  speedPerRock: 0.035,   // her meteorda hız artışı
+  maxExtraSpeed: 1.6,    // en fazla ek hız
+  levelEvery: 20,        // kaç meteorda seviye atlanır
+};
+const LOAD_T0 = performance.now();
 const SAVE_KEY = 'yorunge_kacisi_v1';
 const VERSION = '2.0.0';
 const NEWS = ['💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
 window.addEventListener('error', e => { if(String(e.message).includes('ResizeObserver')) return; const b = document.getElementById('errBox'); if(b && state === 'play') b.style.display = 'flex'; console.error(e.message); });
 const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, v:2, wish:[], wishNotified:[], deaths:{}, sessionChest:0, goal3:{ d:'', n:0, done:false }, freezeWeek:-1, bdayYear:0, gemSpent:[], cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
-try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); }
+const DEFAULTS = JSON.parse(JSON.stringify(save));
+// iç içe ayarların eksik alanlarını varsayılanla doldur (eski kayıtlar yeni sürümde bozulmasın)
+function deepDefaults(t, d){ for(const k in d){ if(t[k] === undefined) t[k] = JSON.parse(JSON.stringify(d[k])); else if(d[k] && typeof d[k] === 'object' && !Array.isArray(d[k]) && t[k] && typeof t[k] === 'object') deepDefaults(t[k], d[k]); } return t; }
+try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); deepDefaults(save, DEFAULTS); }
 catch(e){ try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY + '_yedek')) || {}); setTimeout(() => toast('💾 Kayıt bozuktu, yedekten yüklendi'), 1500); } catch(e2){} }
 function persist(){
   try {
@@ -701,7 +718,7 @@ function persist(){
     localStorage.setItem(SAVE_KEY, js);
     // yedek kayıt: en fazla 30 saniyede bir
     if(Date.now() - (save.backup || 0) > 30000){ save.backup = Date.now(); localStorage.setItem(SAVE_KEY + '_yedek', js); }
-  } catch(e){}
+  } catch(e){ if(!persist.warned){ persist.warned = true; setTimeout(() => toast('⚠️ Kayıt yapılamadı (depolama dolu olabilir)'), 100); } }
 }
 let lastUndo = null;
 function showUndo(){ const u = $('undoBtn'); u.classList.add('on'); clearTimeout(showUndo.h); showUndo.h = setTimeout(() => u.classList.remove('on'), 3000); }
@@ -1170,6 +1187,15 @@ refreshToggles();
 addEventListener('pointerdown', () => Music.start(), { once:true });
 addEventListener('keydown', () => Music.start(), { once:true });
 
+// ---------- ÇİZİM PERFORMANSI ----------
+// düşük kalitede gölgeler (shadowBlur) kapatılır; pahalı bir işlemdir
+{ const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'shadowBlur');
+  if(d && d.set) Object.defineProperty(CanvasRenderingContext2D.prototype, 'shadowBlur', { get(){ return d.get.call(this); }, set(v){ d.set.call(this, save.quality === 'low' ? 0 : v); }, configurable:true }); }
+const gradCache = new Map();
+function cachedRadial(key, make){ let g = gradCache.get(key); if(!g){ g = make(); gradCache.set(key, g); if(gradCache.size > 60) gradCache.delete(gradCache.keys().next().value); } return g; }
+const partPool = [];
+const onScreen = (x, y, m = 60) => x > -m && y > -m && x < W + m && y < H + m;
+
 // ---------- EKRAN / ÖLÇÜLER ----------
 const cv = document.getElementById('c');
 let ctx = cv.getContext('2d');   // let: mağaza önizlemesi geçici olarak başka tuvale çizer
@@ -1493,7 +1519,7 @@ function startGame(){
   else if(!G.camp && mode !== 'daily'){ G.seed = (Math.random()*1e9|0) + 1; rand = seededRand(G.seed); }
   hideAll(); floaters = [];
   $('hud').classList.add('on'); $('pauseBtn').classList.add('on');
-  state = 'play'; Platform.gameplayStart();
+  state = 'play'; Platform.gameplayStart(); keepAwake(true);
   updateHud();
   beep(520,.12,'triangle',.1,780);
   if(!save.tutDone && mode === 'normal' && !G.camp && !G.card && !G.tourney) startTutorial();
@@ -1618,7 +1644,7 @@ function seededRand(seed){
 
 function gap(){
   const soft = G.passed < 8 ? 0.6*(1 - G.passed/8) : 0;   // yumuşak başlangıç
-  return Math.max(0.85, 1.25 - G.passed*0.012 - (evOn('wave') ? 0.25 : 0)) + soft + (save.assist ? 0.3 : 0);
+  return Math.max(CONFIG.minGap, 1.25 - G.passed*0.012 - (evOn('wave') ? 0.25 : 0)) + soft + (save.assist ? 0.3 : 0);
 }
 
 // DESEN TABLOSU: hangi seviyeden itibaren hangi desen ne sıklıkta çıkar
@@ -3009,7 +3035,7 @@ function die(){
 }
 
 function showOver(){
-  state = 'over';
+  state = 'over'; keepAwake(false);
   if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); track('games', 1); track('time', Math.round(G.time)); if(G.mode) track('mode_' + G.mode, 1);
     weekAfterGame(); cardAfterGame(); tourAfterGame(); chainCheck(); }
   track('score', G.score);
@@ -3291,6 +3317,7 @@ function healthTick(dt){
   if(state !== 'play' || !G || G.practice) return;
   const k = todayStr(); save.playDays[k] = (save.playDays[k] || 0) + dt;
   breakT += dt;
+  if(breakT > 20*60 && save.quality === 'high' && !healthTick.heat){ healthTick.heat = true; save.quality = 'mid'; resize(); toast('🌡️ Uzun süredir oynuyorsun; telefon ısınmasın diye grafik kalitesini biraz düşürdüm'); }
   if(save.breakRemind && breakT > 30*60){ breakT = 0; toast('☕ 30 dakikadır oynuyorsun. Biraz dinlenip su içmeye ne dersin? 💧', true); }
 }
 function limitReached(){ return save.dailyLimit > 0 && (save.playDays[todayStr()] || 0) >= save.dailyLimit*60; }
@@ -3358,11 +3385,16 @@ function shatter(x, y, o){
 function burst(x, y, color, n, speed){
   for(let i=0;i<n;i++){
     const a = Math.random()*Math.PI*2, v = speed*(.3+Math.random()*.7);
-    particles.push({ x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, decay:1.2+Math.random(), color, size:1.5+Math.random()*3 });
+    // nesne havuzu: biten parçacıkların nesneleri yeniden kullanılır
+    const p = partPool.pop() || {};
+    p.x = x; p.y = y; p.vx = Math.cos(a)*v; p.vy = Math.sin(a)*v; p.life = 1; p.decay = 1.2+Math.random(); p.color = color; p.size = 1.5+Math.random()*3;
+    p.emoji = p.chunk = p.pixel = p.bolt = undefined; p.pooled = true;
+    particles.push(p);
   }
 }
 function updateParticles(dt){
   for(const p of particles){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=.97; p.vy*=.97; p.life-=p.decay*dt; if(p.chunk) p.rot += p.spin*dt; }
+  for(const p of particles) if(p.life <= 0 && p.pooled && partPool.length < 400) partPool.push(p);
   particles = particles.filter(p=>p.life>0);
   if(particles.length > PARTICLE_CAP()) particles.splice(0, particles.length - PARTICLE_CAP());
   for(const f of floaters){ f.y -= 40*dt; f.t -= dt*1.1; }
@@ -3450,7 +3482,7 @@ function update(dt){
   if(state === 'play'){
     const ease = G.camp ? G.ease : G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
     if(G.stop > 0) G.omega = 0.15;
-    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6) + (G.level >= 20 ? 0.25 : 0) - ((save.stats.games || 0) < 3 && !G.camp ? 0.25 : 0)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1) * (G.tut ? 0.6 : 1) * (wk('speed') ? 1.2 : 1) * (save.assist ? save.assistSpeed : 1) * (G.card && G.card.id === 'fast' ? 1.3 : 1);
+    const target = (CONFIG.baseSpeed + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*CONFIG.speedPerRock, CONFIG.maxExtraSpeed) + (G.level >= 20 ? 0.25 : 0) - ((save.stats.games || 0) < 3 && !G.camp ? 0.25 : 0)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1) * (G.tut ? 0.6 : 1) * (wk('speed') ? 1.2 : 1) * (save.assist ? save.assistSpeed : 1) * (G.card && G.card.id === 'fast' ? 1.3 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*({ slow:10, normal:14, fast:20 }[save.sens] || 14));
@@ -3726,9 +3758,7 @@ function draw(){
   drawSpeedLines();
 
   // nebula
-  const neb = ctx.createRadialGradient(CX,CY,0,CX,CY,R2*1.9);
-  neb.addColorStop(0, `hsla(${hue},80%,50%,.2)`);
-  neb.addColorStop(1, 'hsla(0,0%,0%,0)');
+  const neb = cachedRadial(`neb${hue|0}_${CX|0}_${CY|0}_${R2|0}`, () => { const g = ctx.createRadialGradient(CX,CY,0,CX,CY,R2*1.9); g.addColorStop(0, `hsla(${hue|0},80%,50%,.2)`); g.addColorStop(1, 'hsla(0,0%,0%,0)'); return g; });
   ctx.fillStyle = neb; ctx.fillRect(-20,-20,W+40,H+40);
 
   // yörüngeler
@@ -3773,6 +3803,7 @@ function draw(){
     for(const o of G.objs){
       if(o.type === 'arc' || o.dead) continue;   // yaylar drawArcs ile çizilir
       const p = objPos(o);
+      if(!onScreen(p.x, p.y) && o.type !== 'fence' && o.type !== 'laser') continue;   // ekran dışı çizilmez
       if(o.type === 'coin') drawCoin(p.x, p.y);
       else if(o.type === 'hoop'){
         ctx.strokeStyle = '#ff5af0'; ctx.lineWidth = 3; ctx.shadowColor = '#ff5af0'; ctx.shadowBlur = 12;
@@ -4219,15 +4250,22 @@ function drawPower(x, y, kind){
 
 // ---------- DÖNGÜ ----------
 let last = performance.now(), timeScale = 1;   // timeScale < 1: yavaş çekim
+let loopErrs = 0, loopErrT = 0;
 function loop(now){
-  if(save.battery){ frameSkip = !frameSkip; if(frameSkip){ requestAnimationFrame(loop); return; } }
+  requestAnimationFrame(loop);
+  if(save.battery || (state === 'menu' && !$('shop').classList.contains('on') && !$('work').classList.contains('on'))){ frameSkip = !frameSkip; if(frameSkip) return; }   // menüde ve pil modunda 30 FPS
   const rdt = (now-last)/1000, dt = Math.min(save.battery ? 0.05 : 0.033, rdt); last = now; measureFps(rdt);
   pollPad();
   timeScale += (1 - timeScale) * Math.min(1, dt*1.6);
-  update(dt*timeScale); draw(); drawPreview(); drawWorkPreview(); drawViz(dt);
-  requestAnimationFrame(loop);
+  // bir hata oyunu dondurmasın: yakala, say, çok tekrarlanırsa dostça hata ekranı
+  try{ update(dt*timeScale); draw(); drawPreview(); drawWorkPreview(); drawViz(dt); }
+  catch(e){ console.error(e); loopErrs++; if(now - loopErrT > 1000){ loopErrT = now; if(loopErrs > 20) $('errBox').style.display = 'flex'; loopErrs = 0; } try{ ctx.restore(); }catch(e2){} }
 }
 requestAnimationFrame(loop);
+
+// ekran açık kalsın (oyun sırasında)
+let wakeLock = null;
+async function keepAwake(on){ try{ if(on && !wakeLock && navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); else if(!on && wakeLock){ await wakeLock.release(); wakeLock = null; } }catch(e){} }
 
 // ---------- GİRİŞ ----------
 $('jumpBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); jump(); });
@@ -4626,8 +4664,18 @@ $('bSndTest').onclick = () => { audio(); beep(523,.15,'triangle',.1,0,-1); setTi
 $('bJuke').onclick = () => { hideScreen('settings'); renderJuke(); showScreen('juke'); };
 $('bJukeBack').onclick = () => { Music.jukebox = null; hideScreen('juke'); showScreen('settings'); };
 $('undoBtn').onclick = () => { if(lastUndo){ lastUndo(); lastUndo = null; toast('↶ Geri alındı'); } $('undoBtn').classList.remove('on'); };
-$('bExport').onclick = async () => { const code = btoa(unescape(encodeURIComponent(JSON.stringify(save)))); try{ await navigator.clipboard.writeText(code); toast('📤 Kayıt kodu kopyalandı! Başka cihazda yapıştırabilirsin.'); }catch(e){ prompt('Kayıt kodun:', code); } };
-$('bImport').onclick = () => { const code = prompt('Kayıt kodunu yapıştır:'); if(!code) return; try{ const d = JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if(typeof d !== 'object' || d.coins === undefined) throw 0;
+async function packSave(){
+  const js = JSON.stringify(save);
+  try{ if(window.CompressionStream){ const st = new Blob([js]).stream().pipeThrough(new CompressionStream('gzip')); const buf = new Uint8Array(await new Response(st).arrayBuffer()); let bin = ''; buf.forEach(b => bin += String.fromCharCode(b)); return 'Z' + btoa(bin); } }catch(e){}
+  return btoa(unescape(encodeURIComponent(js)));
+}
+async function unpackSave(code){
+  code = code.trim();
+  if(code[0] === 'Z'){ const bin = atob(code.slice(1)), buf = Uint8Array.from(bin, c => c.charCodeAt(0)); const st = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')); return JSON.parse(await new Response(st).text()); }
+  return JSON.parse(decodeURIComponent(escape(atob(code))));
+}
+$('bExport').onclick = async () => { const code = await packSave(); try{ await navigator.clipboard.writeText(code); toast('📤 Kayıt kodu kopyalandı! Başka cihazda yapıştırabilirsin.'); }catch(e){ prompt('Kayıt kodun:', code); } };
+$('bImport').onclick = async () => { const code = prompt('Kayıt kodunu yapıştır:'); if(!code) return; try{ const d = await unpackSave(code); if(typeof d !== 'object' || d.coins === undefined) throw 0;
   if(!confirm('Bu cihazdaki ilerleme, koddaki ilerlemeyle değiştirilsin mi?')) return; localStorage.setItem(SAVE_KEY, JSON.stringify(d)); location.reload(); }catch(e){ toast('❌ Kayıt kodu geçersiz'); } };
 $('bReset').onclick = () => { if(!confirm('Bütün ilerlemen silinsin mi? Altınlar, roketler, rekorlar…')) return; if(!confirm('EMİN MİSİN? Bu geri alınamaz!')) return; localStorage.removeItem(SAVE_KEY); localStorage.removeItem(SAVE_KEY + '_yedek'); location.reload(); };
 $('bNotes').onclick = () => { $('helpList').innerHTML = (save.notes || []).map(n => `<div class="card"><div class="tx"><b>${n.m.replace(/[<>]/g,'')}</b><span>${new Date(n.t).toLocaleString('tr-TR')}</span></div></div>`).join('') || '<p class="tip">Henüz bildirim yok</p>'; $('helpTabs').innerHTML = '<b>🔔 Son bildirimler</b>'; hideScreen('settings'); showScreen('help'); };
@@ -4679,7 +4727,7 @@ validateSave();
 { const d = new Date(); if(d.getMonth() === 11 && d.getDate() === 17 && save.bdayYear !== d.getFullYear()){ save.bdayYear = d.getFullYear(); save.coins += 200; setTimeout(() => toast('🎂 Bugün Yörünge Kaçışı\'nın doğum günü! +200 🪙', true), 2500); } }
 devPanel();
 vipDaily();
-$('verTxt').textContent = `Sürüm ${VERSION} · Yörünge Kaçışı`;
+$('verTxt').textContent = `Sürüm ${VERSION} · Yörünge Kaçışı · Açılış ${Math.round(performance.now() - LOAD_T0)} ms`;
 if(save.lastSeen && Date.now() - save.lastSeen > 3*DAY_MS){ save.coins += 100; setTimeout(() => toast('👋 Hoş geldin geri! Seni özledik: +100 🪙', true), 1600); }
 save.lastSeen = Date.now(); persist();
 if(save.seenVersion !== VERSION && save.tutDone){ $('newsBox').innerHTML = `<b>Sürüm ${VERSION}</b>` + NEWS.map(n => `<span>${n}</span>`).join(''); hideScreen('menu'); showScreen('news'); }
@@ -4692,7 +4740,14 @@ Platform.loadingFinished();
 
 // ---------- UYGULAMA GİBİ ÇALIŞMA (PWA) ----------
 // İnternetsiz oynama için önbellek
-if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol !== 'file:'){
+  navigator.serviceWorker.register('sw.js?v=' + VERSION).then(reg => {
+    // yeni sürüm hazır olunca haber ver
+    reg.addEventListener('updatefound', () => { const w = reg.installing; if(!w) return; w.addEventListener('statechange', () => { if(w.state === 'installed' && navigator.serviceWorker.controller) $('updBar').classList.add('on'); }); });
+  }).catch(e => { save.swErr = String(e).slice(0, 120); });
+}
+const netIcon = () => { $('netIcon').textContent = navigator.onLine ? '' : '📴 İnternet yok (oyun yine çalışır)'; };
+addEventListener('online', netIcon); addEventListener('offline', netIcon); netIcon();
 // "Ana ekrana ekle" düğmesi (tarayıcı destekliyorsa)
 let installPrompt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('bInstall').hidden = false; });
