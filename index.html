@@ -71,6 +71,7 @@ h2{font-size:28px}
 .sw{width:34px;height:34px;border-radius:50%}
 .item small{opacity:.75;font-weight:700}
 #adBox{background:#111428;border:2px dashed rgba(255,255,255,.3);border-radius:16px;padding:30px 40px}
+.flycoin{position:fixed;z-index:30;font-size:24px;pointer-events:none;transition:transform .6s cubic-bezier(.5,-.3,.7,1),opacity .6s}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.8}}
@@ -95,6 +96,7 @@ h2{font-size:28px}
   <p class="tip" id="modeDesc"></p>
   <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span></div>
   <button class="btn" id="bPlay">▶ OYNA</button>
+  <button class="btn gold" id="bChest" style="padding:10px 18px;font-size:15px">🎁 Hediye sandığı</button>
   <div class="iconRow">
     <button class="ibtn" id="bShop">🛒<small>Mağaza</small></button>
     <button class="ibtn" id="bMissions">🎯<small>Görevler</small></button>
@@ -214,7 +216,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -533,6 +535,42 @@ function closeEl(e){
 }
 function hideScreen(id){ closeEl($(id)); }
 function hideAll(){ document.querySelectorAll('.screen').forEach(closeEl); }
+// ---------- HEDİYE SANDIĞI ----------
+const CHEST_MAX = 3, CHEST_COINS = 50;
+function chestLeft(){ return save.chest.day === todayStr() ? CHEST_MAX - save.chest.used : CHEST_MAX; }
+function refreshChest(){
+  const n = chestLeft(), b = $('bChest');
+  b.disabled = n <= 0; b.style.opacity = n > 0 ? 1 : .45;
+  b.textContent = n > 0 ? `🎁 Reklam izle, +${CHEST_COINS} 🪙 (${n} hak)` : '🎁 Yarın yine gel!';
+}
+function openChest(){
+  if(chestLeft() <= 0) return;
+  hideScreen('menu');
+  Ads.showRewarded(() => {
+    const used = save.chest.day === todayStr() ? save.chest.used : 0;
+    save.chest = { day: todayStr(), used: used + 1 };
+    save.coins += CHEST_COINS; persist();
+    showScreen('menu'); refreshMenu();
+    flyCoins(CHEST_COINS, $('mCoins'));
+  });
+}
+// Ödül animasyonu: altınlar ekranın ortasından sayaca uçar
+function flyCoins(n, target){
+  if(!target) return;
+  const tr = target.getBoundingClientRect(), k = Math.min(14, Math.max(5, n/5|0));
+  for(let i=0;i<k;i++){
+    const c = document.createElement('div'); c.className = 'flycoin'; c.textContent = '🪙';
+    c.style.left = (W/2 + (Math.random()-.5)*120) + 'px'; c.style.top = (H/2 + (Math.random()-.5)*80) + 'px';
+    document.body.appendChild(c);
+    setTimeout(() => {
+      c.style.transform = `translate(${tr.left + tr.width/2 - parseFloat(c.style.left)}px, ${tr.top + tr.height/2 - parseFloat(c.style.top)}px) scale(.6)`;
+      c.style.opacity = '.3';
+    }, 40 + i*60);
+    setTimeout(() => { c.remove(); beep(1200 + i*40, .05, 'square', .04); }, 700 + i*60);
+  }
+  target.animate([{ transform:'scale(1)' }, { transform:'scale(1.5)' }, { transform:'scale(1)' }], { duration:400, delay:700 + k*60 });
+}
+
 // ---------- GERİ BİLDİRİM ----------
 function vib(p){ if(save.vib !== false && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} }
 function confetti(){
@@ -565,6 +603,7 @@ function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.opacity=1; c
 function refreshMenu(){
   ensureMissions();
   $('dotD').classList.toggle('on', dailyReady());
+  refreshChest();
   const newAch = save.ach.length - save.achSeen;
   $('dotA').textContent = newAch; $('dotA').classList.toggle('on', newAch > 0);
   $('mBest').textContent = modeBest(save.mode); $('mCoins').textContent = save.coins;
@@ -581,6 +620,7 @@ function refreshMenu(){
 
 // ---------- OYUN DURUMU ----------
 let state = 'menu';            // menu | play | dying | over | pause
+const SESSION_START = performance.now();
 let G = null, T = 0, demoTheta = 0, shake = 0, dieTimer = 0, runsSinceAd = 0;
 let particles = [], floaters = [];
 
@@ -1419,8 +1459,10 @@ $('pauseBtn').onclick = (e) => { e.stopPropagation(); if(state === 'play'){ stat
 $('bEnd').onclick = () => { hideScreen('pause'); G.continued = true; showOver(); };
 $('bResume').onclick = () => { hideScreen('pause'); last = performance.now(); state = 'play'; };
 $('bAgain').onclick = () => {
-  runsSinceAd++;
-  if(runsSinceAd >= 3){ runsSinceAd = 0; hideAll(); Ads.showInterstitial(startGame); }
+  // Adil reklam: oyunun ilk 2 dakikasında ve çok kısa oyunlardan sonra geçiş reklamı yok
+  if(G && G.time >= 20) runsSinceAd++;
+  const warm = (performance.now() - SESSION_START) > 120000;
+  if(warm && runsSinceAd >= 3){ runsSinceAd = 0; hideAll(); Ads.showInterstitial(startGame); }
   else startGame();
 };
 $('bMenu').onclick = () => { hideAll(); $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on'); state = 'menu'; G = null; refreshMenu(); showScreen('menu'); };
@@ -1437,9 +1479,11 @@ $('bContinue').onclick = () => {
 $('bDouble').onclick = () => {
   hideScreen('over');
   Ads.showRewarded(() => {
-    save.coins += G.coins; G.doubled = true; G.coins *= 2; persist();
+    const extra = G.coins;
+    save.coins += extra; G.doubled = true; G.coins *= 2; persist();
     toast('🪙 Altınlar 2 katına çıktı!');
     showOver();
+    flyCoins(extra, $('oCoins'));
   });
 };
 
@@ -1491,6 +1535,7 @@ function renderUpg(){
   }
 }
 // ---------- MENÜ DÜĞMELERİ ----------
+$('bChest').onclick = openChest;
 $('bSettings').onclick = () => { hideScreen('menu'); refreshToggles(); showScreen('settings'); };
 $('bDaily').onclick = () => { hideScreen('menu'); renderDaily(); showScreen('daily'); };
 $('bClaim').onclick = claimDaily;

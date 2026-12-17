@@ -94,9 +94,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 ## 4. Para Kazanma ve Paylaşım
 
 ### 4.1 Reklam Yerleşimi
-- [ ] **Adil reklam sıklığı:** İlk 2 dakika ve kısa oyunlardan sonra geçiş reklamı çıkmaz
-- [ ] **Hediye sandığı:** Menüde günde 3 kez reklam izleyip altın kazanma
-- [ ] **Ödül animasyonu:** Reklamdan sonra altınlar ekranda uçarak sayaca gider
+- [x] **Adil reklam sıklığı:** İlk 2 dakika ve kısa oyunlardan sonra geçiş reklamı çıkmaz
+- [x] **Hediye sandığı:** Menüde günde 3 kez reklam izleyip altın kazanma
+- [x] **Ödül animasyonu:** Reklamdan sonra altınlar ekranda uçarak sayaca gider
 
 ### 4.2 Mağaza Geliştirmeleri
 - [ ] **Kategoriler:** Roketler, izler ve yükseltmeler ayrı sekmelerde
