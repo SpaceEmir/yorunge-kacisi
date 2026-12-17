@@ -124,13 +124,13 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **İkiz meteor:** Birlikte yörünge değiştiren çift
 
 ### 6.4 Yeni Güçlendirmeler II
-- [ ] **Lazer:** 5 sn önündeki meteorları otomatik vurur
-- [ ] **Turbo:** 3 sn çok hızlı ve dokunulmaz
-- [ ] **Zaman durdurma:** 2 sn meteorlar donar
-- [ ] **Altın yağmuru:** 5 sn her yer altın olur
-- [ ] **Klon:** Diğer yörüngede seni kopyalayan hayalet
-- [ ] **Bomba:** Ekrandaki bütün meteorları patlatır
-- [ ] **Güçlendirme birleştirme:** İki güç aynı anda alınınca özel efekt
+- [x] **Lazer:** 5 sn önündeki meteorları otomatik vurur
+- [x] **Turbo:** 3 sn çok hızlı ve dokunulmaz
+- [x] **Zaman durdurma:** 2 sn meteorlar donar
+- [x] **Altın yağmuru:** 5 sn her yer altın olur
+- [x] **Klon:** Diğer yörüngede seni kopyalayan hayalet
+- [x] **Bomba:** Ekrandaki bütün meteorları patlatır
+- [x] **Güçlendirme birleştirme:** İki güç aynı anda alınınca özel efekt
 
 ### 6.5 Kombo II
 - [ ] **Kombo seviyeleri:** x5'ten sonra x6-x10 (zor)

@@ -572,8 +572,14 @@ const POWERS = {
   dbl:    { icon:'💰', color:'#ffd34d', name:'ÇİFT ALTIN!'   },
   ghost:  { icon:'👻', color:'#e8f0ff', name:'HAYALET!'      },
   mini:   { icon:'🔹', color:'#3dffa0', name:'MİNİ ROKET!'   },
+  laserP: { icon:'🔫', color:'#ff3b6b', name:'LAZER!'        },
+  turbo:  { icon:'🚀', color:'#ff8a3d', name:'TURBO!'        },
+  stop:   { icon:'⏸️', color:'#7cf',    name:'ZAMAN DURDU!'  },
+  rain:   { icon:'🌧️', color:'#ffd34d', name:'ALTIN YAĞMURU!'},
+  clone:  { icon:'👯', color:'#c8f',    name:'KLON!'         },
+  bomb:   { icon:'💣', color:'#ff5a1f', name:'BOMBA!'        },
 };
-const DBL_TIME = 10, GHOST_TIME = 5, MINI_TIME = 6;
+const DBL_TIME = 10, GHOST_TIME = 5, MINI_TIME = 6, LASER_TIME = 5, TURBO_TIME = 3, STOP_TIME = 2, RAIN_TIME = 5, CLONE_TIME = 8;
 
 // ---------- YÜKSELTMELER ----------
 const UPGRADES = [
@@ -994,7 +1000,7 @@ const rnd = () => rand()*nRings() | 0;
 const other = r => { const n = nRings(); let o = rand()*(n-1) | 0; return o >= r ? o + 1 : o; };
 function addRock(th, ring, extra){
   // güneş patlaması sırasında güvenli yörüngeye meteor yerine altın koy
-  if(G.flare && ring === G.flare.safe && th < G.flare.endTh){ addCoin(th, ring); return; }
+  if(G.flare && ring >= 0 && ring !== G.flare.ring && th < G.flare.endTh){ addCoin(th, ring); return; }
   G.objs.push(Object.assign({ type:'rock', th, ring, size:.8+rand()*.45, rot:Math.random()*6, spin:(Math.random()-.5)*3, shape:rockShape() }, extra || {}));
 }
 function addCoin(th, ring){ G.objs.push({ type:'coin', th, ring }); }
@@ -1155,8 +1161,9 @@ function clearSafeRing(){
   const wmax = (1.7 + Math.min(G.passed*0.035, 1.6)) * 1.1;
   f.endTh = Math.max(f.endTh, G.theta + wmax*left + 0.6);
   for(const o of G.objs){
+    if((o.type === 'laser' || o.type === 'hole' || o.type === 'fence') && !o.passed && o.th > G.theta + 0.25 && o.th < f.endTh + 1.5){ o.dead = true; continue; }
     if(o.type !== 'rock' || o.passed || o.th < G.theta + 0.25) continue;
-    if((o.ring === safe && (o.th < f.endTh || o.sat)) || (o.wander && o.th < f.endTh + 0.3)){
+    if((o.ring >= 0 && o.ring !== f.ring && (o.th < f.endTh || o.sat)) || (o.wander && o.th < f.endTh + 0.3)){
       const p = objPos(o); burst(p.x, p.y, '#ffd34d', 6, 100);
       o.type = 'coin'; o.wander = o.sat = false; if(o.ring < 0) o.ring = safe;
     }
@@ -1364,6 +1371,16 @@ function onRockPassed(o){
   if(G.passed % 20 === 0) levelUp();
 }
 
+// BOMBA: ekrandaki bütün meteorlar patlar ve puan olur
+function bombAll(){
+  let n = 0;
+  for(const o of G.objs){
+    if(o.type !== 'rock' || o.passed || o.dead) continue;
+    const p = objPos(o); shatter(p.x, p.y, o); o.dead = true; n++;
+  }
+  G.score += n; shake = 14; G.flash = 1; camPunch(1.08, CX, CY); updateHud();
+  beep(90,.6,'sawtooth',.15,40);
+}
 function takePower(o, x, y){
   const P = POWERS[o.kind];
   track('powers', 1);
@@ -1374,6 +1391,18 @@ function takePower(o, x, y){
   if(o.kind === 'dbl')    G.dbl = DBL_TIME;
   if(o.kind === 'ghost')  G.ghost = GHOST_TIME;
   if(o.kind === 'mini')   G.mini = MINI_TIME;
+  if(o.kind === 'laserP') G.laserP = LASER_TIME;
+  if(o.kind === 'turbo')  G.turbo = TURBO_TIME;
+  if(o.kind === 'stop')   G.stop = STOP_TIME;
+  if(o.kind === 'rain')   G.rain = RAIN_TIME;
+  if(o.kind === 'clone')  G.clone = CLONE_TIME;
+  if(o.kind === 'bomb')   bombAll();
+  // GÜÇ BİRLEŞTİRME: 1.5 sn içinde ikinci güç alınırsa süper bonus
+  if(G.lastPowT !== undefined && G.time - G.lastPowT < 1.5){
+    G.score += 20; updateHud(); G.flash = 1;
+    floatText(x, y - 44, '⚡ SÜPER KOMBO! +20', '#fff', 22); burst(x, y, '#ffffff', 30, 260); beep(1046,.3,'square',.08,2093);
+  }
+  G.lastPowT = G.time;
   burst(x, y, P.color, 18, 160);
   floatText(x, y - 20, P.name, P.color, 20);
   beep(600,.25,'triangle',.12,1200);
@@ -1387,7 +1416,8 @@ function update(dt){
 
   if(state === 'play'){
     const ease = G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
-    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1);
+    if(G.stop > 0) G.omega = 0.15;
+    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*14);
@@ -1398,6 +1428,7 @@ function update(dt){
     if(G.ghost > 0) G.ghost -= dt;
     if(G.mini > 0) G.mini -= dt;
     if(G.iceT > 0) G.iceT -= dt;
+    for(const k of ['laserP','turbo','stop','rain','clone']) if(G[k] > 0) G[k] -= dt;
     if(G.jumpT > 0) G.jumpT -= dt;
     if(G.jumpCD > 0) G.jumpCD -= dt;
     if(G.flash > 0) G.flash = Math.max(0, G.flash - dt*3);
@@ -1407,6 +1438,7 @@ function update(dt){
     updateFlare(dt);
     if(state !== 'play') return;
     spawnAhead();
+    if(G.rain > 0) for(const o of G.objs){ if(o.type === 'rock' && !o.passed && o.th - G.theta < 1.6 && o.th > G.theta + 0.3){ o.type = 'coin'; o.wander = o.sat = false; if(o.ring < 0) o.ring = 0; } }
 
     const p = playerPos(), pr = playerR();
     G.trail.push({x:p.x, y:p.y}); if(G.trail.length > 16) G.trail.shift();
@@ -1445,6 +1477,16 @@ function update(dt){
       if(o.type === 'coin' && G.magnet > 0 && d < 0.9 && d > -0.3) o.pull = (o.pull || 0) + dt*4;
       if(Math.abs(d) < 0.9){
         const op = objPos(o), dist = Math.hypot(op.x-p.x, op.y-p.y);
+        if(o.type === 'rock' && G.turbo > 0 && dist < rockR(o) + pr){ o.dead = true; shatter(op.x, op.y, o); G.score += 1; updateHud(); continue; }
+        // LAZER: önündeki meteoru vurur
+        if(o.type === 'rock' && G.laserP > 0 && d > 0.05 && d < 0.7 && !o.dead && Math.abs(G.rf - (o.wander ? o.rp : ringF(o.ring))) < 0.3){
+          o.dead = true; shatter(op.x, op.y, o); G.score += 1; updateHud(); G.laserShot = { x:op.x, y:op.y, t:.12 };
+          beep(1500,.06,'square',.05,600); continue;
+        }
+        // KLON: diğer yörüngedeki kopya altınları toplar
+        if(o.type === 'coin' && G.clone > 0 && o.ring !== G.ring && Math.abs(d) < 0.08){
+          o.dead = true; G.coins++; save.coins++; updateHud(); track('coins', 1); burst(op.x, op.y, '#c8f', 8, 100); continue;
+        }
         if(o.type === 'coin' && (dist < coinR()+pr || o.pull >= 1)){
           const v = (G.dbl > 0 ? 2 : 1) * (G.mode === 'turbo' ? 2 : 1);
           o.dead = true; G.coins += v; save.coins += v; updateHud(); track('coins', v);
@@ -1462,7 +1504,7 @@ function update(dt){
           addGems(1, 'Elmas meteoru');
         } else if(o.type === 'power' && dist < powR()+pr){
           o.dead = true; takePower(o, op.x, op.y);
-        } else if(o.type === 'rock' && G.inv <= 0 && G.ghost <= 0 && dist < rockR(o) + pr*0.75){
+        } else if(o.type === 'rock' && G.inv <= 0 && G.ghost <= 0 && G.turbo <= 0 && dist < rockR(o) + pr*0.75){
           if(o.ice){
             o.dead = true; G.iceT = 2; G.inv = 0.5; shatter(op.x, op.y, o); burst(op.x, op.y, '#bfe9ff', 20, 160);
             floatText(p.x, p.y - 26, '❄️ DONDUN!', '#bfe9ff', 18); beep(900,.3,'sine',.08,300);
@@ -1717,6 +1759,16 @@ function draw(){
     }
     ctx.globalAlpha = 1;
     const p = playerPos();
+    if(G.laserShot && (G.laserShot.t -= 1/60) > 0){
+      ctx.strokeStyle = '#ff3b6b'; ctx.lineWidth = 3; ctx.shadowColor = '#ff3b6b'; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(G.laserShot.x, G.laserShot.y); ctx.stroke(); ctx.shadowBlur = 0;
+    }
+    if(G.clone > 0){
+      const n = nRings();
+      for(let k=0;k<n;k++){ if(k === G.ring) continue; const r = ringR(k), a = angOf(G.theta);
+        ctx.globalAlpha = .4; drawRocket(CX + Math.cos(a)*r, CY + Math.sin(a)*r, a + G.dir*Math.PI/2, '#c8f'); ctx.globalAlpha = 1; }
+    }
+    if(G.turbo > 0){ burst(p.x, p.y, '#ff8a3d', 2, 80); }
     if(G.magnet > 0){
       ctx.strokeStyle = `rgba(255,90,138,${.25+.2*Math.sin(T*10)})`; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(p.x, p.y, playerR()*2.4 + Math.sin(T*8)*3, 0, Math.PI*2); ctx.stroke();
@@ -1821,6 +1873,11 @@ function drawHudCanvas(){
   if(G.dbl > 0) act.push(['💰', G.dbl/DBL_TIME, '#ffd34d']);
   if(G.ghost > 0) act.push(['👻', G.ghost/GHOST_TIME, '#e8f0ff']);
   if(G.mini > 0) act.push(['🔹', G.mini/MINI_TIME, '#3dffa0']);
+  if(G.laserP > 0) act.push(['🔫', G.laserP/LASER_TIME, '#ff3b6b']);
+  if(G.turbo > 0) act.push(['🚀', G.turbo/TURBO_TIME, '#ff8a3d']);
+  if(G.stop > 0) act.push(['⏸️', G.stop/STOP_TIME, '#7cf']);
+  if(G.rain > 0) act.push(['🌧️', G.rain/RAIN_TIME, '#ffd34d']);
+  if(G.clone > 0) act.push(['👯', G.clone/CLONE_TIME, '#c8f']);
   act.forEach((a,i)=>{
     const x = CX + (i - (act.length-1)/2)*56, y = H - 46;
     ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.fill();
