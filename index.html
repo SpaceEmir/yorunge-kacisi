@@ -46,6 +46,9 @@ h2{font-size:28px}
 #hudScore{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:44px;font-weight:800;transition:transform .1s}
 #pauseBtn{position:fixed;top:12px;right:62px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;z-index:5;display:none}
 #pauseBtn.on{display:block}
+#jumpBtn{position:fixed;right:18px;bottom:24px;width:72px;height:72px;border-radius:50%;border:3px solid #7cf;background:rgba(119,204,255,.15);color:#fff;font-size:30px;display:none;z-index:5;touch-action:manipulation}
+#jumpBtn.on{display:block}
+#jumpBtn.cd{opacity:.4}
 .modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .mode{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .mode.sel{border-color:#7cf;background:rgba(119,204,255,.18)}
@@ -102,6 +105,7 @@ h2{font-size:28px}
 
 <div id="hud"><div id="hudCoins">🪙 0</div><div id="hudScore">0</div></div>
 <button id="pauseBtn" aria-label="Duraklat">⏸</button>
+<button id="jumpBtn" aria-label="Zıpla">🦘</button>
 <button id="mute" aria-label="Ses">🔊</button>
 
 <!-- ANA MENÜ -->
@@ -431,6 +435,7 @@ const MISSION_TYPES = {
   level:   { icon:'🌍', text:n=>`Tek oyunda seviye ${n}'e ulaş`, base:3,  step:1, max:true },
   perfect: { icon:'💎', text:n=>`${n} MÜKEMMEL kaçış yap`,       base:2,  step:1  },
   powers:  { icon:'🎁', text:n=>`${n} güçlendirme topla`,        base:3,  step:2  },
+  jumps:   { icon:'🦘', text:n=>`${n} çitin üstünden zıpla`,      base:3,  step:2  },
   games:   { icon:'🎮', text:n=>`${n} oyun oyna`,                base:3,  step:1  },
 };
 const STAT_MAX = { level:'maxLevel', score:'maxScore', combo:'maxCombo' };
@@ -702,7 +707,7 @@ const ringR   = i => R1 + (R2 - R1) * ringF(i);
 const playerR = () => PR*0.24*(G && G.mini > 0 && state !== 'menu' ? 0.55 : 1);
 const coinR   = () => PR*0.17;
 const powR    = () => PR*0.24;
-const rockR   = o => PR*0.27*o.size;
+const rockR   = o => PR*0.27*o.size*(o.mine ? 1 + 0.7*(o.grow || 0) : 1);
 
 // ---------- EKRAN YÖNETİMİ ----------
 const $ = id => document.getElementById(id);
@@ -961,6 +966,13 @@ function startGame(){
 }
 
 // dir: +1 dışarı, -1 içeri, 0 = iki yörüngede gidip gel / üçte dışarı (en dıştaysa içeri)
+// ZIPLAMA: kısa süre yörüngeden kalkar, çitlerin üstünden geçer
+const JUMP_TIME = 0.5, JUMP_CD = 1.8;
+function jump(){
+  if(state !== 'play' || G.jumpT > 0 || G.jumpCD > 0) return;
+  G.jumpT = JUMP_TIME; G.jumpCD = JUMP_CD;
+  beep(400,.25,'triangle',.1,900); vib(20);
+}
 function switchRing(dir = 0){
   if(state !== 'play') return;
   const n = nRings();
@@ -1009,14 +1021,18 @@ const PATTERNS = [
   { lvl:2, w:{ single:55, belt:25, zigzag:20 } },
   { lvl:3, w:{ single:45, belt:20, zigzag:20, wander:15 } },
   { lvl:4, w:{ single:40, belt:18, zigzag:20, wander:12, sat:10 } },
-  { lvl:6, w:{ single:34, belt:18, zigzag:22, wander:14, sat:12 } },
+  { lvl:5, w:{ single:34, belt:16, zigzag:20, wander:12, sat:10, ice:6, mine:6 } },
+  { lvl:6, w:{ single:30, belt:15, zigzag:20, wander:12, sat:10, ice:6, mine:6, fence:7, pierce:5 } },
+  { lvl:7, w:{ single:28, belt:14, zigzag:18, wander:11, sat:9, ice:6, mine:6, fence:7, pierce:5, twin:6, hole:5 } },
+  { lvl:9, w:{ single:26, belt:12, zigzag:16, wander:10, sat:8, ice:5, mine:6, fence:7, pierce:5, twin:6, hole:5, laser:6, junk:5 } },
 ];
 function pickPattern(){
   if(G.passed < 8) return 'single';
   let row = PATTERNS[0];
   for(const p of PATTERNS) if(G.level >= p.lvl) row = p;
   const w = Object.assign({}, row.w);
-  if(G.flare){ delete w.wander; delete w.sat; }
+  if(G.flare){ for(const k of ['wander','sat','laser','twin','hole','fence','junk']) delete w[k]; }
+  if(w.fence && G.nextT - (G.lastFence || -99) < G.omega*2.6 + 1) delete w.fence;   // zıplama beklemesi dolsun
   let sum = 0; for(const k in w) sum += w[k];
   let r = rand()*sum;
   for(const k in w){ r -= w[k]; if(r < 0) return k; }
@@ -1036,6 +1052,35 @@ function spawnAhead(){
       // TERS UYDU: sana doğru uçar; önünde boş alan bırakılır
       G.nextT += 1.4;
       addRock(G.nextT, rnd(), { sat:true, size:1 });
+      G.nextT += gap();
+    } else if(pat === 'ice' || pat === 'mine' || pat === 'pierce'){
+      // BUZ / MAYIN / KALKAN DELİCİ: tek meteor çeşitleri
+      const ring = rnd();
+      addRock(G.nextT, ring, pat === 'ice' ? { ice:true } : pat === 'mine' ? { mine:true, size:.8 } : { pierce:true });
+      G.nextT += gap() + rand()*0.5 + (pat === 'mine' ? .3 : 0);
+    } else if(pat === 'fence'){
+      // ÇİT: bütün yörüngeleri kapatır, sadece zıplayarak geçilir
+      G.nextT += 0.7; G.lastFence = G.nextT;
+      G.objs.push({ type:'fence', th:G.nextT });
+      G.nextT += 0.7 + gap();
+    } else if(pat === 'twin'){
+      // İKİZ: iki meteor birlikte yörünge değiştirir
+      const a = rnd(), b = other(a), id = Math.random();
+      addRock(G.nextT, a, { twin:id, tw:b }); addRock(G.nextT + 0.75, b, { twin:id, tw:a });
+      G.nextT += 0.75 + gap() + 0.2;
+    } else if(pat === 'hole'){
+      // KARA DELİK: yörüngelerin arasında, yaklaşınca çeker
+      G.objs.push({ type:'hole', th:G.nextT, rp:.5 });
+      G.nextT += gap() + 0.4;
+    } else if(pat === 'laser'){
+      // DÖNEN LAZER: gezegenden çıkar, iç yörüngeleri kapatır, sana doğru döner
+      G.nextT += 1.4;
+      G.objs.push({ type:'laser', th:G.nextT, k: nRings() === 3 ? rand()*2|0 : 0 });
+      G.nextT += gap();
+    } else if(pat === 'junk'){
+      // UZAY ÇÖPÜ YAĞMURU: küçük parçalar art arda
+      const n = 4 + (rand()*3|0);
+      for(let i=0;i<n;i++){ addRock(G.nextT, rnd(), { size:.5, junk:true }); G.nextT += 0.72; }
       G.nextT += gap();
     } else if(pat === 'wander'){
       // GEZGİN METEOR: iki yörünge arasında gidip gelir
@@ -1133,7 +1178,7 @@ function updateFlare(dt){
 // Çarpma: kalkan varsa kırılır, yoksa ölüm. Öldüyse true döner.
 function hurt(x, y, o){
   const p = playerPos();
-  if(G.shield){
+  if(G.shield && !(o && o.pierce)){
     G.shield = false; G.inv = 0.8; shake = 10;
     if(o){ o.dead = true; shatter(x, y, o); }
     burst(p.x, p.y, '#5ad1ff', 25, 220);
@@ -1342,7 +1387,7 @@ function update(dt){
 
   if(state === 'play'){
     const ease = G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
-    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1);
+    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*14);
@@ -1352,6 +1397,9 @@ function update(dt){
     if(G.dbl > 0) G.dbl -= dt;
     if(G.ghost > 0) G.ghost -= dt;
     if(G.mini > 0) G.mini -= dt;
+    if(G.iceT > 0) G.iceT -= dt;
+    if(G.jumpT > 0) G.jumpT -= dt;
+    if(G.jumpCD > 0) G.jumpCD -= dt;
     if(G.flash > 0) G.flash = Math.max(0, G.flash - dt*3);
     if(G.banner && (G.banner.t -= dt) <= 0) G.banner = null;
     if(G.comboT > 0){ G.comboT -= dt; if(G.comboT <= 0 && G.streak > 0){ G.streak = 0; } }
@@ -1367,10 +1415,28 @@ function update(dt){
     for(const o of G.objs){
       if(o.dead) continue;
       const d = o.th - G.theta;
+      if(o.type === 'laser'){
+        if(!o.passed) o.th -= 0.35*G.omega*dt;
+        if(!o.passed && d < -0.1){ o.passed = true; G.score += 2; updateHud(); }
+        if(Math.abs(d) < 0.07 && G.rf <= ringF(o.k) + 0.25 && G.inv <= 0 && G.ghost <= 0){ const p2 = playerPos(); if(hurt(p2.x, p2.y, null)) return; }
+        continue;
+      }
+      if(o.type === 'fence'){
+        if(!o.passed && d < -0.08){ o.passed = true; if(G.jumpT > 0){ G.score += 3; track('jumps', 1); const p2 = playerPos(); floatText(p2.x, p2.y - 26, 'ZIPLADIN! +3', '#7cf', 18); updateHud(); } }
+        if(Math.abs(d) < 0.06 && G.jumpT <= 0 && G.inv <= 0 && G.ghost <= 0){ const p2 = playerPos(); if(hurt(p2.x, p2.y, null)) return; }
+        continue;
+      }
+      if(o.type === 'hole'){
+        if(Math.abs(d) < 0.6){ const pull = (1 - Math.abs(d)/0.6) * 0.22; G.rf += (o.rp - G.rf) * pull * dt * 6; }
+        if(Math.abs(d) < 0.05 && Math.abs(G.rf - o.rp) < 0.12 && G.inv <= 0){ const p2 = playerPos(); if(hurt(p2.x, p2.y, null)) return; }
+        continue;
+      }
       if(o.type === 'rock'){
         o.rot += o.spin*dt;
         if(o.sat && !o.passed) o.th -= 0.4*G.omega*dt;
         if(o.wander) o.rp = .5 + .5*Math.sin(o.ph + G.time*o.ws);
+        if(o.mine) o.grow = Math.max(0, Math.min(1, (0.75 - d)/0.45));
+        if(o.twin && !o.swapped && d < 1.25){ o.swapped = true; o.ring = o.tw; burst(objPos(o).x, objPos(o).y, '#ff9a3d', 8, 90); }
         if(!o.passed && d < -0.15) onRockPassed(o);
         if(G.flipped) break;
         if(state !== 'play' || o.dead) continue;
@@ -1397,7 +1463,10 @@ function update(dt){
         } else if(o.type === 'power' && dist < powR()+pr){
           o.dead = true; takePower(o, op.x, op.y);
         } else if(o.type === 'rock' && G.inv <= 0 && G.ghost <= 0 && dist < rockR(o) + pr*0.75){
-          if(hurt(op.x, op.y, o)) return;
+          if(o.ice){
+            o.dead = true; G.iceT = 2; G.inv = 0.5; shatter(op.x, op.y, o); burst(op.x, op.y, '#bfe9ff', 20, 160);
+            floatText(p.x, p.y - 26, '❄️ DONDUN!', '#bfe9ff', 18); beep(900,.3,'sine',.08,300);
+          } else if(hurt(op.x, op.y, o)) return;
         }
       }
     }
@@ -1602,6 +1671,26 @@ function draw(){
         ctx.restore();
       }
       else if(o.type === 'power') drawPower(p.x, p.y, o.kind);
+      else if(o.type === 'fence'){
+        const a = angOf(o.th);
+        ctx.strokeStyle = `rgba(120,200,255,${.6 + .4*Math.sin(T*15)})`; ctx.lineWidth = 5; ctx.shadowColor = '#7cf'; ctx.shadowBlur = 16;
+        ctx.beginPath(); ctx.moveTo(CX+Math.cos(a)*(R1-PR*.2), CY+Math.sin(a)*(R1-PR*.2)); ctx.lineTo(CX+Math.cos(a)*(R2+PR*.2), CY+Math.sin(a)*(R2+PR*.2)); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.fillStyle = '#7cf';
+        for(const r of [R1-PR*.2, R2+PR*.2]){ ctx.beginPath(); ctx.arc(CX+Math.cos(a)*r, CY+Math.sin(a)*r, 4, 0, Math.PI*2); ctx.fill(); }
+        if(o.th - G.theta < 1.2 && o.th > G.theta){ ctx.font = '700 14px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#7cf'; ctx.fillText('🦘 ZIPLA!', CX+Math.cos(a)*(R2+PR*.6), CY+Math.sin(a)*(R2+PR*.6)); }
+      }
+      else if(o.type === 'laser'){
+        const a = angOf(o.th), rEnd = ringR(o.k) + PR*.25;
+        ctx.strokeStyle = '#ff3b6b'; ctx.lineWidth = 6 + 2*Math.sin(T*30); ctx.shadowColor = '#ff3b6b'; ctx.shadowBlur = 20;
+        ctx.beginPath(); ctx.moveTo(CX+Math.cos(a)*PR, CY+Math.sin(a)*PR); ctx.lineTo(CX+Math.cos(a)*rEnd, CY+Math.sin(a)*rEnd); ctx.stroke(); ctx.shadowBlur = 0;
+      }
+      else if(o.type === 'hole'){
+        const r = PR*.32, g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*2.4);
+        g.addColorStop(0,'#000'); g.addColorStop(.35,'#000'); g.addColorStop(.5,'rgba(160,90,255,.8)'); g.addColorStop(1,'rgba(160,90,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,r*2.4,0,Math.PI*2); ctx.fill();
+        ctx.strokeStyle = 'rgba(200,160,255,.6)'; ctx.lineWidth = 1.5;
+        for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(p.x,p.y,r*(1.1+i*.4),T*3+i,T*3+i+2); ctx.stroke(); }
+      }
       else if(o.sat) drawSat(p.x, p.y, o);
       else {
         if(o.wander){
@@ -1634,7 +1723,11 @@ function draw(){
     }
     if(!(G.inv > 0 && Math.floor(T*12)%2)){
       if(G.ghost > 0) ctx.globalAlpha = .35 + .15*Math.sin(T*10);
-      drawRocket(p.x, p.y, angOf(G.theta) + G.dir*Math.PI/2, col);
+      const jk = G.jumpT > 0 ? Math.sin(Math.PI*(1 - G.jumpT/JUMP_TIME)) : 0;
+      if(jk > 0){ ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, playerR()*1.2, playerR()*.5, 0, 0, Math.PI*2); ctx.fill(); }
+      ctx.save(); ctx.translate(p.x, p.y - jk*playerR()*2.2); ctx.scale(1 + jk*.45, 1 + jk*.45);
+      drawRocket(0, 0, angOf(G.theta) + G.dir*Math.PI/2, col);
+      ctx.restore();
       ctx.globalAlpha = 1;
     }
     if(G.shield){
@@ -1684,6 +1777,8 @@ function draw(){
   ctx.restore();
 
   if(G && (state === 'play' || state === 'pause')) drawHudCanvas();
+  const jOn = G && state === 'play' && G.level >= 6;
+  $('jumpBtn').classList.toggle('on', !!jOn); if(jOn) $('jumpBtn').classList.toggle('cd', G.jumpCD > 0);
   if(save.vip && G && state === 'play'){ ctx.strokeStyle = `rgba(255,211,77,${.35 + .15*Math.sin(T*3)})`; ctx.lineWidth = 4; ctx.strokeRect(2,2,W-4,H-4); }
 }
 
@@ -1845,7 +1940,10 @@ function drawRocket(x, y, ang, col){
 function drawRock(x, y, o){
   const r = rockR(o);
   ctx.save(); ctx.translate(x,y); ctx.rotate(o.rot);
-  ctx.fillStyle = '#8a7f78'; ctx.strokeStyle = '#4b433e'; ctx.lineWidth = 2;
+  ctx.fillStyle = o.ice ? '#bfe9ff' : o.pierce ? '#d63b3b' : o.mine ? '#555a66' : '#8a7f78';
+  ctx.strokeStyle = o.ice ? '#6fb8e0' : o.pierce ? '#7a1010' : o.mine ? '#ff3b3b' : '#4b433e'; ctx.lineWidth = 2;
+  if(o.pierce || (o.mine && o.grow > 0)){ ctx.shadowColor = '#ff3b3b'; ctx.shadowBlur = 10 + 20*(o.grow || 0); }
+  if(o.twin && !o.swapped && Math.floor(T*8)%2){ ctx.shadowColor = '#ff9a3d'; ctx.shadowBlur = 18; }
   ctx.beginPath();
   o.shape.forEach((m,i)=>{
     const a = i/o.shape.length*Math.PI*2;
@@ -1905,6 +2003,8 @@ function loop(now){
 requestAnimationFrame(loop);
 
 // ---------- GİRİŞ ----------
+$('jumpBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); jump(); });
+addEventListener('keydown', e => { if((e.code === 'KeyJ' || e.code === 'KeyW') && state === 'play'){ e.preventDefault(); jump(); } });
 cv.addEventListener('pointerdown', e => {
   e.preventDefault();
   if(G && G.three) switchRing(e.clientX < W/2 ? -1 : 1);   // 3 yörüngede: sol içeri, sağ dışarı

@@ -106,22 +106,22 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **Öğretici yazı:** İlk açıldığında "Yeni yörünge!" uyarısı
 
 ### 6.2 Zıplama
-- [ ] **Uzun basış zıplaması:** Basılı tutunca kısa süre yörüngeden kalkar
-- [ ] **Zıplama göstergesi:** Dolum çubuğu
-- [ ] **Bekleme süresi:** Zıplama sonrası 2 sn bekleme
-- [ ] **Zıplama sesi:** Yükselen ton
-- [ ] **Alçak engeller:** Sadece zıplayarak geçilen yerdeki kayalar
-- [ ] **Zıplama puanı:** Engelin üstünden atlayınca +3
-- [ ] **Zıplama görevi:** "10 kez zıpla" görevi
+- [x] **Zıplama düğmesi:** Sağ alttaki 🦘 düğmesi (veya J tuşu) ile kısa süre yörüngeden kalkar (dokunma zaten yörünge değiştirdiği için uzun basış yerine düğme)
+- [x] **Zıplama göstergesi:** Dolum çubuğu
+- [x] **Bekleme süresi:** Zıplama sonrası 2 sn bekleme
+- [x] **Zıplama sesi:** Yükselen ton
+- [x] **Alçak engeller:** Sadece zıplayarak geçilen yerdeki kayalar
+- [x] **Zıplama puanı:** Engelin üstünden atlayınca +3
+- [x] **Zıplama görevi:** "10 kez zıpla" görevi
 
 ### 6.3 Yeni Engeller II
-- [ ] **Dönen lazer:** Gezegenden çıkan, dönen ışın
-- [ ] **Mayın:** Yaklaşınca büyüyüp patlayan mayın
-- [ ] **Buz meteoru:** Çarpınca ölmezsin, 2 sn yavaşlarsın
-- [ ] **Kara delik:** Yakından geçince roketi yörüngeye doğru çeker
-- [ ] **Uzay çöpü yağmuru:** Kısa süreli küçük parça sağanağı
-- [ ] **Kalkan delici:** Kalkanı geçen kırmızı meteor
-- [ ] **İkiz meteor:** Birlikte yörünge değiştiren çift
+- [x] **Dönen lazer:** Gezegenden çıkan, dönen ışın
+- [x] **Mayın:** Yaklaşınca büyüyüp patlayan mayın
+- [x] **Buz meteoru:** Çarpınca ölmezsin, 2 sn yavaşlarsın
+- [x] **Kara delik:** Yakından geçince roketi yörüngeye doğru çeker
+- [x] **Uzay çöpü yağmuru:** Kısa süreli küçük parça sağanağı
+- [x] **Kalkan delici:** Kalkanı geçen kırmızı meteor
+- [x] **İkiz meteor:** Birlikte yörünge değiştiren çift
 
 ### 6.4 Yeni Güçlendirmeler II
 - [ ] **Lazer:** 5 sn önündeki meteorları otomatik vurur
