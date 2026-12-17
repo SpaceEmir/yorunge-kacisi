@@ -221,49 +221,49 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **Başarım:** "Robot Avcısı"
 
 ### 7.5 Haftalık Etkinlik
-- [ ] **Haftanın etkinliği:** Her hafta farklı kural (ör. çift altın)
-- [ ] **Etkinlik afişi:** Menüde renkli afiş
-- [ ] **Etkinlik puanı:** Ayrı sıralama (yerel)
-- [ ] **Etkinlik ödülü:** Hedefe ulaşınca özel ödül
-- [ ] **Geri sayım:** Etkinliğin bitmesine kalan süre
-- [ ] **Etkinlik listesi:** Dönen 6 etkinlik
-- [ ] **Etkinlik görevi:** Etkinliğe özel görevler
+- [x] **Haftanın etkinliği:** Her hafta farklı kural (ör. çift altın)
+- [x] **Etkinlik afişi:** Menüde renkli afiş
+- [x] **Etkinlik puanı:** Ayrı sıralama (yerel)
+- [x] **Etkinlik ödülü:** Hedefe ulaşınca özel ödül
+- [x] **Geri sayım:** Etkinliğin bitmesine kalan süre
+- [x] **Etkinlik listesi:** Dönen 6 etkinlik
+- [x] **Etkinlik görevi:** Etkinliğe özel görevler
 
 ### 7.6 Mevsimsel Etkinlikler
-- [ ] **Kış:** Kar yağar, kardan adam meteorlar
-- [ ] **Cadılar Bayramı:** Balkabağı meteorlar
-- [ ] **Yılbaşı:** Hediye kutusu altınlar
-- [ ] **Bahar:** Çiçekli gezegen
-- [ ] **Yaz:** Güneş gözlüklü gezegen
-- [ ] **Bayram teması:** Özel günlerde süsleme
-- [ ] **Otomatik tarih:** Tarihe göre kendiliğinden açılır
+- [x] **Kış:** Kar yağar, kardan adam meteorlar
+- [x] **Cadılar Bayramı:** Balkabağı meteorlar
+- [x] **Yılbaşı:** Hediye kutusu altınlar
+- [x] **Bahar:** Çiçekli gezegen
+- [x] **Yaz:** Güneş gözlüklü gezegen
+- [x] **Bayram teması:** Özel günlerde süsleme
+- [x] **Otomatik tarih:** Tarihe göre kendiliğinden açılır
 
 ### 7.7 Görev Zinciri Etkinliği
-- [ ] **5 adımlı zincir:** Sırayla açılan görevler
-- [ ] **Zincir haritası:** Adımlar yol gibi gösterilir
-- [ ] **Son adım ödülü:** Özel roket
-- [ ] **Zincir süresi:** 3 gün
-- [ ] **Atlama:** Elmasla bir adımı atlama
-- [ ] **İlerleme bildirimi:** Adım bitince toast
-- [ ] **Zincir yenileme:** Bitince yenisi gelir
+- [x] **5 adımlı zincir:** Sırayla açılan görevler
+- [x] **Zincir haritası:** Adımlar yol gibi gösterilir
+- [x] **Son adım ödülü:** Özel roket
+- [x] **Zincir süresi:** 3 gün
+- [x] **Atlama:** Elmasla bir adımı atlama
+- [x] **İlerleme bildirimi:** Adım bitince toast
+- [x] **Zincir yenileme:** Bitince yenisi gelir
 
 ### 7.8 Meydan Okuma Kartları
-- [ ] **Günlük kart:** "Kalkansız 30 meteor geç" gibi kurallar
-- [ ] **Zorluk yıldızları:** 1-3 yıldız
-- [ ] **Kart ödülü:** Yıldıza göre altın
-- [ ] **Kart koleksiyonu:** Tamamlanan kartlar
-- [ ] **Kart yenileme:** Reklamla yeni kart
-- [ ] **Kural göstergesi:** Oyun içinde kural yazısı
-- [ ] **Başarısızlık mesajı:** Kural bozulunca uyarı
+- [x] **Günlük kart:** "Kalkansız 30 meteor geç" gibi kurallar
+- [x] **Zorluk yıldızları:** 1-3 yıldız
+- [x] **Kart ödülü:** Yıldıza göre altın
+- [x] **Kart koleksiyonu:** Tamamlanan kartlar
+- [x] **Kart yenileme:** Reklamla yeni kart
+- [x] **Kural göstergesi:** Oyun içinde kural yazısı
+- [x] **Başarısızlık mesajı:** Kural bozulunca uyarı
 
 ### 7.9 Turnuva (Yerel)
-- [ ] **Bot rakipler:** 7 yapay rakiple turnuva (bot olduğu belli)
-- [ ] **Turnuva tablosu:** Sıralama
-- [ ] **3 tur:** Her tur bir oyun
-- [ ] **Turnuva kupası:** Birinciye kupa
-- [ ] **Bot isimleri:** Uzay temalı isimler
-- [ ] **Bot zorluğu:** Oyuncunun seviyesine göre
-- [ ] **Kupa dolabı:** Kazanılan kupalar
+- [x] **Bot rakipler:** 7 yapay rakiple turnuva (bot olduğu belli)
+- [x] **Turnuva tablosu:** Sıralama
+- [x] **3 tur:** Her tur bir oyun
+- [x] **Turnuva kupası:** Birinciye kupa
+- [x] **Bot isimleri:** Uzay temalı isimler
+- [x] **Bot zorluğu:** Oyuncunun seviyesine göre
+- [x] **Kupa dolabı:** Kazanılan kupalar
 
 ---
 
