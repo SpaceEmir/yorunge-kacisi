@@ -117,6 +117,8 @@ body.lowmo *, body.lowmo *::before{animation:none!important;transition:none!impo
 .mode{min-height:40px} .ibtn{min-width:48px}
 button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wishBtn{position:absolute;top:4px;right:6px;font-size:16px;cursor:pointer}
+.item.prem .wishBtn{right:24px}
 #eventBanner{display:none;cursor:pointer;background:linear-gradient(90deg,rgba(255,138,61,.25),rgba(195,139,255,.25));border:1px solid rgba(255,211,77,.5);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700}
 #eventBanner.on{display:block}
 .ibtn{width:56px;height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;position:relative;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
@@ -525,6 +527,7 @@ button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
     <button class="mode" data-tab="trails">✨ İzler</button>
     <button class="mode" data-tab="upg">⬆️ Yükseltme</button>
     <button class="mode premTab" data-tab="premium">💎 Premium</button>
+    <button class="mode" data-tab="wish">⭐ İstek listem</button>
   </div>
   <div class="tabPane" data-pane="rockets">
     <div class="tag">Renkler</div>
@@ -534,6 +537,10 @@ button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
   </div>
   <div class="tabPane" data-pane="trails">
     <div id="trailList" class="grid2"></div>
+  </div>
+  <div class="tabPane" data-pane="wish">
+    <p class="tip">Mağazadaki ☆ işaretine dokunarak ürün ekle. Paran yetince haber veririz.</p>
+    <div class="list" id="wishList" style="max-height:none"></div>
   </div>
   <div class="tabPane" data-pane="premium">
     <div class="card pcard" style="width:100%;max-width:360px"><div class="ic">💎</div><div class="tx"><b>Elmas kazan</b><span>Premium ürünler elmasla alınır</span></div>
@@ -685,7 +692,7 @@ const SAVE_KEY = 'yorunge_kacisi_v1';
 const VERSION = '2.0.0';
 const NEWS = ['💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
 window.addEventListener('error', e => { if(String(e.message).includes('ResizeObserver')) return; const b = document.getElementById('errBox'); if(b && state === 'play') b.style.display = 'flex'; console.error(e.message); });
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, v:2, wish:[], wishNotified:[], deaths:{}, sessionChest:0, goal3:{ d:'', n:0, done:false }, freezeWeek:-1, bdayYear:0, gemSpent:[], cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); }
 catch(e){ try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY + '_yedek')) || {}); setTimeout(() => toast('💾 Kayıt bozuktu, yedekten yüklendi'), 1500); } catch(e2){} }
 function persist(){
@@ -913,6 +920,8 @@ function renderStats(){
     ['🗺️', 'Kampanya', `${Object.keys(save.camp.stars).length} bölüm · ${campStars()} ⭐ · ${Object.values(save.camp.stars).filter(v => v === 3).length} kusursuz`],
     ['🏅', 'Başarımlar', `${save.ach.length} / ${ACHS.length}`],
   ];
+  { const top = Object.entries(save.deaths).sort((a,b) => b[1]-a[1])[0]; if(top) rows.push(['💥', 'En çok ölüm sebebi', `${top[0].split('|')[0]} (sv.${top[0].split('|')[1]}) ×${top[1]}`]); }
+  if((save.gemSpent||[]).length) rows.push(['💎', 'Son elmas harcaması', `${save.gemSpent[0].what} (-${save.gemSpent[0].n})`]);
   const rs = save.recentScores || []; rows.push(['📈', 'Ortalama skor (son 20)', rs.length ? Math.round(rs.reduce((a,b)=>a+b,0)/rs.length) : '-']);
   $('statList').innerHTML = '<canvas id="chartCv" width="320" height="120" style="width:100%;height:120px;position:static;background:rgba(255,255,255,.05);border-radius:12px"></canvas>' + rows.map(r => `<div class="card"><div class="ic">${r[0]}</div><div class="tx"><b>${r[1]}</b></div><b>${r[2]}</b></div>`).join('');
 }
@@ -920,8 +929,13 @@ function renderStats(){
 // ---------- GÜNLÜK ÖDÜL ----------
 const DAILY = [20, 30, 40, 60, 80, 100, 200];
 function dayStr(offset){ const d = new Date(); d.setDate(d.getDate() + offset); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
-function dailyReady(){ return save.login.last !== todayStr(); }
-function dailyNextStreak(){ return save.login.last === dayStr(-1) ? save.login.streak + 1 : 1; }
+function dailyReady(){ return save.login.last !== todayStr() && !save.clockBack; }
+function dailyNextStreak(){
+  if(save.login.last === dayStr(-1)) return save.login.streak + 1;
+  // seri dondurma: bir gün kaçırırsan, haftada bir kez seri korunur
+  if(save.login.last === dayStr(-2) && save.freezeWeek !== weekNum()){ return save.login.streak + 1; }
+  return 1;
+}
 function renderDaily(){
   const ready = dailyReady();
   const streak = ready ? dailyNextStreak() : save.login.streak;
@@ -938,6 +952,7 @@ function renderDaily(){
 function claimDaily(){
   if(!dailyReady()) return;
   const streak = dailyNextStreak(), v = DAILY[(streak - 1) % 7];
+  if(save.login.last === dayStr(-2) && save.freezeWeek !== weekNum()){ save.freezeWeek = weekNum(); toast('🧊 Seri dondurma kullanıldı: serin korundu!'); }
   save.login = { last: todayStr(), streak };
   save.coins += v; persist();
   toast(`📅 Günlük ödül: +${v} 🪙`);
@@ -1408,7 +1423,9 @@ function nextToast(){
 function refreshMenu(){
   ensureMissions(); refreshGems();
   const w = weekly(); $('eventBanner').classList.add('on');
-  $('eventBanner').textContent = (SEASON.holiday ? SEASON.holiday + ' · ' : '') + `🎪 ${w.name}: ${w.desc}`;
+  const sale = saleNow(), wt = wishTarget();
+  $('eventBanner').textContent = (SEASON.holiday ? SEASON.holiday + ' · ' : '') + (goldHour() ? `⏰ ALTIN SAATİ! ${5 - new Date().getMinutes()} dk boyunca altınlar 2 kat · ` : '') + (sale ? sale.name + ' · ' : '') + `🎪 ${w.name}: ${w.desc}` + (wt ? ` · ⭐ Hedef: ${wt.name} ${wt.gems ? save.gems + '/' + itemPrice(wt) + '💎' : save.coins + '/' + itemPrice(wt) + '🪙'}` : '');
+  wishCheck();
   $('dotS').classList.toggle('on', seasonReady());
   $('dotW').classList.toggle('on', newItemCount() > 0 || save.boxDay !== todayStr());
   $('dotE').classList.toggle('on', save.card.day !== todayStr() || !save.card.stars);
@@ -1630,6 +1647,7 @@ function pickPattern(){
 
 function spawnAhead(){
   if(G.practice || G.boss) return;
+  if(G.calmUntil && G.nextT < G.calmUntil) G.nextT = G.calmUntil;
   while(G.nextT < G.theta + Math.PI*1.5){
     const pat = G.three && rand() < .25 ? 'wall' : G.camp ? campPattern() : pickPattern();
     if(pat === 'wall'){
@@ -2822,6 +2840,7 @@ function bossDamage(n){
 }
 function endBoss(win){
   const b = G.boss, B = BOSSES[b.kind]; G.boss = null;
+  G.calmUntil = G.theta + G.omega*4;   // boss sonrası nefes alma
   if(G.camp){ if(win){ G.bossDone = true; } else { G.bossStarted = false; } }
   G.objs = G.objs.filter(o => !(o.boss || o.type === 'arc'));
   G.nextT = G.theta + 2;
@@ -2979,6 +2998,7 @@ function levelUp(){
 }
 
 function die(){
+  if(G){ const k = (G.deathCause || 'Meteor') + '|' + Math.min(G.level, 20); save.deaths[k] = (save.deaths[k] || 0) + 1; }
   Platform.gameplayStop();
   state = 'dying'; dieTimer = 0.75; shake = 14; timeScale = 0.15;
   const p = playerPos();
@@ -2993,7 +3013,8 @@ function showOver(){
   if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); track('games', 1); track('time', Math.round(G.time)); if(G.mode) track('mode_' + G.mode, 1);
     weekAfterGame(); cardAfterGame(); tourAfterGame(); chainCheck(); }
   track('score', G.score);
-  if(!G.xpGiven){ seasonAfterGame(); G.xpGiven = true; const xp = G.passed + G.nears*2 + (G.perfects||0)*3 + G.level*5; addXp(xp); $('oXp').textContent = `+${xp} XP · ⭐ Seviye ${xpLevel().l} · 🎫 +${G.seasonXp || 0} sezon XP`;
+  if(!G.xpGiven && !G.practice && G.mode !== 'duel'){ G.rhythmMsg = rewardRhythm(); }
+  if(!G.xpGiven){ seasonAfterGame(); G.xpGiven = true; const xp = G.passed + G.nears*2 + (G.perfects||0)*3 + G.level*5; addXp(xp); $('oXp').textContent = (G.rhythmMsg ? G.rhythmMsg + ' · ' : '') + `+${xp} XP · ⭐ Seviye ${xpLevel().l} · 🎫 +${G.seasonXp || 0} sezon XP`;
     recordScore(); ghostSave(); save.recentScores = (save.recentScores || []).concat(G.score).slice(-20);
     const c = clubData(); if(c){ c.meteors += G.passed; c.total += G.passed; } }
   const best = modeBest(G.mode);
@@ -3152,6 +3173,95 @@ function takePhoto(){
   x.strokeStyle = '#ffd34d'; x.lineWidth = c.width*.015; x.strokeRect(0,0,c.width,c.height);
   x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(0, c.height*.92, c.width, c.height*.08); x.fillStyle = '#fff'; x.font = `900 ${c.height*.04}px system-ui`; x.textAlign = 'center'; x.fillText('🚀 Yörünge Kaçışı', c.width/2, c.height*.975);
   track('photos', 1); shareCanvas(c, `Yörünge Kaçışı'ndan bir kare 📷 ${GAME_URL}`);
+}
+
+// ======================================================================
+// EKONOMİ VE DENGE
+// ======================================================================
+// ---- fiyat indirimleri: günün indirimi, hafta sonu, Kara Cuma, ay sonu (en büyüğü geçerli)
+function saleNow(){
+  const d = new Date(), dow = d.getDay(), last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  // Kasım'ın son cuması
+  const nov = d.getMonth() === 10, lastFri = (() => { const x = new Date(d.getFullYear(), 10, 30); while(x.getDay() !== 5) x.setDate(x.getDate()-1); return x.getDate(); })();
+  if(nov && d.getDate() === lastFri) return { off:.5, name:'🖤 Kara Cuma: her şey %50 indirimli!' };
+  if(dow === 0 || dow === 6) return { off:.2, name:'🎉 Hafta sonu indirimi: %20' };
+  if(d.getDate() >= last - 1) return { off:.15, name:'📆 Ay sonu indirimi: %15' };
+  return null;
+}
+function itemPrice(it){
+  const sale = saleNow(), deal = !it.gems && it === dealItem() ? DEAL_OFF : 0, off = Math.max(deal, sale ? sale.off : 0);
+  return it.gems ? Math.max(1, Math.round(it.gems*(1 - (sale ? Math.min(.2, sale.off) : 0)))) : Math.round(it.price*(1 - off));
+}
+// ---- altın saati: her saatin ilk 5 dakikası altınlar 2 kat
+const goldHour = () => new Date().getMinutes() < 5;
+// ---- istek listesi
+function toggleWish(id){ const i = save.wish.indexOf(id); if(i >= 0) save.wish.splice(i,1); else { save.wish.push(id); toast('⭐ İstek listesine eklendi'); } persist(); }
+function allShopItems(){ return [...SKINS.filter(k => !k.vipOnly), ...SHAPES.filter(k => k.id !== 'custom'), ...TRAILS, ...P_SHAPES, ...P_TRAILS, ...P_PLANETS.filter(p => p.id !== 'auto')]; }
+function isOwned(it){ return save.owned.includes(it.id) || save.ownedShapes.includes(it.id) || save.ownedTrails.includes(it.id) || save.ownedPlanets.includes(it.id); }
+function wishTarget(){ return allShopItems().find(it => save.wish.includes(it.id) && !isOwned(it)); }
+function wishCheck(){
+  for(const it of allShopItems()){
+    if(!save.wish.includes(it.id) || isOwned(it) || save.wishNotified.includes(it.id)) continue;
+    if(it.gems ? save.gems >= itemPrice(it) : save.coins >= itemPrice(it)){ save.wishNotified.push(it.id); toast(`⭐ ${it.name} için yeterince ${it.gems ? 'elmasın' : 'altının'} var!`); }
+  }
+}
+// ---- ödül ritmi
+function rewardRhythm(){
+  // katılım ödülü + sürpriz bonus + günde 3 oyun hedefi
+  let extra = 5, msg = '+5 🪙 katılım';
+  if(Math.random() < .05){ const b = 25 + (Math.random()*76|0); extra += b; msg += ` · 🎁 Sürpriz bonus +${b}!`; }
+  if(save.goal3.d !== todayStr()) save.goal3 = { d: todayStr(), n:0, done:false };
+  save.goal3.n++; if(!save.goal3.done && save.goal3.n >= 3){ save.goal3.done = true; extra += 60; msg += ' · 🎯 Günlük 3 oyun +60'; }
+  save.coins += extra; return msg;
+}
+let sessT = 0;
+function sessionTick(dt){ if(state !== 'play' || !G || G.practice) return; sessT += dt; if(sessT >= 300){ sessT = 0; save.coins += 50; G.coins += 50; updateHud(); toast('⏰ 5 dakikalık oyun ödülü: +50 🪙'); } }
+// ---- kayıt güvenliği
+function validateSave(){
+  const num = (k, min=0) => { save[k] = Math.max(min, Math.floor(Number(save[k]) || 0)); };
+  ['coins','gems','best','xp','mLevel'].forEach(k => num(k));
+  for(const k of ['owned','ownedTrails','ownedShapes','ownedPlanets','ach','missions','scores']) if(!Array.isArray(save[k])) save[k] = [];
+  if(!save.owned.includes('klasik')) save.owned.push('klasik');
+  if(!save.ownedShapes.includes('rocket')) save.ownedShapes.push('rocket');
+  save.v = 2;
+  // saat hilesi: cihaz saati son görülme zamanından 1 saatten fazla gerideyse günlük ödül beklesin
+  save.clockBack = save.lastSeen && Date.now() < save.lastSeen - 3600000;
+  // kayıt boyutu: çok büyürse eski veriyi buda
+  const size = JSON.stringify(save).length;
+  if(size > 3e6){ save.ghosts = {}; save.scores = save.scores.slice(0, 20); save.notes = []; }
+}
+// ---- geliştirici paneli (?dev=1)
+const DEV = new URLSearchParams(location.search).get('dev') === '1';
+let devBot = false;
+function devPanel(){
+  if(!DEV) return;
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;left:6px;top:60px;z-index:40;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.7);padding:6px;border-radius:10px;font-size:12px';
+  d.innerHTML = '<b style="color:#3dffa0">🛠️ DEV</b>';
+  const btn = (t, f) => { const b = document.createElement('button'); b.className = 'mode'; b.textContent = t; b.onclick = f; d.appendChild(b); };
+  btn('+1000 🪙', () => { save.coins += 1000; persist(); refreshMenu(); });
+  btn('+50 💎', () => { save.gems += 50; persist(); refreshMenu(); });
+  btn('Seviye +1', () => { if(G && state === 'play'){ G.passed = G.level*20 - 1; levelUp(); } });
+  btn('🤖 Bot', () => { devBot = !devBot; toast('Bot ' + (devBot ? 'açık' : 'kapalı')); });
+  btn('📊 Denge raporu', () => devReport());
+  btn('🗑️ Test kaydı sıfırla', () => { if(confirm('Kayıt sıfırlansın mı?')){ localStorage.removeItem(SAVE_KEY); location.reload(); } });
+  document.body.appendChild(d);
+}
+function devBotStep(){
+  if(!devBot || !G || state !== 'play') return;
+  const n = nRings(), danger = Array(n).fill(9);
+  for(const o of G.objs){ if(o.type !== 'rock' || o.dead) continue; const dd = o.th - G.theta; if(dd < -.12 || dd > .45) continue;
+    const f = o.wander ? o.rp : ringF(o.ring); for(let k=0;k<n;k++) if(Math.abs(f - ringF(k)) < .4) danger[k] = Math.min(danger[k], dd); }
+  if(danger[G.ring] < 9){ let best = G.ring; for(let k=0;k<n;k++) if(danger[k] > danger[best]) best = k; if(best !== G.ring) switchRing(n === 2 ? 0 : Math.sign(best - G.ring)); }
+}
+function devReport(){
+  // hızlı simülasyon: 5 oyun, 60 sn, ortalama skor/altın
+  const keep = { save: JSON.stringify(save), persist: window.persist };
+  window.persist = () => {}; const res = [];
+  for(let r=0;r<5;r++){ startGame(); devBot = true; let i=0; while(state === 'play' && i < 3600){ devBotStep(); update(1/60); i++; } res.push({ s:G.score, c:G.coins, l:G.level, t:(i/60)|0 }); state = 'over'; }
+  devBot = false; Object.assign(save, JSON.parse(keep.save)); window.persist = keep.persist; hideAll(); state = 'menu'; G = null; showScreen('menu');
+  const avg = k => Math.round(res.reduce((a,x) => a + x[k], 0)/res.length);
+  alert(`Denge raporu (5 bot oyunu, 60 sn):\nOrt. skor ${avg('s')} · Ort. altın ${avg('c')} · Ort. seviye ${avg('l')}\nDakikada altın ≈ ${avg('c')}`);
 }
 
 // ======================================================================
@@ -3340,7 +3450,7 @@ function update(dt){
   if(state === 'play'){
     const ease = G.camp ? G.ease : G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
     if(G.stop > 0) G.omega = 0.15;
-    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1) * (G.tut ? 0.6 : 1) * (wk('speed') ? 1.2 : 1) * (save.assist ? save.assistSpeed : 1) * (G.card && G.card.id === 'fast' ? 1.3 : 1);
+    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6) + (G.level >= 20 ? 0.25 : 0) - ((save.stats.games || 0) < 3 && !G.camp ? 0.25 : 0)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1) * (G.tut ? 0.6 : 1) * (wk('speed') ? 1.2 : 1) * (save.assist ? save.assistSpeed : 1) * (G.card && G.card.id === 'fast' ? 1.3 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*({ slow:10, normal:14, fast:20 }[save.sens] || 14));
@@ -3352,7 +3462,7 @@ function update(dt){
     if(G.mini > 0) G.mini -= dt;
     if(G.iceT > 0) G.iceT -= dt;
     if(save.autoJump && G.objs.some(o => o.type === 'fence' && !o.passed && o.th - G.theta > 0 && o.th - G.theta < 0.25)) jump();
-    audioCues(dt); healthTick(dt);
+    audioCues(dt); healthTick(dt); sessionTick(dt); devBotStep();
     if(G.pilotWow > 0) G.pilotWow -= dt;
     if(G.planetWow > 0) G.planetWow -= dt;
     for(const k of ['laserP','turbo','stop','rain','clone','starT','lockT']) if(G[k] > 0) G[k] -= dt;
@@ -3424,7 +3534,7 @@ function update(dt){
         if(G.duel && o.type !== 'rock') continue;   // düelloda altın/güç yok
         if(o.type === 'coin' && (dist < coinR()+pr || o.pull >= 1)){
           if(G.card && G.card.id === 'nocoin'){ o.dead = true; const p2 = playerPos(); floatText(p2.x, p2.y - 26, '🃏 Altına dokundun!', '#ff5a5a', 18); die(); return; }
-          const v = (G.dbl > 0 ? 2 : 1) * (G.mode === 'turbo' ? 2 : 1) * (wk('gold') ? 2 : 1);
+          const v = ((G.dbl > 0 ? 2 : 1) * (G.mode === 'turbo' ? 2 : 1) * (wk('gold') ? 2 : 1) * (goldHour() ? 2 : 1)) + Math.floor((G.streak || 0)/3);
           o.dead = true; G.coins += v; save.coins += v; updateHud(); track('coins', v);
           if(v > 1) floatText(op.x, op.y - 14, '+' + v, '#ffd34d', 14);
           G.chain++;
@@ -4267,6 +4377,8 @@ $('bDouble').onclick = () => {
 // ---------- MAĞAZA ----------
 // GÜNÜN İNDİRİMİ: her gün tüm ürünlerden biri %30 indirimli
 const DEAL_OFF = 0.3;
+const NEW_IDS = ['crystal','goldwing','neon','shuttle','starship','dragon','blackhole','snow','notes','gem','fire','galaxy','lightning','rainbowT'];
+const POPULAR = ['ates','ufo','spark','gokk'];
 function dealItem(){
   const all = [...SKINS, ...SHAPES, ...TRAILS].filter(i => i.price > 0);
   return all[hashStr('indirim-' + todayStr()) % all.length];
@@ -4283,17 +4395,18 @@ function renderItems(el, items, ownedKey, selKey, swatch){
     b.className = 'item' + (sel ? ' sel' : '') + (owned ? '' : ' locked');
     const gem = !!it.gems;
     if(it.premium) b.className += ' prem';
-    const deal = !gem && it === dealItem() && !owned;
-    const price = gem ? it.gems : priceOf(it);
+    const deal = !owned && itemPrice(it) < (gem ? it.gems : it.price);
+    const price = itemPrice(it);
     const cur = gem ? '💎 ' : '🪙 ';
     const tag = it.premium && owned ? '<em class="ptag">PREMIUM</em>' : it.premium ? '<em class="pbadge">💎</em>' : '';
-    b.innerHTML = `${tag}${swatch(it)}<div>${deal ? '🏷️ ' : ''}${it.name}</div><small>${sel ? '✓ Seçili' : owned ? 'Seç' : (deal ? `<s>${it.price}</s>` : '') + cur + price}</small>`;
-    b.onclick = () => {
+    b.innerHTML = `${tag}${swatch(it)}<div>${deal ? '🏷️ ' : ''}${it.name}</div><small>${sel ? '✓ Seçili' : owned ? 'Seç' : (deal ? `<s>${gem ? it.gems : it.price}</s>` : '') + `<span style="color:${(gem ? save.gems : save.coins) >= price ? '#3dffa0' : 'inherit'}">${cur}${price}</span>` + ((gem ? save.gems : save.coins) < price ? `<br><span style="opacity:.7">${price - (gem ? save.gems : save.coins)} kaldı</span>` : '')}</small>` + (owned ? '' : `<span class="wishBtn" data-w="${it.id}">${save.wish.includes(it.id) ? '⭐' : '☆'}</span>`) + (NEW_IDS.includes(it.id) && !owned ? '<em class="newtag">YENİ</em>' : '') + (POPULAR.includes(it.id) && !owned ? '<em class="ptag" style="left:auto;right:4px;top:auto;bottom:4px;background:#ff7ad9">POPÜLER</em>' : '');
+    b.onclick = (e) => {
+      if(e.target.classList && e.target.classList.contains('wishBtn')){ toggleWish(e.target.dataset.w); renderShop(); return; }
       if(owned){ const prevSel = save[selKey]; save[selKey] = it.id; if(prevSel !== it.id){ lastUndo = () => { save[selKey] = prevSel; persist(); renderShop(); }; showUndo(); } }
       else if((gem ? save.gems >= price : save.coins >= price) && (!gem || buyGate())){
         if(price >= (gem ? 30 : 800) && !confirm(`${it.name} için ${price} ${gem ? '💎' : '🪙'} harcansın mı?`)) return;
         const prevSel = save[selKey];
-        if(gem) save.gems -= price; else save.coins -= price;
+        if(gem){ save.gems -= price; save.gemSpent = [{ n:price, what:it.name, t:Date.now() }].concat(save.gemSpent || []).slice(0, 20); } else save.coins -= price;
         save[ownedKey].push(it.id); save[selKey] = it.id; cash();
         toast((it.premium ? '💎 ' : '') + it.name + ' alındı!');
         lastUndo = () => { save[selKey] = prevSel; persist(); renderShop(); };
@@ -4319,6 +4432,18 @@ function renderShop(){
   renderItems($('pTrailList'), P_TRAILS, 'ownedTrails', 'trail', ico);
   renderItems($('pPlanetList'), P_PLANETS, 'ownedPlanets', 'planetTheme', ico);
   renderPacks(); renderVip();
+  const wl = allShopItems().filter(it => save.wish.includes(it.id));
+  $('wishList').innerHTML = wl.length ? '' : '<p class="tip">İstek listen boş.</p>';
+  for(const it of wl){ const own = isOwned(it), pr = itemPrice(it), can = it.gems ? save.gems >= pr : save.coins >= pr;
+    const row = document.createElement('div'); row.className = 'card';
+    row.innerHTML = `<div class="ic">${it.icon || '🚀'}</div><div class="tx"><b>${it.name}</b><span>${own ? '✓ Sahipsin' : `${it.gems ? '💎' : '🪙'} ${pr}${pr < (it.gems || it.price) ? ' 🏷️ indirimde!' : ''}`}</span></div>`;
+    if(!own){ const b = document.createElement('button'); b.className = 'mode' + (can ? ' sel' : ''); b.textContent = can ? 'Al' : 'Yetmiyor'; b.disabled = !can;
+      b.onclick = () => { if(it.gems){ if(!buyGate()) return; save.gems -= pr; } else save.coins -= pr;
+        const key = SKINS.includes(it) ? 'owned' : (SHAPES.includes(it) || P_SHAPES.includes(it)) ? 'ownedShapes' : (TRAILS.includes(it) || P_TRAILS.includes(it)) ? 'ownedTrails' : 'ownedPlanets';
+        addOwn(key, it.id); cash(); toast(it.name + ' alındı!'); persist(); renderShop(); }; row.appendChild(b); }
+    const x = document.createElement('button'); x.className = 'mode'; x.textContent = '✕'; x.onclick = () => { toggleWish(it.id); renderShop(); }; row.appendChild(x);
+    $('wishList').appendChild(row); }
+  if(wl.some(it => !isOwned(it) && itemPrice(it) < (it.gems || it.price)) && !renderShop.saleNoted){ renderShop.saleNoted = true; toast('⭐ İstek listendeki bir ürün indirimde!'); }
   $('bGemAd').disabled = !gemAdReady(); $('bGemAd').textContent = gemAdReady() ? '🎬 Reklam izle, +1 💎' : '✓ Bugünkü reklam elması alındı';
   renderUpg();
   // sekmeler
@@ -4326,7 +4451,7 @@ function renderShop(){
   document.querySelectorAll('#shop .tabPane').forEach(p => p.classList.toggle('on', p.dataset.pane === shopTab));
   // günün indirimi
   const d = dealItem(), own = [save.owned, save.ownedShapes, save.ownedTrails].some(a => a.includes(d.id));
-  $('deal').textContent = own ? '' : `🏷️ Günün indirimi: ${d.name} %${DEAL_OFF*100} indirimli (🪙 ${priceOf(d)})`;
+  { const sale = saleNow(); $('deal').textContent = (own ? '' : `🏷️ Günün indirimi: ${d.name} %${DEAL_OFF*100} indirimli (🪙 ${itemPrice(d)})`) + (sale ? `  ·  ${sale.name}` : ''); }
 }
 document.querySelectorAll('#shopTabs [data-tab]').forEach(b => b.onclick = () => { shopTab = b.dataset.tab; renderShop(); beep(700,.05,'sine',.06); });
 
@@ -4549,6 +4674,10 @@ $('mute').setAttribute('aria-label', 'Sesi aç/kapat');
 refreshMenu();
 if(!save.giftGiven){ save.giftGiven = true; setTimeout(() => addGems(5, '🎁 Hoş geldin hediyesi'), 1200); }
 applyLang();
+validateSave();
+// oyunun doğum günü (17 Aralık): yılda bir hediye
+{ const d = new Date(); if(d.getMonth() === 11 && d.getDate() === 17 && save.bdayYear !== d.getFullYear()){ save.bdayYear = d.getFullYear(); save.coins += 200; setTimeout(() => toast('🎂 Bugün Yörünge Kaçışı\'nın doğum günü! +200 🪙', true), 2500); } }
+devPanel();
 vipDaily();
 $('verTxt').textContent = `Sürüm ${VERSION} · Yörünge Kaçışı`;
 if(save.lastSeen && Date.now() - save.lastSeen > 3*DAY_MS){ save.coins += 100; setTimeout(() => toast('👋 Hoş geldin geri! Seni özledik: +100 🪙', true), 1600); }

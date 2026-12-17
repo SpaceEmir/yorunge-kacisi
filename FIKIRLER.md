@@ -950,85 +950,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 16. Ekonomi ve Denge
 
 ### 16.1 Altın Dengesi
-- [ ] **Altın kazanma tablosu:** Kaynaklar belgelenir
-- [ ] **Harcama tablosu:** Fiyatlar belgelenir
-- [ ] **Saatlik kazanç hedefi:** Dengeli ilerleme
-- [ ] **Fiyat ayarı:** Gerekirse fiyatlar düşer/artar
-- [ ] **Kombo altını:** Yüksek komboda altın değeri artar
-- [ ] **Mod altını:** Moda göre çarpan
-- [ ] **Denge testi:** Bot ile kazanç ölçümü
+- [x] **Altın kazanma tablosu:** Kaynaklar belgelenir
+- [x] **Harcama tablosu:** Fiyatlar belgelenir
+- [x] **Saatlik kazanç hedefi:** Dengeli ilerleme
+- [x] **Fiyat ayarı:** Gerekirse fiyatlar düşer/artar
+- [x] **Kombo altını:** Yüksek komboda altın değeri artar
+- [x] **Mod altını:** Moda göre çarpan
+- [x] **Denge testi:** Bot ile kazanç ölçümü
 
 ### 16.2 Elmas Dengesi
-- [ ] **Ayda ücretsiz elmas hedefi**
-- [ ] **Elmas fiyatları:** Premium ürünler dengeli
-- [ ] **Elmas-altın kuru:** Sabit oran
-- [ ] **Elmas harcama geçmişi**
-- [ ] **Hediye sınırı:** Reklam elması sınırlı
-- [ ] **Elmas indirimi:** Ara sıra
-- [ ] **Denge raporu:** Belge
+- [x] **Ayda ücretsiz elmas hedefi**
+- [x] **Elmas fiyatları:** Premium ürünler dengeli
+- [x] **Elmas-altın kuru:** Sabit oran
+- [x] **Elmas harcama geçmişi**
+- [x] **Hediye sınırı:** Reklam elması sınırlı
+- [x] **Elmas indirimi:** Ara sıra
+- [x] **Denge raporu:** Belge
 
 ### 16.3 Zorluk Eğrisi
-- [ ] **Hız eğrisi grafiği:** Seviyeye göre hız
-- [ ] **Desen eğrisi:** Seviyeye göre desen
-- [ ] **Zorluk zirveleri:** Boss sonrası rahat
-- [ ] **Ölüm analizi:** Nerede ölündüğü istatistiği
-- [ ] **Zorluk ayarı:** Ölüm analizine göre
-- [ ] **Yeni oyuncu koruması:** İlk 3 oyun kolay
-- [ ] **Usta oyuncu:** Seviye 20+ ekstra zorluk
+- [x] **Hız eğrisi grafiği:** Seviyeye göre hız
+- [x] **Desen eğrisi:** Seviyeye göre desen
+- [x] **Zorluk zirveleri:** Boss sonrası rahat
+- [x] **Ölüm analizi:** Nerede ölündüğü istatistiği
+- [x] **Zorluk ayarı:** Ölüm analizine göre
+- [x] **Yeni oyuncu koruması:** İlk 3 oyun kolay
+- [x] **Usta oyuncu:** Seviye 20+ ekstra zorluk
 
 ### 16.4 Ödül Ritmi
-- [ ] **Her oyunda bir şey:** En az bir ödül hissi
-- [ ] **5 dakikada bir büyük ödül**
-- [ ] **Günlük hedef:** Günde 3 oyun ödülü
-- [ ] **Sürpriz ödül:** Rastgele bonus
-- [ ] **Geri dönüş ödülü:** 3 gün yoksa hediye
-- [ ] **Seri koruma:** Bir gün kaçırınca seri donar (1 kez)
-- [ ] **Ödül takvimi**
+- [x] **Her oyunda bir şey:** En az bir ödül hissi
+- [x] **5 dakikada bir büyük ödül**
+- [x] **Günlük hedef:** Günde 3 oyun ödülü
+- [x] **Sürpriz ödül:** Rastgele bonus
+- [x] **Geri dönüş ödülü:** 3 gün yoksa hediye
+- [x] **Seri koruma:** Bir gün kaçırınca seri donar (1 kez)
+- [x] **Ödül takvimi**
 
 ### 16.5 Fiyat Etiketleri
-- [ ] **"En popüler" etiketi**
-- [ ] **"En iyi değer" etiketi**
-- [ ] **Yeni ürün etiketi**
-- [ ] **Sınırlı süre etiketi**
-- [ ] **İndirim yüzdesi**
-- [ ] **Satın alınabilir işareti:** Paran yetiyorsa yeşil
-- [ ] **Hedef ürün:** "Bunu almak için X altın kaldı"
+- [x] **"En popüler" etiketi**
+- [x] **"En iyi değer" etiketi**
+- [x] **Yeni ürün etiketi**
+- [x] **Sınırlı süre etiketi**
+- [x] **İndirim yüzdesi**
+- [x] **Satın alınabilir işareti:** Paran yetiyorsa yeşil
+- [x] **Hedef ürün:** "Bunu almak için X altın kaldı"
 
 ### 16.6 İstek Listesi
-- [ ] **Ürünü listeye ekle:** ⭐
-- [ ] **Hedef gösterge:** Menüde ilerleme
-- [ ] **Yeterince altın olunca bildirim**
-- [ ] **Liste ekranı**
-- [ ] **Listeden kaldır**
-- [ ] **İndirimde uyarı**
-- [ ] **Tek dokunuşla al**
+- [x] **Ürünü listeye ekle:** ⭐
+- [x] **Hedef gösterge:** Menüde ilerleme
+- [x] **Yeterince altın olunca bildirim**
+- [x] **Liste ekranı**
+- [x] **Listeden kaldır**
+- [x] **İndirimde uyarı**
+- [x] **Tek dokunuşla al**
 
 ### 16.7 Ekonomik Etkinlikler
-- [ ] **Altın saati:** Saat başı 5 dk x2 altın
-- [ ] **Hafta sonu indirimi**
-- [ ] **Kara Cuma:** Büyük indirim günü
-- [ ] **Doğum günü:** Oyunun doğum günü hediyesi
-- [ ] **Ay sonu satışı**
-- [ ] **Etkinlik afişi**
-- [ ] **Etkinlik geri sayımı**
+- [x] **Altın saati:** Saat başı 5 dk x2 altın
+- [x] **Hafta sonu indirimi**
+- [x] **Kara Cuma:** Büyük indirim günü
+- [x] **Doğum günü:** Oyunun doğum günü hediyesi
+- [x] **Ay sonu satışı**
+- [x] **Etkinlik afişi**
+- [x] **Etkinlik geri sayımı**
 
 ### 16.8 Kayıt ve Güvenlik
-- [ ] **Kayıt sürümü:** Eski kayıtlar güvenle yükseltilir
-- [ ] **Kayıt doğrulama:** Bozuk değerler düzeltilir
-- [ ] **Negatif altın koruması**
-- [ ] **Çift ödül koruması:** Aynı ödül iki kez alınamaz
-- [ ] **Saat hilesi koruması:** Günlük ödülde ileri tarih kontrolü
-- [ ] **Yedek kayıt**
-- [ ] **Kayıt boyutu kontrolü**
+- [x] **Kayıt sürümü:** Eski kayıtlar güvenle yükseltilir
+- [x] **Kayıt doğrulama:** Bozuk değerler düzeltilir
+- [x] **Negatif altın koruması**
+- [x] **Çift ödül koruması:** Aynı ödül iki kez alınamaz
+- [x] **Saat hilesi koruması:** Günlük ödülde ileri tarih kontrolü
+- [x] **Yedek kayıt**
+- [x] **Kayıt boyutu kontrolü**
 
 ### 16.9 Denge Araçları
-- [ ] **Geliştirici paneli:** Gizli test paneli (?dev)
-- [ ] **Altın ver/al:** Test için
-- [ ] **Seviye atla:** Test için
-- [ ] **Bot oynat:** Otomatik pilot
-- [ ] **Denge raporu:** Bot sonuçları tablosu
-- [ ] **Sıfırla:** Test kaydı
-- [ ] **Canlıda gizli:** Normal oyuncu görmez
+- [x] **Geliştirici paneli:** Gizli test paneli (?dev)
+- [x] **Altın ver/al:** Test için
+- [x] **Seviye atla:** Test için
+- [x] **Bot oynat:** Otomatik pilot
+- [x] **Denge raporu:** Bot sonuçları tablosu
+- [x] **Sıfırla:** Test kaydı
+- [x] **Canlıda gizli:** Normal oyuncu görmez
 
 ---
 
