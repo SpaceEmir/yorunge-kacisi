@@ -1,5 +1,12 @@
 # Değişiklik Günlüğü
 
+## 2.1.3
+- 📱 Küçük telefonlarda uzun ekranlar (oyun sonu vb.) artık kesilmiyor, kaydırılabiliyor
+- 🐞 Duraklat → devam geri sayımı arada tekrar duraklatılırsa oyunu kendiliğinden başlatmıyor
+- 🐞 Hızlı çift dokunuşta bazı düğmelerin hata vermesi düzeltildi (devam, 2 kat altın, foto modu, turnuva)
+- 💬 Bildirim yazıları gereksiz yere iki satıra bölünmüyor
+- 🧪 Testlere Macera modu ve adalet testi eklendi
+
 ## 2.1.2
 - 🧘 Zen modunda artık ölüm var: 3 can. Meteora çarpınca can gider, canlar bitince oyun biter (dokunmadan bırakınca sonsuza kadar dönmez)
 

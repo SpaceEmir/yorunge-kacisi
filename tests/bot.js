@@ -14,6 +14,7 @@ window.bot = function(){
     if(d<-0.12||d>(nRings()===3?0.75:0.4)) continue;
     const frac = o.wander ? (.5+.5*Math.sin(o.ph+(G.time+Math.max(0,d)/G.omega)*o.ws)) : ringF(o.ring);
     for(let k=0;k<n;k++) if(Math.abs(frac-ringF(k))<0.4) danger[k]=Math.min(danger[k],d);
+    if(o.twin && !o.swapped) for(let k=0;k<n;k++) if(Math.abs(ringF(o.tw)-ringF(k))<0.4) danger[k]=Math.min(danger[k],d);   // ikiz yer değiştirecek
   }
   if(G.flare && (G.flare.phase==='on' || G.flare.t<0.35)) danger[G.flare.ring]=-1;
   if(danger[G.ring] >= 9) return;
@@ -64,9 +65,12 @@ window.runAllTests = async function(){
       row('Meteora çarpınca ölüm', !r.some(x => x.includes('ÖLMEDİ')), r.join(' · ')); }
     const sm = JSON.parse(smoke()); const bad = Object.entries(sm).filter(([k,v]) => v !== 'ok');
     row('Menü düğmeleri', !bad.length, bad.length ? bad.map(x => x.join(':')).join(', ') : Object.keys(sm).length + ' düğme');
-    for(const m of ['normal','daily','zen','turbo','rhythm']){ save.mode = m; const r = JSON.parse(runBotDraw(2, 60)); row(`Mod: ${m}`, !r.err, r.err ? r.err.slice(0,120) : `seviye ${r.lvl}`); }
+    for(const m of ['normal','adventure','daily','zen','turbo','rhythm']){ save.mode = m; const r = JSON.parse(runBotDraw(2, 60)); row(`Mod: ${m}`, !r.err, r.err ? r.err.slice(0,120) : `seviye ${r.lvl}`); }
     save.mode = 'normal';
     deaths.length = 0;
+    save.mode = 'adventure'; deaths.length = 0;
+    { const fa = JSON.parse(runBot(4, 150)); row('Adalet: Macera', fa.deaths.length <= 1 && !fa.errors.length, fa.runs + (fa.deaths.length ? ` · ${fa.deaths.length} ölüm` : '')); }
+    save.mode = 'normal'; deaths.length = 0;
     const fr = JSON.parse(runBot(4, 150)); row('Adalet (bot ölümleri)', fr.deaths.length <= 1 && !fr.errors.length, fr.runs + (fr.deaths.length ? ` · ${fr.deaths.length} ölüm` : ''));
     const fails = []; window.playStory = (k, then) => then && then();
     for(const L of LEVELS){ playLevel(L); let i = 0; while(state === 'play' && i < 60*240){ bot(); update(1/60); i++; } while(state === 'dying') update(1/60); if(!save.camp.stars[L.i]){ fails.push(lvlName(L)); save.camp.stars[L.i] = 1; } }
