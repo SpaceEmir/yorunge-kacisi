@@ -97,13 +97,13 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 6. Yeni Oyun Mekanikleri
 
 ### 6.1 Üçüncü Yörünge
-- [ ] **Üç yörünge modu:** Seviye 8'den sonra orta yörünge açılır
-- [ ] **İki yönlü geçiş:** Ekranın sol/sağ yarısı içeri/dışarı
-- [ ] **Klavye:** Yukarı/aşağı ok ile yörünge seçimi
-- [ ] **Orta yörünge çizgisi:** Farklı renkte gösterilir
-- [ ] **Üç yörünge desenleri:** İki yörüngeyi kapatan duvarlar
-- [ ] **Adalet kontrolü:** Her duvarda en az bir boşluk
-- [ ] **Öğretici yazı:** İlk açıldığında "Yeni yörünge!" uyarısı
+- [x] **Üç yörünge modu:** Seviye 8'den sonra orta yörünge açılır
+- [x] **İki yönlü geçiş:** Ekranın sol/sağ yarısı içeri/dışarı
+- [x] **Klavye:** Yukarı/aşağı ok ile yörünge seçimi
+- [x] **Orta yörünge çizgisi:** Farklı renkte gösterilir
+- [x] **Üç yörünge desenleri:** İki yörüngeyi kapatan duvarlar
+- [x] **Adalet kontrolü:** Her duvarda en az bir boşluk
+- [x] **Öğretici yazı:** İlk açıldığında "Yeni yörünge!" uyarısı
 
 ### 6.2 Zıplama
 - [ ] **Uzun basış zıplaması:** Basılı tutunca kısa süre yörüngeden kalkar

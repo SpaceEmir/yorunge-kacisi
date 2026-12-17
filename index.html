@@ -694,7 +694,11 @@ function resize(){
 addEventListener('resize', resize);
 resize();
 
-const ringR   = i => i===0 ? R1 : R2;
+// Yörüngeler: normalde 2 (iç=0, dış=1). Seviye 8'den sonra 3 (iç=0, orta=1, dış=2).
+const THREE_LEVEL = 8;
+const nRings  = () => G && G.three ? 3 : 2;
+const ringF   = i => i / (nRings() - 1);                 // 0 = iç, 1 = dış
+const ringR   = i => R1 + (R2 - R1) * ringF(i);
 const playerR = () => PR*0.24*(G && G.mini > 0 && state !== 'menu' ? 0.55 : 1);
 const coinR   = () => PR*0.17;
 const powR    = () => PR*0.24;
@@ -956,17 +960,26 @@ function startGame(){
   beep(520,.12,'triangle',.1,780);
 }
 
-function switchRing(){
+// dir: +1 dışarı, -1 içeri, 0 = iki yörüngede gidip gel / üçte dışarı (en dıştaysa içeri)
+function switchRing(dir = 0){
   if(state !== 'play') return;
+  const n = nRings();
+  let to;
+  if(n === 2) to = 1 - G.ring;
+  else if(dir === 0) to = G.ring < n-1 ? G.ring + 1 : 0;
+  else to = Math.max(0, Math.min(n-1, G.ring + dir));
+  if(to === G.ring) return;
   G.switchFrom = G.ring; G.switchTh = G.theta;
-  G.ring = 1 - G.ring;
+  G.ring = to;
   const p = playerPos();
   burst(p.x, p.y, skinColor(save.skin), 5, 60);
   beep(G.ring ? 440 : 660, .07, 'sine', .08);
 }
 
 // ---------- NESNE ÜRETİMİ (desenler) ----------
-const rnd = () => rand()<.5 ? 0 : 1;
+const rnd = () => rand()*nRings() | 0;
+// verilen yörünge dışında rastgele bir yörünge
+const other = r => { const n = nRings(); let o = rand()*(n-1) | 0; return o >= r ? o + 1 : o; };
 function addRock(th, ring, extra){
   // güneş patlaması sırasında güvenli yörüngeye meteor yerine altın koy
   if(G.flare && ring === G.flare.safe && th < G.flare.endTh){ addCoin(th, ring); return; }
@@ -1012,8 +1025,14 @@ function pickPattern(){
 
 function spawnAhead(){
   while(G.nextT < G.theta + Math.PI*1.5){
-    const pat = pickPattern();
-    if(pat === 'sat'){
+    const pat = G.three && rand() < .25 ? 'wall' : pickPattern();
+    if(pat === 'wall'){
+      // DUVAR (3 yörünge): iki yörüngede meteor, birinde boşluk
+      G.nextT += 0.55;   // iki yörünge birden geçilebilsin diye ek boşluk
+      const hole = rnd();
+      for(let r=0;r<3;r++) if(r !== hole) addRock(G.nextT, r); else if(rand() < .6) addCoin(G.nextT, r);
+      G.nextT += gap() + 0.25;
+    } else if(pat === 'sat'){
       // TERS UYDU: sana doğru uçar; önünde boş alan bırakılır
       G.nextT += 1.4;
       addRock(G.nextT, rnd(), { sat:true, size:1 });
@@ -1027,22 +1046,22 @@ function spawnAhead(){
       let ring = rnd(); const n = 3 + (rand()*3|0);
       for(let i=0;i<n;i++){
         addRock(G.nextT, ring);
-        if(rand()<.5) addCoin(G.nextT, 1-ring);
-        ring = 1-ring; G.nextT += gap() + 0.05;
+        if(rand()<.5) addCoin(G.nextT, other(ring));
+        ring = other(ring); G.nextT += gap() + 0.05;
       }
     } else if(pat === 'belt'){
       // KUŞAK: bir yörüngede meteor dizisi, diğerinde altın dizisi
       const ring = rnd(), n = 3 + (rand()*3|0);
-      for(let i=0;i<n;i++){ addRock(G.nextT, ring); addCoin(G.nextT, 1-ring); G.nextT += 0.38; }
+      for(let i=0;i<n;i++){ addRock(G.nextT, ring); addCoin(G.nextT, other(ring)); G.nextT += 0.38; }
       G.nextT += gap();
     } else {
       // TEK METEOR
-      const ring = rnd();
+      const ring = rnd(), oth = other(ring);
       addRock(G.nextT, ring);
       G.sinceP++;
-      if(G.sinceP >= 10 && rand() < .5){ addPower(G.nextT, 1-ring); G.sinceP = 0; }
-      else if(rand() < .02) G.objs.push({ type:'gem', th:G.nextT, ring:1-ring });
-      else if(rand() < .3) addCoin(G.nextT, 1-ring);
+      if(G.sinceP >= 10 && rand() < .5){ addPower(G.nextT, oth); G.sinceP = 0; }
+      else if(rand() < .02) G.objs.push({ type:'gem', th:G.nextT, ring:oth });
+      else if(rand() < .3) addCoin(G.nextT, oth);
       G.nextT += gap() + rand()*0.75;
     }
   }
@@ -1078,7 +1097,7 @@ function floatText(x, y, text, color='#fff', size=20){
 
 // ---------- GÜNEŞ PATLAMASI ----------
 function startFlare(){
-  const ring = rand2() < .5 ? 0 : 1, safe = 1 - ring;
+  const n = nRings(), ring = rand2()*n | 0; let safe = rand2()*(n-1) | 0; if(safe >= ring) safe++;
   G.flare = { ring, safe, phase:'warn', t:1.4, endTh:0 };
   clearSafeRing();
   floatText(CX, CY - R2 - 20, '⚠️ GÜNEŞ PATLAMASI!', '#ff7a3d', 20);
@@ -1106,7 +1125,7 @@ function updateFlare(dt){
   const f = G.flare; f.t -= dt; clearSafeRing();
   if(f.phase === 'warn' && f.t <= 0){ f.phase = 'on'; f.t = 0.7; shake = 6; beep(120,.6,'sawtooth',.1,60); }
   else if(f.phase === 'on'){
-    if(Math.abs(G.rf - f.ring) < 0.4 && G.inv <= 0){ const p = playerPos(); if(hurt(p.x, p.y, null)) return; }
+    if(Math.abs(G.rf - ringF(f.ring)) < 0.4/(nRings()-1) && G.inv <= 0){ const p = playerPos(); if(hurt(p.x, p.y, null)) return; }
     if(f.t <= 0){ G.flare = null; G.flareCD = 7 + rand2()*5; }
   }
 }
@@ -1151,6 +1170,11 @@ function levelUp(){
   track('level', G.level);
   if(G.level % 5 === 0) addGems(1, `Seviye ${G.level}`);
   G.banner = { text:'SEVİYE ' + G.level, sub: `Yön değişti! 🔄  +${lb} puan` + (bonus ? `  +${bonus} 🪙` : ''), t:2.2 };
+  if(G.level >= THREE_LEVEL && !G.three){
+    G.three = true; G.ring = G.ring === 1 ? 2 : 0; G.switchFrom = G.ring;
+    G.banner = { text:'3. YÖRÜNGE!', sub: 'Sol yarı: içeri ⬇️   Sağ yarı: dışarı ⬆️', t:3.2 };
+    G.nextT = G.theta + 2.6;
+  }
   shake = 8; G.flash = 1; camPunch(1.12, CX, CY); vib([40,30,40,30,80]);
   beep(523,.12,'triangle',.12); setTimeout(()=>beep(659,.12,'triangle',.12),110); setTimeout(()=>beep(784,.25,'triangle',.12,1046),220);
   updateHud();
@@ -1321,7 +1345,7 @@ function update(dt){
     const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
-    G.rf += (G.ring - G.rf) * Math.min(1, dt*14);
+    G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*14);
     if(G.inv > 0) G.inv -= dt;
     if(G.slow > 0) G.slow -= dt;
     if(G.magnet > 0) G.magnet -= dt;
@@ -1545,7 +1569,7 @@ function draw(){
   ctx.lineWidth = 2;
   ctx.setLineDash([4,10]);
   ctx.lineDashOffset = playing ? -angOf(G.theta)*40 : -T*20;
-  for(const r of [R1,R2]){
+  for(const r of (G && G.three && state !== 'menu' ? [R1, (R1+R2)/2, R2] : [R1,R2])){
     ctx.strokeStyle = 'rgba(255,255,255,.18)';
     ctx.beginPath(); ctx.arc(CX,CY,r,0,Math.PI*2); ctx.stroke();
   }
@@ -1881,11 +1905,15 @@ function loop(now){
 requestAnimationFrame(loop);
 
 // ---------- GİRİŞ ----------
-cv.addEventListener('pointerdown', e => { e.preventDefault(); switchRing(); });
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if(G && G.three) switchRing(e.clientX < W/2 ? -1 : 1);   // 3 yörüngede: sol içeri, sağ dışarı
+  else switchRing();
+});
 addEventListener('keydown', e => {
   if(e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'ArrowDown'){
     e.preventDefault();
-    if(state === 'play') switchRing();
+    if(state === 'play') switchRing(e.code === 'ArrowUp' ? 1 : e.code === 'ArrowDown' ? -1 : 0);
     else if(state === 'menu' && $('menu').classList.contains('on')) startGame();
   }
 });
