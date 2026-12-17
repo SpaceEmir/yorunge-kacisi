@@ -63,6 +63,9 @@ h2{font-size:28px}
 .day.today{border-color:#ffd34d;background:rgba(255,211,77,.15);animation:glow 1s ease-in-out infinite alternate}
 .day.big{grid-column:span 2}
 @keyframes glow{from{box-shadow:0 0 0 rgba(255,211,77,0)}to{box-shadow:0 0 18px rgba(255,211,77,.6)}}
+.tabPane{display:none;flex-direction:column;align-items:center;gap:10px;width:100%}
+.tabPane.on{display:flex}
+.item s{opacity:.6;margin-right:4px}
 #shop{justify-content:flex-start;overflow-y:auto;padding-top:64px;padding-bottom:40px}
 #shopList,.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:360px}
 .item{background:rgba(255,255,255,.07);border:2px solid transparent;border-radius:14px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-family:inherit;font-size:15px}
@@ -144,15 +147,26 @@ h2{font-size:28px}
 <!-- MAĞAZA -->
 <div class="screen" id="shop">
   <h2>🛒 Mağaza</h2>
+  <canvas id="preview" width="240" height="240" style="width:120px;height:120px;position:static"></canvas>
   <div class="stats"><span>🪙 <b id="sCoins">0</b></span></div>
-  <div class="tag">Roketler</div>
-  <div id="shopList"></div>
-  <div class="tag">Şekiller</div>
-  <div id="shapeList" class="grid2"></div>
-  <div class="tag">İzler</div>
-  <div id="trailList" class="grid2"></div>
-  <div class="tag">Yükseltmeler</div>
-  <div class="list" id="upgList" style="max-height:none"></div>
+  <div id="deal" class="tip" style="color:#ffd34d;opacity:1;font-weight:700"></div>
+  <div class="modes" id="shopTabs">
+    <button class="mode" data-tab="rockets">🚀 Roketler</button>
+    <button class="mode" data-tab="trails">✨ İzler</button>
+    <button class="mode" data-tab="upg">⬆️ Yükseltme</button>
+  </div>
+  <div class="tabPane" data-pane="rockets">
+    <div class="tag">Renkler</div>
+    <div id="shopList"></div>
+    <div class="tag">Şekiller</div>
+    <div id="shapeList" class="grid2"></div>
+  </div>
+  <div class="tabPane" data-pane="trails">
+    <div id="trailList" class="grid2"></div>
+  </div>
+  <div class="tabPane" data-pane="upg">
+    <div class="list" id="upgList" style="max-height:none"></div>
+  </div>
   <button class="btn ghost" id="bShopBack">← Geri</button>
 </div>
 
@@ -498,7 +512,8 @@ addEventListener('pointerdown', () => Music.start(), { once:true });
 addEventListener('keydown', () => Music.start(), { once:true });
 
 // ---------- EKRAN / ÖLÇÜLER ----------
-const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const cv = document.getElementById('c');
+let ctx = cv.getContext('2d');   // let: mağaza önizlemesi geçici olarak başka tuvale çizer
 let W, H, CX, CY, PR, R1, R2, stars = [];
 function resize(){
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1435,7 +1450,7 @@ let last = performance.now(), timeScale = 1;   // timeScale < 1: yavaş çekim
 function loop(now){
   const dt = Math.min(0.033, (now-last)/1000); last = now;
   timeScale += (1 - timeScale) * Math.min(1, dt*1.6);
-  update(dt*timeScale); draw();
+  update(dt*timeScale); draw(); drawPreview();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
@@ -1488,6 +1503,15 @@ $('bDouble').onclick = () => {
 };
 
 // ---------- MAĞAZA ----------
+// GÜNÜN İNDİRİMİ: her gün tüm ürünlerden biri %30 indirimli
+const DEAL_OFF = 0.3;
+function dealItem(){
+  const all = [...SKINS, ...SHAPES, ...TRAILS].filter(i => i.price > 0);
+  return all[hashStr('indirim-' + todayStr()) % all.length];
+}
+const priceOf = it => it === dealItem() ? Math.round(it.price*(1-DEAL_OFF)) : it.price;
+let shopTab = 'rockets';
+
 // Mağazada bir ürün listesi çizer (roket rengi, şekil veya iz)
 function renderItems(el, items, ownedKey, selKey, swatch){
   el.innerHTML = '';
@@ -1495,10 +1519,12 @@ function renderItems(el, items, ownedKey, selKey, swatch){
     const owned = save[ownedKey].includes(it.id), sel = save[selKey] === it.id;
     const b = document.createElement('button');
     b.className = 'item' + (sel ? ' sel' : '') + (owned ? '' : ' locked');
-    b.innerHTML = `${swatch(it)}<div>${it.name}</div><small>${sel ? '✓ Seçili' : owned ? 'Seç' : '🪙 ' + it.price}</small>`;
+    const deal = it === dealItem() && !owned;
+    const price = priceOf(it);
+    b.innerHTML = `${swatch(it)}<div>${deal ? '🏷️ ' : ''}${it.name}</div><small>${sel ? '✓ Seçili' : owned ? 'Seç' : (deal ? `<s>${it.price}</s>` : '') + '🪙 ' + price}</small>`;
     b.onclick = () => {
       if(owned){ save[selKey] = it.id; }
-      else if(save.coins >= it.price){ save.coins -= it.price; save[ownedKey].push(it.id); save[selKey] = it.id; beep(700,.2,'triangle',.1,1400); toast(it.name + ' alındı!'); }
+      else if(save.coins >= price){ save.coins -= price; save[ownedKey].push(it.id); save[selKey] = it.id; beep(700,.2,'triangle',.1,1400); toast(it.name + ' alındı!'); }
       else { toast('Yeterli altın yok 🪙'); return; }
       persist(); renderShop();
     };
@@ -1515,6 +1541,40 @@ function renderShop(){
   renderItems($('shapeList'), SHAPES, 'ownedShapes', 'shape', s => `<div class="sw" style="font-size:26px;line-height:34px">${s.icon}</div>`);
   renderItems($('trailList'), TRAILS, 'ownedTrails', 'trail', s => `<div class="sw" style="font-size:26px;line-height:34px">${s.icon}</div>`);
   renderUpg();
+  // sekmeler
+  document.querySelectorAll('#shopTabs [data-tab]').forEach(b => b.classList.toggle('sel', b.dataset.tab === shopTab));
+  document.querySelectorAll('#shop .tabPane').forEach(p => p.classList.toggle('on', p.dataset.pane === shopTab));
+  // günün indirimi
+  const d = dealItem(), own = [save.owned, save.ownedShapes, save.ownedTrails].some(a => a.includes(d.id));
+  $('deal').textContent = own ? '' : `🏷️ Günün indirimi: ${d.name} %${DEAL_OFF*100} indirimli (🪙 ${priceOf(d)})`;
+}
+document.querySelectorAll('#shopTabs [data-tab]').forEach(b => b.onclick = () => { shopTab = b.dataset.tab; renderShop(); beep(700,.05,'sine',.06); });
+
+// ÖNİZLEME: seçili roket mağazada küçük bir yörüngede döner
+const pcv = document.getElementById('preview'), pctx = pcv.getContext('2d');
+function drawPreview(){
+  if(!$('shop').classList.contains('on')) return;
+  const main = ctx; ctx = pctx;
+  pctx.setTransform(1,0,0,1,0,0); pctx.clearRect(0,0,240,240);
+  pctx.fillStyle = 'rgba(255,255,255,.06)'; pctx.beginPath(); pctx.arc(120,120,118,0,Math.PI*2); pctx.fill();
+  pctx.strokeStyle = 'rgba(255,255,255,.2)'; pctx.setLineDash([4,8]); pctx.lineWidth = 2;
+  pctx.beginPath(); pctx.arc(120,120,70,0,Math.PI*2); pctx.stroke(); pctx.setLineDash([]);
+  const k = 30 / (PR*0.24*1.25), a = T*1.5;
+  const x = 120 + Math.cos(a)*70, y = 120 + Math.sin(a)*70;
+  // iz önizlemesi
+  if(save.trail !== 'none'){
+    for(let i=1;i<6;i++){
+      const b = a - i*.18, px = 120 + Math.cos(b)*70, py = 120 + Math.sin(b)*70;
+      pctx.globalAlpha = 1 - i/6;
+      if(save.trail === 'spark'){ pctx.fillStyle = i%2 ? '#ffd34d' : '#ff8a3d'; pctx.beginPath(); pctx.arc(px, py, 4, 0, Math.PI*2); pctx.fill(); }
+      else { pctx.font = '18px system-ui'; pctx.textAlign = 'center'; pctx.fillText(save.trail === 'star' ? '⭐' : '💖', px, py+6); }
+    }
+    pctx.globalAlpha = 1;
+  }
+  pctx.save(); pctx.translate(x, y); pctx.scale(k, k);
+  drawRocket(0, 0, a + Math.PI/2, skinColor(save.skin));
+  pctx.restore();
+  ctx = main;
 }
 function renderUpg(){
   const l = $('upgList'); l.innerHTML = '';

@@ -99,9 +99,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Ödül animasyonu:** Reklamdan sonra altınlar ekranda uçarak sayaca gider
 
 ### 4.2 Mağaza Geliştirmeleri
-- [ ] **Kategoriler:** Roketler, izler ve yükseltmeler ayrı sekmelerde
-- [ ] **Günün indirimi:** Her gün bir ürün %30 indirimli
-- [ ] **Önizleme:** Seçili roket mağazada döner şekilde görünür
+- [x] **Kategoriler:** Roketler, izler ve yükseltmeler ayrı sekmelerde
+- [x] **Günün indirimi:** Her gün bir ürün %30 indirimli
+- [x] **Önizleme:** Seçili roket mağazada döner şekilde görünür
 
 ### 4.3 Paylaşım
 - [ ] **Skor paylaş:** Telefonun paylaş menüsüyle skoru gönder (yoksa panoya kopyala)
