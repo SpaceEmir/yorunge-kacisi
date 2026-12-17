@@ -49,6 +49,10 @@ h2{font-size:28px}
 #jumpBtn{position:fixed;right:18px;bottom:24px;width:72px;height:72px;border-radius:50%;border:3px solid #7cf;background:rgba(119,204,255,.15);color:#fff;font-size:30px;display:none;z-index:5;touch-action:manipulation}
 #jumpBtn.on{display:block}
 #jumpBtn.cd{opacity:.4}
+body.lefty #jumpBtn{right:auto;left:18px}
+body.lefty #pauseBtn{right:auto;left:12px}
+body.lefty #mute{right:auto;left:62px}
+body.lefty #hudCoins{left:auto;right:16px}
 .modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .mode{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .mode.sel{border-color:#7cf;background:rgba(119,204,255,.18)}
@@ -158,12 +162,20 @@ h2{font-size:28px}
 </div>
 
 <!-- AYARLAR -->
-<div class="screen" id="settings">
+<div class="screen" id="settings" style="justify-content:flex-start;overflow-y:auto;padding-top:60px">
   <h2>⚙️ Ayarlar</h2>
+  <div class="tag">Ses</div>
   <button class="btn ghost" data-toggle="music"></button>
   <button class="btn ghost" data-toggle="sfx"></button>
   <button class="btn ghost" data-toggle="vib"></button>
   <p class="tip">Sağ üstteki 🔊 düğmesi bütün sesleri birden kapatır.</p>
+  <div class="tag">Kontroller</div>
+  <button class="btn ghost" data-cycle="ctrl"></button>
+  <button class="btn ghost" data-cycle="touchZone"></button>
+  <button class="btn ghost" data-cycle="sens"></button>
+  <button class="btn ghost" data-cycle="hand"></button>
+  <p class="tip">⌨️ Klavye: Boşluk / ↑ ↓ / A D yörünge · J veya W zıpla · P duraklat<br>🎮 Oyun kolu: A yörünge · B zıpla · yön tuşları içeri/dışarı</p>
+  <button class="btn green" id="bPractice">🎮 Kontrolleri dene</button>
   <button class="btn" data-back="settings">← Geri</button>
 </div>
 
@@ -344,7 +356,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -1049,6 +1061,7 @@ function pickPattern(){
 }
 
 function spawnAhead(){
+  if(G.practice) return;
   while(G.nextT < G.theta + Math.PI*1.5){
     const pat = G.three && rand() < .25 ? 'wall' : pickPattern();
     if(pat === 'wall'){
@@ -1466,7 +1479,7 @@ function update(dt){
     const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
-    G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*14);
+    G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*({ slow:10, normal:14, fast:20 }[save.sens] || 14));
     if(G.inv > 0) G.inv -= dt;
     if(G.slow > 0) G.slow -= dt;
     if(G.magnet > 0) G.magnet -= dt;
@@ -2113,6 +2126,7 @@ function drawPower(x, y, kind){
 let last = performance.now(), timeScale = 1;   // timeScale < 1: yavaş çekim
 function loop(now){
   const dt = Math.min(0.033, (now-last)/1000); last = now;
+  pollPad();
   timeScale += (1 - timeScale) * Math.min(1, dt*1.6);
   update(dt*timeScale); draw(); drawPreview();
   requestAnimationFrame(loop);
@@ -2122,17 +2136,73 @@ requestAnimationFrame(loop);
 // ---------- GİRİŞ ----------
 $('jumpBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); jump(); });
 addEventListener('keydown', e => { if((e.code === 'KeyJ' || e.code === 'KeyW') && state === 'play'){ e.preventDefault(); jump(); } });
+// ---------- KONTROL SEÇENEKLERİ ----------
+const CYCLES = {
+  ctrl:      [['tap','👆 Kontrol: Dokun'], ['swipe','👋 Kontrol: Kaydır (yukarı dışarı, aşağı içeri)']],
+  touchZone: [['all','📱 Dokunma alanı: Tüm ekran'], ['bottom','📱 Dokunma alanı: Alt yarı']],
+  sens:      [['slow','🐢 Geçiş hızı: Yavaş'], ['normal','🚀 Geçiş hızı: Normal'], ['fast','⚡ Geçiş hızı: Hızlı']],
+  hand:      [['right','✋ El: Sağ'], ['left','🤚 El: Sol (düğmeler solda)']],
+};
+function refreshCycles(){
+  document.querySelectorAll('[data-cycle]').forEach(b => {
+    const k = b.dataset.cycle, opt = CYCLES[k].find(o => o[0] === save[k]) || CYCLES[k][0];
+    b.textContent = opt[1];
+  });
+  document.body.classList.toggle('lefty', save.hand === 'left');
+}
+document.querySelectorAll('[data-cycle]').forEach(b => b.onclick = () => {
+  const k = b.dataset.cycle, list = CYCLES[k], i = list.findIndex(o => o[0] === save[k]);
+  save[k] = list[(i + 1) % list.length][0]; persist(); refreshCycles(); beep(700,.05,'sine',.06);
+});
+refreshCycles();
+
+let swipeStart = null;
 cv.addEventListener('pointerdown', e => {
   e.preventDefault();
+  if(save.touchZone === 'bottom' && e.clientY < H/2) return;
+  if(save.ctrl === 'swipe'){ swipeStart = { x:e.clientX, y:e.clientY }; return; }
   if(G && G.three) switchRing(e.clientX < W/2 ? -1 : 1);   // 3 yörüngede: sol içeri, sağ dışarı
   else switchRing();
 });
-addEventListener('keydown', e => {
-  if(e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'ArrowDown'){
-    e.preventDefault();
-    if(state === 'play') switchRing(e.code === 'ArrowUp' ? 1 : e.code === 'ArrowDown' ? -1 : 0);
-    else if(state === 'menu' && $('menu').classList.contains('on')) startGame();
+cv.addEventListener('pointermove', e => {
+  if(!swipeStart) return;
+  const dy = e.clientY - swipeStart.y;
+  if(Math.abs(dy) > 28){ switchRing(G && G.three ? (dy < 0 ? 1 : -1) : 0); swipeStart = null; }
+});
+cv.addEventListener('pointerup', () => { swipeStart = null; });
+
+// Oyun kolu: A yörünge, B zıpla, yön tuşları içeri/dışarı
+const padPrev = {};
+function pollPad(){
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  for(const gp of pads){
+    if(!gp) continue;
+    const pressed = i => gp.buttons[i] && gp.buttons[i].pressed;
+    const edge = i => { const now = pressed(i), was = padPrev[gp.index + ':' + i]; padPrev[gp.index + ':' + i] = now; return now && !was; };
+    if(state === 'play'){
+      if(edge(0)) switchRing(0);
+      if(edge(1)) jump();
+      if(edge(12)) switchRing(1);
+      if(edge(13)) switchRing(-1);
+      if(edge(9)){ state = 'pause'; showScreen('pause'); }
+    } else if(state === 'menu' && $('menu').classList.contains('on') && edge(0)) startGame();
+    else { edge(0); edge(1); edge(9); edge(12); edge(13); }
   }
+}
+
+// Deneme alanı: meteor yok, istediğin kadar dene
+$('bPractice').onclick = () => {
+  const m = save.mode; save.mode = 'zen'; startGame(); save.mode = m;
+  G.practice = true; G.banner = { text:'DENEME ALANI', sub:'Meteor yok. Çıkmak için ⏸', t:3 };
+};
+addEventListener('keydown', e => {
+  const DIRS = { Space:0, ArrowUp:1, ArrowDown:-1, KeyD:1, KeyA:-1, ArrowRight:1, ArrowLeft:-1 };
+  if(e.code in DIRS){
+    e.preventDefault();
+    if(state === 'play') switchRing(DIRS[e.code]);
+    else if(state === 'menu' && $('menu').classList.contains('on') && e.code === 'Space') startGame();
+  }
+  if(e.code === 'KeyP' && state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); }
 });
 document.addEventListener('visibilitychange', () => {
   if(document.hidden && state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); }
@@ -2289,7 +2359,7 @@ $('bThanks').onclick = () => hideScreen('thanks');
 $('bStats').onclick = () => { hideScreen('ach'); renderStats(); showScreen('statsScr'); };
 $('bStatsBack').onclick = () => { hideScreen('statsScr'); renderAch(); showScreen('ach'); };
 $('bShare').onclick = shareScore;
-$('bSettings').onclick = () => { hideScreen('menu'); refreshToggles(); showScreen('settings'); };
+$('bSettings').onclick = () => { hideScreen('menu'); refreshToggles(); refreshCycles(); showScreen('settings'); };
 $('bDaily').onclick = () => { hideScreen('menu'); renderDaily(); showScreen('daily'); };
 $('bClaim').onclick = claimDaily;
 $('bAch').onclick = () => { hideScreen('menu'); renderAch(); showScreen('ach'); };

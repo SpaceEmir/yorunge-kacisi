@@ -151,13 +151,13 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **Olay duyurusu:** Her olay öncesi büyük yazı
 
 ### 6.7 Kontrol Seçenekleri
-- [ ] **Dokunma bölgesi:** Tüm ekran veya sadece alt yarı
-- [ ] **Kaydırma kontrolü:** Yukarı/aşağı kaydırarak geçiş
-- [ ] **Klavye tuşları:** Boşluk, W/S, yön tuşları
-- [ ] **Gamepad desteği:** Oyun kolu A tuşu
-- [ ] **Sol el modu:** Düğmeler sola alınır
-- [ ] **Hassasiyet:** Geçiş hızı ayarı
-- [ ] **Kontrol öğreticisi:** Ayarlar'da deneme alanı
+- [x] **Dokunma bölgesi:** Tüm ekran veya sadece alt yarı
+- [x] **Kaydırma kontrolü:** Yukarı/aşağı kaydırarak geçiş
+- [x] **Klavye tuşları:** Boşluk, W/S, yön tuşları
+- [x] **Gamepad desteği:** Oyun kolu A tuşu
+- [x] **Sol el modu:** Düğmeler sola alınır
+- [x] **Hassasiyet:** Geçiş hızı ayarı
+- [x] **Kontrol öğreticisi:** Ayarlar'da deneme alanı
 
 ### 6.8 Öğretici
 - [ ] **İlk oyun öğreticisi:** Adım adım "dokun", "kaç", "topla"
