@@ -355,85 +355,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 9. Roket Özelleştirme
 
 ### 9.1 Renk Atölyesi
-- [ ] **Özel renk seçici:** Kendi rengini seç
-- [ ] **İki renk:** Gövde ve kanat ayrı renk
-- [ ] **Hazır paletler:** 12 hazır renk kombinasyonu
-- [ ] **Desenler:** Çizgili, puantiyeli, şimşekli
-- [ ] **Desen rengi:** Desen için ayrı renk
-- [ ] **Kaydet:** 3 özel tasarım yuvası
-- [ ] **Rastgele:** "Şans eseri" düğmesi
+- [x] **Özel renk seçici:** Kendi rengini seç
+- [x] **İki renk:** Gövde ve kanat ayrı renk
+- [x] **Hazır paletler:** 12 hazır renk kombinasyonu
+- [x] **Desenler:** Çizgili, puantiyeli, şimşekli
+- [x] **Desen rengi:** Desen için ayrı renk
+- [x] **Kaydet:** 3 özel tasarım yuvası
+- [x] **Rastgele:** "Şans eseri" düğmesi
 
 ### 9.2 Parçalar
-- [ ] **Burun parçası:** Sivri, yuvarlak, çift
-- [ ] **Kanat parçası:** Küçük, büyük, delta
-- [ ] **Motor parçası:** Tek, çift, üçlü alev
-- [ ] **Parça kilidi:** Altınla açılır
-- [ ] **Parça birleştirme:** Seçilenler birlikte çizilir
-- [ ] **Parça önizleme:** Anında görünür
-- [ ] **Parça başarımı:** Tüm parçaları topla
+- [x] **Burun parçası:** Sivri, yuvarlak, çift
+- [x] **Kanat parçası:** Küçük, büyük, delta
+- [x] **Motor parçası:** Tek, çift, üçlü alev
+- [x] **Parça kilidi:** Altınla açılır
+- [x] **Parça birleştirme:** Seçilenler birlikte çizilir
+- [x] **Parça önizleme:** Anında görünür
+- [x] **Parça başarımı:** Tüm parçaları topla
 
 ### 9.3 Çıkartmalar
-- [ ] **Roket çıkartması:** Yıldız, kalp, alev, numara
-- [ ] **Çıkartma yeri:** Gövdeye yerleşir
-- [ ] **Çıkartma rengi:** Beyaz/siyah/altın
-- [ ] **Numara seçimi:** 0-99 arası numara
-- [ ] **Bayrak çıkartması:** Ülke bayrakları (basit)
-- [ ] **Çıkartma kilidi:** Başarımlarla açılır
-- [ ] **Çıkartma kaldır:** Temiz görünüm
+- [x] **Roket çıkartması:** Yıldız, kalp, alev, numara
+- [x] **Çıkartma yeri:** Gövdeye yerleşir
+- [x] **Çıkartma rengi:** Beyaz/siyah/altın
+- [x] **Numara seçimi:** 0-99 arası numara
+- [x] **Bayrak çıkartması:** Ülke bayrakları (basit)
+- [x] **Çıkartma kilidi:** Başarımlarla açılır
+- [x] **Çıkartma kaldır:** Temiz görünüm
 
 ### 9.4 Motor Alevleri
-- [ ] **Alev rengi:** Turuncu, mavi, yeşil, mor
-- [ ] **Alev boyu:** Hızla birlikte uzar
-- [ ] **Pembe alev:** Premium alev
-- [ ] **Kıvılcımlı alev:** Kıvılcım saçar
-- [ ] **Alev sesi:** Hafif motor uğultusu
-- [ ] **Alev önizleme:** Mağazada
-- [ ] **Alev başarımı:** Hepsini topla
+- [x] **Alev rengi:** Turuncu, mavi, yeşil, mor
+- [x] **Alev boyu:** Hızla birlikte uzar
+- [x] **Pembe alev:** Premium alev
+- [x] **Kıvılcımlı alev:** Kıvılcım saçar
+- [x] **Alev sesi:** Hafif motor uğultusu
+- [x] **Alev önizleme:** Mağazada
+- [x] **Alev başarımı:** Hepsini topla
 
 ### 9.5 Pilotlar
-- [ ] **Pilot seçimi:** Kokpitte görünen pilot
-- [ ] **Kedi pilot:** Sevimli kedi
-- [ ] **Robot pilot:** Küçük robot
-- [ ] **Uzaylı pilot:** Yeşil uzaylı
-- [ ] **Pilot ifadesi:** Yakın kaçışta şaşırır
-- [ ] **Pilot sesi:** Kısa ses efektleri
-- [ ] **Pilot başarımı:** Hepsini topla
+- [x] **Pilot seçimi:** Kokpitte görünen pilot
+- [x] **Kedi pilot:** Sevimli kedi
+- [x] **Robot pilot:** Küçük robot
+- [x] **Uzaylı pilot:** Yeşil uzaylı
+- [x] **Pilot ifadesi:** Yakın kaçışta şaşırır
+- [x] **Pilot sesi:** Kısa ses efektleri
+- [x] **Pilot başarımı:** Hepsini topla
 
 ### 9.6 Patlama Efektleri
-- [ ] **Konfeti patlaması:** Ölünce konfeti
-- [ ] **Yıldız patlaması:** Yıldızlar saçılır
-- [ ] **Piksel patlaması:** Retro kareler
-- [ ] **Kalp patlaması:** Kalpler
-- [ ] **Patlama sesi:** Her birine özel
-- [ ] **Patlama seçimi:** Mağazada
-- [ ] **Patlama önizleme:** Denemek için düğme
+- [x] **Konfeti patlaması:** Ölünce konfeti
+- [x] **Yıldız patlaması:** Yıldızlar saçılır
+- [x] **Piksel patlaması:** Retro kareler
+- [x] **Kalp patlaması:** Kalpler
+- [x] **Patlama sesi:** Her birine özel
+- [x] **Patlama seçimi:** Mağazada
+- [x] **Patlama önizleme:** Denemek için düğme
 
 ### 9.7 Kalkan Görünümleri
-- [ ] **Altıgen kalkan:** Bal peteği deseni
-- [ ] **Ateş kalkanı:** Alevli halka
-- [ ] **Buz kalkanı:** Kristal halka
-- [ ] **Kalp kalkanı:** Kalp şekli
-- [ ] **Kalkan kırılma efekti:** Görünüme göre değişir
-- [ ] **Kalkan seçimi:** Mağazada
-- [ ] **Kalkan önizleme:** Önizlemede görünür
+- [x] **Altıgen kalkan:** Bal peteği deseni
+- [x] **Ateş kalkanı:** Alevli halka
+- [x] **Buz kalkanı:** Kristal halka
+- [x] **Kalp kalkanı:** Kalp şekli
+- [x] **Kalkan kırılma efekti:** Görünüme göre değişir
+- [x] **Kalkan seçimi:** Mağazada
+- [x] **Kalkan önizleme:** Önizlemede görünür
 
 ### 9.8 Koleksiyon Ekranı
-- [ ] **Koleksiyon albümü:** Tüm öğeler tek ekranda
-- [ ] **Tamamlanma yüzdesi:** "%45 tamamlandı"
-- [ ] **Nadirlik:** Sıradan, nadir, efsanevi renkleri
-- [ ] **Yeni etiketi:** Yeni alınan öğede "YENİ"
-- [ ] **Koleksiyon ödülü:** %50 ve %100'de ödül
-- [ ] **Filtre:** Sadece sahip olunanlar
-- [ ] **Kategori sayacı:** Her kategoride x/y
+- [x] **Koleksiyon albümü:** Tüm öğeler tek ekranda
+- [x] **Tamamlanma yüzdesi:** "%45 tamamlandı"
+- [x] **Nadirlik:** Sıradan, nadir, efsanevi renkleri
+- [x] **Yeni etiketi:** Yeni alınan öğede "YENİ"
+- [x] **Koleksiyon ödülü:** %50 ve %100'de ödül
+- [x] **Filtre:** Sadece sahip olunanlar
+- [x] **Kategori sayacı:** Her kategoride x/y
 
 ### 9.9 Şans Kutusu (Altınla)
-- [ ] **Sürpriz kutu:** Altınla rastgele kozmetik
-- [ ] **Olasılık tablosu:** Şanslar açıkça yazılır
-- [ ] **Aynısı çıkarsa:** Altın iadesi
-- [ ] **Kutu açma animasyonu:** Sallanır ve açılır
-- [ ] **Günlük ücretsiz kutu:** Günde bir
-- [ ] **Garanti:** 10 kutuda bir nadir öğe
-- [ ] **Gerçek para yok:** Sadece oyun altınıyla
+- [x] **Sürpriz kutu:** Altınla rastgele kozmetik
+- [x] **Olasılık tablosu:** Şanslar açıkça yazılır
+- [x] **Aynısı çıkarsa:** Altın iadesi
+- [x] **Kutu açma animasyonu:** Sallanır ve açılır
+- [x] **Günlük ücretsiz kutu:** Günde bir
+- [x] **Garanti:** 10 kutuda bir nadir öğe
+- [x] **Gerçek para yok:** Sadece oyun altınıyla
 
 ---
 
