@@ -65,9 +65,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 ## 3. Görsel ve Ses
 
 ### 3.1 Gezegen Temaları
-- [ ] **Gezegen tipleri:** Seviyeye göre halkalı, buzul, lav ve gaz devi gezegenler
-- [ ] **Arka plan geçişi:** Seviye atlayınca uzay rengi yumuşakça değişir
-- [ ] **Uzak manzara:** Arkada yavaşça dönen uzak galaksi ve küçük bir ay
+- [x] **Gezegen tipleri:** Seviyeye göre halkalı, buzul, lav ve gaz devi gezegenler
+- [x] **Arka plan geçişi:** Seviye atlayınca uzay rengi yumuşakça değişir
+- [x] **Uzak manzara:** Arkada yavaşça dönen uzak galaksi ve küçük bir ay
 
 ### 3.2 Efektler
 - [ ] **Hız çizgileri:** Hız arttıkça ekranda akan çizgiler

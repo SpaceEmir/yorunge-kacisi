@@ -860,14 +860,100 @@ function update(dt){
 }
 
 // ---------- ÇİZİM ----------
+// ---------- GEZEGEN TEMALARI ----------
+const PLANETS = [
+  { type:'rocky', hue:210 },
+  { type:'ringed', hue:35 },
+  { type:'ice', hue:190 },
+  { type:'lava', hue:12 },
+  { type:'gas', hue:280 },
+  { type:'rocky', hue:120 },
+];
+const planetOf = lvl => PLANETS[(lvl-1) % PLANETS.length];
+let curHue = 210;   // arka plan rengi yumuşakça hedefe kayar
+
+function drawPlanet(type, hue){
+  const glow = `hsl(${hue},80%,60%)`;
+  // halkanın arka yarısı
+  if(type === 'ringed'){
+    ctx.strokeStyle = `hsla(${hue+10},70%,70%,.55)`; ctx.lineWidth = PR*.12;
+    ctx.beginPath(); ctx.ellipse(CX, CY, PR*1.6, PR*.45, -.35, Math.PI, Math.PI*2); ctx.stroke();
+  }
+  const pg = ctx.createRadialGradient(CX-PR*.35, CY-PR*.35, PR*.1, CX, CY, PR);
+  if(type === 'ice'){ pg.addColorStop(0,'#ffffff'); pg.addColorStop(.5,`hsl(${hue},80%,80%)`); pg.addColorStop(1,`hsl(${hue+20},60%,35%)`); }
+  else if(type === 'lava'){ pg.addColorStop(0,'#5a2a1a'); pg.addColorStop(1,'#1a0805'); }
+  else { pg.addColorStop(0, `hsl(${hue},70%,70%)`); pg.addColorStop(1, `hsl(${(hue+40)%360},60%,25%)`); }
+  ctx.shadowColor = type === 'lava' ? '#ff5a1f' : glow; ctx.shadowBlur = 40;
+  ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(CX,CY,PR,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.save(); ctx.beginPath(); ctx.arc(CX,CY,PR,0,Math.PI*2); ctx.clip();
+  if(type === 'gas'){
+    for(let i=-3;i<=3;i++){
+      ctx.fillStyle = `hsla(${hue + i*12},70%,${55 + (i%2)*12}%,.45)`;
+      const y = CY + i*PR*.28 + Math.sin(T + i)*3;
+      ctx.fillRect(CX-PR, y - PR*.1, PR*2, PR*.17);
+    }
+    ctx.fillStyle = 'rgba(255,120,90,.6)';
+    ctx.beginPath(); ctx.ellipse(CX + Math.cos(T*.4)*PR*.4, CY+PR*.3, PR*.22, PR*.12, 0, 0, Math.PI*2); ctx.fill();
+  } else if(type === 'lava'){
+    ctx.strokeStyle = `rgba(255,${110 + 60*Math.sin(T*3)|0},30,.9)`; ctx.lineWidth = 3;
+    for(let i=0;i<5;i++){
+      const a = T*.2 + i*1.3;
+      ctx.beginPath(); ctx.moveTo(CX+Math.cos(a)*PR*.9, CY+Math.sin(a)*PR*.9);
+      ctx.quadraticCurveTo(CX+Math.cos(a+.6)*PR*.2, CY+Math.sin(a+.9)*PR*.2, CX+Math.cos(a+1.8)*PR*.8, CY+Math.sin(a+1.8)*PR*.8);
+      ctx.stroke();
+    }
+  } else if(type === 'ice'){
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.beginPath(); ctx.ellipse(CX, CY-PR*.85, PR*.7, PR*.3, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(CX, CY+PR*.88, PR*.6, PR*.25, 0, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5;
+    for(let i=0;i<4;i++){ const a = T*.15 + i*1.6; ctx.beginPath(); ctx.moveTo(CX+Math.cos(a)*PR*.3, CY+Math.sin(a)*PR*.3); ctx.lineTo(CX+Math.cos(a+.4)*PR*.9, CY+Math.sin(a+.4)*PR*.9); ctx.stroke(); }
+  } else {
+    ctx.fillStyle = 'rgba(0,0,0,.18)';
+    for(let i=0;i<3;i++){
+      const a = T*.3 + i*2.1;
+      ctx.beginPath(); ctx.arc(CX+Math.cos(a)*PR*.5, CY+Math.sin(a*.7)*PR*.4, PR*(.14+i*.05), 0, Math.PI*2); ctx.fill();
+    }
+  }
+  ctx.restore();
+  // halkanın ön yarısı
+  if(type === 'ringed'){
+    ctx.strokeStyle = `hsla(${hue+10},70%,75%,.8)`; ctx.lineWidth = PR*.12;
+    ctx.beginPath(); ctx.ellipse(CX, CY, PR*1.6, PR*.45, -.35, 0, Math.PI); ctx.stroke();
+  }
+}
+
+function drawScenery(hue){
+  // uzak galaksi
+  const gx = W*.82, gy = H*.16, gr = Math.min(W,H)*.16;
+  ctx.save(); ctx.translate(gx, gy); ctx.rotate(T*.02); ctx.scale(1, .45);
+  const gg = ctx.createRadialGradient(0,0,0,0,0,gr);
+  gg.addColorStop(0, `hsla(${hue+60},90%,85%,.35)`); gg.addColorStop(.3, `hsla(${hue+90},80%,60%,.15)`); gg.addColorStop(1, 'hsla(0,0%,0%,0)');
+  ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0,0,gr,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.25)';
+  for(let i=0;i<40;i++){ const a = i*.5, r = i/40*gr; ctx.fillRect(Math.cos(a)*r, Math.sin(a)*r, 1.4, 1.4); ctx.fillRect(-Math.cos(a)*r, -Math.sin(a)*r, 1.4, 1.4); }
+  ctx.restore();
+  // küçük ay
+  const mx = W*.12 + Math.cos(T*.05)*20, my = H*.86 + Math.sin(T*.05)*10, mr = Math.min(W,H)*.03;
+  const mg = ctx.createRadialGradient(mx-mr*.3, my-mr*.3, 1, mx, my, mr);
+  mg.addColorStop(0, '#cfcfd8'); mg.addColorStop(1, '#4a4a58');
+  ctx.globalAlpha = .55; ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx,my,mr,0,Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
+}
+
 function draw(){
   ctx.save();
-  ctx.fillStyle = '#05060f'; ctx.fillRect(0,0,W,H);
-  if(shake > 0) ctx.translate((Math.random()-.5)*shake, (Math.random()-.5)*shake);
-
   const playing = G && state !== 'menu';
   const level = G ? G.level : 1;
-  const hue = (210 + (level-1)*55) % 360;
+  const pl = planetOf(level);
+  // arka plan rengini yumuşakça hedefe kaydır
+  let dh = ((pl.hue - curHue + 540) % 360) - 180;
+  curHue = (curHue + dh*0.03 + 360) % 360;
+  const hue = curHue;
+  ctx.fillStyle = `hsl(${hue},45%,4%)`; ctx.fillRect(0,0,W,H);
+  if(shake > 0) ctx.translate((Math.random()-.5)*shake, (Math.random()-.5)*shake);
+
+  drawScenery(hue);
 
   // dönen yıldızlar
   const rot = playing ? angOf(G.theta)*0.12 : T*0.03;
@@ -896,19 +982,7 @@ function draw(){
   ctx.setLineDash([]);
 
   // gezegen
-  const pg = ctx.createRadialGradient(CX-PR*.35, CY-PR*.35, PR*.1, CX, CY, PR);
-  pg.addColorStop(0, `hsl(${hue},70%,70%)`);
-  pg.addColorStop(1, `hsl(${(hue+40)%360},60%,25%)`);
-  ctx.shadowColor = `hsl(${hue},80%,60%)`; ctx.shadowBlur = 40;
-  ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(CX,CY,PR,0,Math.PI*2); ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.save(); ctx.beginPath(); ctx.arc(CX,CY,PR,0,Math.PI*2); ctx.clip();
-  ctx.fillStyle = 'rgba(0,0,0,.18)';
-  for(let i=0;i<3;i++){
-    const a = T*.3 + i*2.1;
-    ctx.beginPath(); ctx.arc(CX+Math.cos(a)*PR*.5, CY+Math.sin(a*.7)*PR*.4, PR*(.14+i*.05), 0, Math.PI*2); ctx.fill();
-  }
-  ctx.restore();
+  drawPlanet(pl.type, pl.hue);
 
   // güneş patlaması
   if(playing && G.flare){
