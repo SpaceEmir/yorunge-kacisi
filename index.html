@@ -29,6 +29,11 @@ h2{font-size:28px}
 #hud.on{display:block}
 #hudCoins{position:absolute;left:16px;top:16px;font-weight:700;font-size:20px}
 #hudScore{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:44px;font-weight:800;transition:transform .1s}
+#pauseBtn{position:fixed;top:12px;right:62px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;z-index:5;display:none}
+#pauseBtn.on{display:block}
+.modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mode{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.mode.sel{border-color:#7cf;background:rgba(119,204,255,.18)}
 #mute{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;z-index:5}
 #shopList{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:360px}
 .item{background:rgba(255,255,255,.07);border:2px solid transparent;border-radius:14px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-family:inherit;font-size:15px}
@@ -44,6 +49,7 @@ h2{font-size:28px}
 <canvas id="c"></canvas>
 
 <div id="hud"><div id="hudCoins">🪙 0</div><div id="hudScore">0</div></div>
+<button id="pauseBtn" aria-label="Duraklat">⏸</button>
 <button id="mute" aria-label="Ses">🔊</button>
 
 <!-- ANA MENÜ -->
@@ -53,6 +59,8 @@ h2{font-size:28px}
   <p class="sub">Dokunarak iç ve dış yörünge arasında geç, meteorlardan kaç, altınları topla!</p>
   <p class="tip">💡 Meteordan <b>son anda</b> kaçarsan KOMBO yaparsın ve puanın katlanır!</p>
   <div class="legend"><span>🛡️ Kalkan</span><span>🧲 Mıknatıs</span><span>⏳ Yavaş</span><span>💰 2x</span><span>👻 Hayalet</span><span>🔹 Mini</span></div>
+  <div class="modes" id="modes"></div>
+  <p class="tip" id="modeDesc"></p>
   <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span></div>
   <button class="btn" id="bPlay">▶ OYNA</button>
   <button class="btn ghost" id="bShop">🚀 Roketler</button>
@@ -68,7 +76,7 @@ h2{font-size:28px}
 
 <!-- OYUN BİTTİ -->
 <div class="screen" id="over">
-  <div class="tag">Puan</div>
+  <div class="tag" id="oMode">Puan</div>
   <div class="big" id="oScore">0</div>
   <div id="oNew" style="color:#ffd34d;font-weight:800;display:none">✨ YENİ REKOR! ✨</div>
   <div class="stats"><span>🏆 <b id="oBest">0</b></span><span>🪙 +<b id="oCoins">0</b></span></div>
@@ -83,6 +91,7 @@ h2{font-size:28px}
 <div class="screen" id="pause">
   <h2>Duraklatıldı</h2>
   <button class="btn" id="bResume">▶ Devam</button>
+  <button class="btn ghost" id="bEnd">🏁 Oyunu bitir</button>
 </div>
 
 <!-- REKLAM (deneme) -->
@@ -124,7 +133,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, recent:[] };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, recent:[], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -140,6 +149,26 @@ const SKINS = [
 function skinColor(id){
   const s = SKINS.find(k=>k.id===id) || SKINS[0];
   return s.color === 'rainbow' ? `hsl(${(T*140)%360},100%,65%)` : s.color;
+}
+
+// ---------- OYUN MODLARI ----------
+const MODES = {
+  normal: { icon:'🚀', name:'Normal', desc:'Klasik oyun. Ne kadar uzağa gidebilirsin?' },
+  daily:  { icon:'📅', name:'Günlük', desc:'Bugün herkes aynı meteorlarla oynuyor. Günlük rekorunu kır!' },
+  zen:    { icon:'🧘', name:'Zen',    desc:'Ölüm yok! Çarpınca sadece kombon sıfırlanır. Rahatla.' },
+  turbo:  { icon:'⚡', name:'Turbo',  desc:'Çok daha hızlı başlar, ama altınlar 2 kat sayılır!' },
+};
+function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function hashStr(t){ let h = 2166136261; for(const c of t){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function modeBest(m){
+  if(m === 'normal') return save.best;
+  if(m === 'daily') return save.daily.day === todayStr() ? save.daily.best : 0;
+  return save.bests[m] || 0;
+}
+function setModeBest(m, v){
+  if(m === 'normal') save.best = v;
+  else if(m === 'daily') save.daily = { day: todayStr(), best: v };
+  else save.bests[m] = v;
 }
 
 // ---------- GÜÇLENDİRMELER ----------
@@ -208,7 +237,18 @@ function showScreen(id){ $(id).classList.add('on'); }
 function hideScreen(id){ $(id).classList.remove('on'); }
 function hideAll(){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); }
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.opacity=1; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.opacity=0,1600); }
-function refreshMenu(){ $('mBest').textContent = save.best; $('mCoins').textContent = save.coins; }
+function refreshMenu(){
+  $('mBest').textContent = modeBest(save.mode); $('mCoins').textContent = save.coins;
+  const box = $('modes'); box.innerHTML = '';
+  for(const k in MODES){
+    const b = document.createElement('button');
+    b.className = 'mode' + (save.mode === k ? ' sel' : '');
+    b.textContent = MODES[k].icon + ' ' + MODES[k].name;
+    b.onclick = () => { save.mode = k; persist(); refreshMenu(); beep(700,.05,'sine',.06); };
+    box.appendChild(b);
+  }
+  $('modeDesc').textContent = MODES[save.mode].desc;
+}
 
 // ---------- OYUN DURUMU ----------
 let state = 'menu';            // menu | play | dying | over | pause
@@ -234,8 +274,11 @@ const angOf = th => G.flipAng + G.dir*(th - G.flipTh);
 const mult  = () => 1 + Math.min(G.streak, 4);
 
 function startGame(){
-  newGame(); hideAll(); floaters = [];
-  $('hud').classList.add('on');
+  const mode = save.mode;
+  rand  = mode === 'daily' ? seededRand(hashStr('yorunge-' + todayStr())) : Math.random;
+  rand2 = mode === 'daily' ? seededRand(hashStr('gunes-' + todayStr())) : Math.random;
+  newGame(); G.mode = mode; hideAll(); floaters = [];
+  $('hud').classList.add('on'); $('pauseBtn').classList.add('on');
   state = 'play';
   updateHud();
   beep(520,.12,'triangle',.1,780);
@@ -264,7 +307,7 @@ function addPower(th, ring){
 }
 function rockShape(){ const a=[]; for(let i=0;i<9;i++) a.push(.75+Math.random()*.35); return a; }
 // Oyunun rastgeleliği (günlük modda her gün aynı sıra için tohumlanır)
-let rand = Math.random;
+let rand = Math.random, rand2 = Math.random;   // rand2: güneş patlamaları için ayrı sıra
 function seededRand(seed){
   return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -361,7 +404,7 @@ function floatText(x, y, text, color='#fff', size=20){
 
 // ---------- GÜNEŞ PATLAMASI ----------
 function startFlare(){
-  const ring = rnd(), safe = 1 - ring;
+  const ring = rand2() < .5 ? 0 : 1, safe = 1 - ring;
   G.flare = { ring, safe, phase:'warn', t:1.4, endTh:0 };
   clearSafeRing();
   floatText(CX, CY - R2 - 20, '⚠️ GÜNEŞ PATLAMASI!', '#ff7a3d', 20);
@@ -390,7 +433,7 @@ function updateFlare(dt){
   if(f.phase === 'warn' && f.t <= 0){ f.phase = 'on'; f.t = 0.7; shake = 6; beep(120,.6,'sawtooth',.1,60); }
   else if(f.phase === 'on'){
     if(Math.abs(G.rf - f.ring) < 0.4 && G.inv <= 0){ const p = playerPos(); if(hurt(p.x, p.y, null)) return; }
-    if(f.t <= 0){ G.flare = null; G.flareCD = 7 + rand()*5; }
+    if(f.t <= 0){ G.flare = null; G.flareCD = 7 + rand2()*5; }
   }
 }
 
@@ -403,6 +446,13 @@ function hurt(x, y, o){
     burst(p.x, p.y, '#5ad1ff', 25, 220);
     floatText(p.x, p.y - 26, 'KALKAN KIRILDI!', '#5ad1ff', 18);
     beep(300,.3,'square',.1,120);
+    return false;
+  }
+  if(G.mode === 'zen'){
+    G.streak = 0; G.comboT = 0; G.inv = 1; shake = 8;
+    if(o){ o.dead = true; burst(x, y, '#8a7f78', 20, 200); }
+    floatText(p.x, p.y - 26, 'Ops! 🧘', '#c8f', 18);
+    beep(260,.2,'sine',.08,180);
     return false;
   }
   die(); return true;
@@ -442,18 +492,20 @@ function die(){
 function showOver(){
   state = 'over';
   if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); }
-  if(G.isNew === undefined) G.isNew = G.score > save.best;
-  if(G.score > save.best) save.best = G.score;
+  const best = modeBest(G.mode);
+  if(G.isNew === undefined) G.isNew = G.score > best;
+  if(G.score > best) setModeBest(G.mode, G.score);
+  $('oMode').textContent = MODES[G.mode].icon + ' ' + MODES[G.mode].name + ' · Puan';
   persist();
   $('oScore').textContent = G.score;
-  $('oBest').textContent = save.best;
+  $('oBest').textContent = modeBest(G.mode);
   $('oCoins').textContent = G.coins;
   $('oLevel').textContent = G.level;
   $('oNear').textContent = G.nears;
   $('oNew').style.display = G.isNew && G.score>0 ? 'block' : 'none';
-  $('bContinue').hidden = G.continued;
+  $('bContinue').hidden = G.continued || G.mode === 'zen';
   $('bDouble').hidden = G.doubled || G.coins === 0;
-  $('hud').classList.remove('on');
+  $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on');
   showScreen('over');
 }
 
@@ -516,7 +568,7 @@ function update(dt){
 
   if(state === 'play'){
     const ease = G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
-    const target = (1.7 + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1);
+    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (G.ring - G.rf) * Math.min(1, dt*14);
@@ -553,9 +605,9 @@ function update(dt){
       if(Math.abs(d) < 0.9){
         const op = objPos(o), dist = Math.hypot(op.x-p.x, op.y-p.y);
         if(o.type === 'coin' && (dist < coinR()+pr || o.pull >= 1)){
-          const v = G.dbl > 0 ? 2 : 1;
+          const v = (G.dbl > 0 ? 2 : 1) * (G.mode === 'turbo' ? 2 : 1);
           o.dead = true; G.coins += v; save.coins += v; updateHud();
-          if(v > 1) floatText(op.x, op.y - 14, '+2', '#ffd34d', 14);
+          if(v > 1) floatText(op.x, op.y - 14, '+' + v, '#ffd34d', 14);
           G.chain++;
           if(G.chain % 10 === 0){
             G.coins += 5; save.coins += 5; updateHud();
@@ -870,20 +922,22 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------- BUTONLAR ----------
 $('bPlay').onclick = startGame;
+$('pauseBtn').onclick = (e) => { e.stopPropagation(); if(state === 'play'){ state = 'pause'; showScreen('pause'); } };
+$('bEnd').onclick = () => { hideScreen('pause'); G.continued = true; showOver(); };
 $('bResume').onclick = () => { hideScreen('pause'); last = performance.now(); state = 'play'; };
 $('bAgain').onclick = () => {
   runsSinceAd++;
   if(runsSinceAd >= 3){ runsSinceAd = 0; hideAll(); Ads.showInterstitial(startGame); }
   else startGame();
 };
-$('bMenu').onclick = () => { hideAll(); $('hud').classList.remove('on'); state = 'menu'; G = null; refreshMenu(); showScreen('menu'); };
+$('bMenu').onclick = () => { hideAll(); $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on'); state = 'menu'; G = null; refreshMenu(); showScreen('menu'); };
 $('bContinue').onclick = () => {
   hideScreen('over');
   Ads.showRewarded(() => {
     G.continued = true; G.isNew = undefined;
     G.objs = G.objs.filter(o => !(o.type==='rock' && o.th < G.theta + 1.6));
     G.inv = 1.5; G.trail = [];
-    $('hud').classList.add('on');
+    $('hud').classList.add('on'); $('pauseBtn').classList.add('on');
     state = 'play'; last = performance.now();
   });
 };

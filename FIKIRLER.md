@@ -27,9 +27,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Desen tablosu:** Her seviyede hangi meteor desenlerinin ne sıklıkta çıkacağı dengeli bir tablodan seçilir
 
 ### 1.5 Oyun Modları
-- [ ] **Günlük meydan okuma:** Her gün herkes için aynı meteor dizilimi, ayrı günlük rekor
-- [ ] **Zen modu:** Ölüm yok; çarpınca sadece kombon sıfırlanır, rahatlatıcı oyun
-- [ ] **Turbo mod:** Hızlı başlar, ama altınlar 2 kat sayılır
+- [x] **Günlük meydan okuma:** Her gün herkes için aynı meteor dizilimi, ayrı günlük rekor
+- [x] **Zen modu:** Ölüm yok; çarpınca sadece kombon sıfırlanır, rahatlatıcı oyun
+- [x] **Turbo mod:** Hızlı başlar, ama altınlar 2 kat sayılır
 
 ---
 
