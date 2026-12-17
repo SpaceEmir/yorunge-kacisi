@@ -852,8 +852,8 @@ const CONFIG = {
 };
 const LOAD_T0 = performance.now();
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const VERSION = '2.1.1';
-const NEWS = ['☄️ Meteora çarpınca ölürsün, ilk hâli gibi (Son şans kaldırıldı)','🚀 Normal mod ilk hâli gibi: sadece meteorlardan kaç!','🌌 Yeni Macera modu: bütün engeller ve boss\'lar burada','💳 Gerçek parayla elmas paketleri (yakında)','💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
+const VERSION = '2.1.2';
+const NEWS = ['🧘 Zen modunda artık 3 can var: meteora çarpınca can gider','☄️ Meteora çarpınca ölürsün, ilk hâli gibi (Son şans kaldırıldı)','🚀 Normal mod ilk hâli gibi: sadece meteorlardan kaç!','🌌 Yeni Macera modu: bütün engeller ve boss\'lar burada','💳 Gerçek parayla elmas paketleri (yakında)','💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
 window.addEventListener('error', e => { if(String(e.message).includes('ResizeObserver')) return; const b = document.getElementById('errBox'); if(b && state === 'play') b.style.display = 'flex'; console.error(e.message); });
 const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, inviteUsed:false, invitesSent:0, ideas:[], funnel:{}, buys:{}, returnMis:null, v:2, adStats:null, extraMis:'', boxAdDay:'', nextShield:0, offers:{}, firstPlay:0, supporter:false, playDates:[], wish:[], wishNotified:[], deaths:{}, sessionChest:0, goal3:{ d:'', n:0, done:false }, freezeWeek:-1, bdayYear:0, gemSpent:[], cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 const DEFAULTS = JSON.parse(JSON.stringify(save));
@@ -944,7 +944,7 @@ const MODES = {
   normal: { icon:'🚀', name:'Normal', desc:'İlk hâli gibi: sadece meteorlardan kaç, altın topla. Ne kadar uzağa gidebilirsin?' },
   adventure: { icon:'🌌', name:'Macera', desc:'Her şey bir arada: çitler, lazerler, kara delikler, boss savaşları, güneş patlamaları ve 3. yörünge!' },
   daily:  { icon:'📅', name:'Günlük', desc:'Bugün herkes aynı meteorlarla oynuyor. Günlük rekorunu kır!' },
-  zen:    { icon:'🧘', name:'Zen',    desc:'Ölüm yok! Çarpınca sadece kombon sıfırlanır. Rahatla.' },
+  zen:    { icon:'🧘', name:'Zen',    desc:'Sakin müzik, 3 can. Meteora çarpınca can gider, canlar bitince oyun biter.' },
   turbo:  { icon:'⚡', name:'Turbo',  desc:'Çok daha hızlı başlar, ama altınlar 2 kat sayılır!' },
   rhythm: { icon:'🥁', name:'Ritim', desc:'Meteorlar müziğin vuruşunda gelir. Vuruşta yörünge değiştirirsen RİTİM bonusu!' },
   duel:   { icon:'👥', name:'Düello', desc:'Aynı ekranda 2 kişi! Sol yarı 1. oyuncu, sağ yarı 2. oyuncu (klavye: A ve L). 3 turdan 2\'sini alan kazanır.' },
@@ -1666,6 +1666,7 @@ function startGame(){
   G.misStart = Object.fromEntries(save.missions.map(m => [m.type, m.prog]));
   if(PLAY_CTX){ if(PLAY_CTX.card) G.card = PLAY_CTX.card; if(PLAY_CTX.tourney) G.tourney = true; if(PLAY_CTX.camp){ G.camp = PLAY_CTX.camp; G.mode = 'camp'; } PLAY_CTX = null; }
   if(G.camp) campSetup();
+  if(G.mode === 'zen') G.lives = 3;   // Zen: 3 can, çarpınca can gider
   if(wk('shield') && !G.camp) G.shield = true;
   if(save.nextShield > 0 && !G.camp && G.mode !== 'duel'){ save.nextShield--; G.shield = true; G.banner = { text:'🛡️ Kalkanla başladın!', sub:'', t:1.5 }; }
   if(save.assist && !G.camp){ G.shield = true; G.extraShield = 1; G.assisted = true; }
@@ -2031,8 +2032,8 @@ function hurt(x, y, o){
   G.deathCause = !o ? (G.flare && G.flare.phase === 'on' ? 'Güneş patlamasına yakalandın' : G.boss ? 'Boss saldırısına yakalandın' : 'Bir tuzağa takıldın')
     : o.wander ? 'Gezgin meteora çarptın' : o.sat ? 'Uyduya çarptın' : o.mine ? 'Mayına çarptın' : o.pierce ? 'Kalkan delici meteora çarptın' : o.twin ? 'İkiz meteora çarptın' : o.junk ? 'Uzay çöpüne çarptın' : o.wall ? 'Duvara çarptın' : 'Meteora çarptın';
   if(G.camp) G.campHits++;
-  if(G.camp && G.lives > 1 && !(G.shield && !(o && o.pierce))){
-    G.lives--; G.inv = 1.2; shake = 10; if(o){ o.dead = true; shatter(x, y, o); }
+  if((G.camp || G.mode === 'zen') && G.lives > 1 && !(G.shield && !(o && o.pierce))){
+    G.lives--; G.inv = 1.2; shake = 10; G.streak = 0; G.comboT = 0; if(o){ o.dead = true; shatter(x, y, o); }
     floatText(p.x, p.y - 26, `❤️ ${G.lives} can kaldı`, '#ff5a7a', 18); beep(300,.25,'square',.1,150); return false;
   }
   if(G.shield && !(o && o.pierce)){
@@ -2044,7 +2045,7 @@ function hurt(x, y, o){
     beep(300,.3,'square',.1,120);
     return false;
   }
-  if(G.mode === 'zen' || G.tut){
+  if(G.tut){
     G.streak = 0; G.comboT = 0; G.inv = 1; shake = 8;
     if(o){ o.dead = true; shatter(x, y, o); }
     floatText(p.x, p.y - 26, 'Ops! 🧘', '#c8f', 18);
@@ -4263,6 +4264,7 @@ function drawHudInner(){
     ctx.fillText(`${E.name.split('!')[0]} · ${Math.ceil(G.ev.t)} sn`, CX, H - 82);
   }
   if(G.boss) drawBossHud();
+  if(G.mode === 'zen' && G.lives){ ctx.font = '16px system-ui'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('❤️'.repeat(G.lives) + '🖤'.repeat(Math.max(0, 3 - G.lives)), 16, 100); ctx.textAlign = 'center'; }
   if(G.camp){ const L = G.camp, v = Math.min(L.val, Math.max(campValue(), G.campProg || 0));
     ctx.font = '800 14px system-ui, sans-serif'; ctx.fillStyle = '#c8f'; ctx.textAlign = 'center';
     ctx.fillText(`${GOALS[L.kind].icon} ${GOALS[L.kind].text(L.val)} · ${v}/${L.val}${G.lives > 1 ? '  ' + '❤️'.repeat(G.lives) : ''}`, CX, H - 100);

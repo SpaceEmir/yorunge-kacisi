@@ -60,7 +60,7 @@ window.runAllTests = async function(){
   try{
     save.autoQ = false; save.lastChanceDay = todayStr();
     // dokunmadan oynayınca meteora çarpıp ölmeli (çarpışma çalışıyor mu?)
-    { const r = []; for(const m of ['normal','adventure','turbo']){ save.mode = m; startGame(); G.shield = false; let i = 0; while(state === 'play' && i < 60*20){ update(1/60); i++; } r.push(m + ':' + (state === 'play' ? 'ÖLMEDİ' : (i/60).toFixed(1) + 'sn')); while(state === 'dying') update(1/60); }
+    { const r = []; for(const m of ['normal','adventure','turbo','zen']){ save.mode = m; startGame(); G.shield = false; let i = 0; while(state === 'play' && i < 60*40){ update(1/60); i++; } r.push(m + ':' + (state === 'play' ? 'ÖLMEDİ' : (i/60).toFixed(1) + 'sn')); while(state === 'dying') update(1/60); }
       row('Meteora çarpınca ölüm', !r.some(x => x.includes('ÖLMEDİ')), r.join(' · ')); }
     const sm = JSON.parse(smoke()); const bad = Object.entries(sm).filter(([k,v]) => v !== 'ok');
     row('Menü düğmeleri', !bad.length, bad.length ? bad.map(x => x.join(':')).join(', ') : Object.keys(sm).length + ' düğme');

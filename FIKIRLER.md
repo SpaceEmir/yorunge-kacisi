@@ -1320,7 +1320,7 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 
 ### 1.5 Oyun Modları
 - [x] **Günlük meydan okuma:** Her gün herkes için aynı meteor dizilimi, ayrı günlük rekor
-- [x] **Zen modu:** Ölüm yok; çarpınca sadece kombon sıfırlanır, rahatlatıcı oyun
+- [x] **Zen modu:** ~~Ölüm yok~~ → 3 can (Emir'in isteğiyle, 2.1.2): çarpınca can gider, canlar bitince oyun biter
 - [x] **Turbo mod:** Hızlı başlar, ama altınlar 2 kat sayılır
 
 ---

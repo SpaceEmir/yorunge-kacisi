@@ -1,5 +1,8 @@
 # Değişiklik Günlüğü
 
+## 2.1.2
+- 🧘 Zen modunda artık ölüm var: 3 can. Meteora çarpınca can gider, canlar bitince oyun biter (dokunmadan bırakınca sonsuza kadar dönmez)
+
 ## 2.1.1
 - 🐞 Önemli düzeltme: 2.0'da meteora çarpınca ölünmüyordu (tanımsız bir değişken çarpışmayı kapatıyordu). Artık meteora, çite, lazere ve boss saldırısına çarpınca ölünür
 - ⚖️ Uzun kombolarda altın değeri en fazla +3 ile sınırlandı
