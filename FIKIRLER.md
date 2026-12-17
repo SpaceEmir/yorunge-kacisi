@@ -46,9 +46,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Başarımlar ekranı:** Açılan ve kilitli rozetlerin listesi
 
 ### 2.3 Günlük Ödül
-- [ ] **Günlük giriş ödülü:** Her gün ilk girişte altın
-- [ ] **Seri:** Art arda gelinen her gün ödül büyür (7 güne kadar)
-- [ ] **Takvim görünümü:** 7 günlük ödül takvimi, bugünkü gün parlar
+- [x] **Günlük giriş ödülü:** Her gün ilk girişte altın
+- [x] **Seri:** Art arda gelinen her gün ödül büyür (7 güne kadar)
+- [x] **Takvim görünümü:** 7 günlük ödül takvimi, bugünkü gün parlar
 
 ### 2.4 Yükseltmeler
 - [ ] **Mıknatıs süresi:** Altınla yükseltilir, her seviye +1 saniye
