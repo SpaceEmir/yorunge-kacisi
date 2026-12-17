@@ -143,6 +143,8 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
 <!-- ANA MENÜ -->
 <div class="screen on" id="menu">
   <div class="tag">Uzay Macerası <span id="vipBadge"></span></div>
+  <div id="xpLine" style="font-size:13px;font-weight:700;opacity:.9"></div>
+  <div class="bar" style="width:200px;margin-top:-8px"><i id="xpBar" style="width:0%;background:#7cf"></i></div>
   <h1>Yörünge<br>Kaçışı</h1>
   <p class="sub">Dokunarak iç ve dış yörünge arasında geç, meteorlardan kaç, altınları topla!</p>
   <p class="tip" id="challenge" style="display:none;color:#ffd34d;opacity:1;font-weight:700;font-size:15px"></p>
@@ -161,6 +163,8 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
     <button class="ibtn" id="bMissions">🎯<small>Görevler</small></button>
     <button class="ibtn" id="bDaily">📅<small>Ödül</small><span class="dot" id="dotD">!</span></button>
     <button class="ibtn" id="bAch">🏅<small>Başarım</small><span class="dot" id="dotA"></span></button>
+    <button class="ibtn" id="bProfile">🧑‍🚀<small>Profil</small></button>
+    <button class="ibtn" id="bBoard">📋<small>Sıralama</small></button>
     <button class="ibtn" id="bWork">🛠️<small>Atölye</small><span class="dot" id="dotW">!</span></button>
     <button class="ibtn" id="bEvents">🎪<small>Etkinlik</small><span class="dot" id="dotE">!</span></button>
     <button class="ibtn" id="bSettings">⚙️<small>Ayarlar</small></button>
@@ -339,6 +343,41 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
   <button class="btn ghost" id="bBoxBack">← Atölye</button>
 </div>
 
+<!-- PROFİL -->
+<div class="screen" id="profile" style="justify-content:flex-start;overflow-y:auto;padding-top:56px">
+  <h2>🧑‍🚀 Profil</h2>
+  <div class="evbox" id="profCard"></div>
+  <div class="tag">Adın (takma ad)</div>
+  <input id="nameIn" maxlength="16" style="border-radius:10px;border:0;padding:8px 12px;font-size:16px;width:220px;text-align:center">
+  <div class="tag">Avatar</div><div class="colrow" id="avRow"></div>
+  <div class="tag">Ülke</div><div class="colrow" id="ctRow"></div>
+  <div class="evbox" id="clubBox"></div>
+  <p class="tip">🔒 Gizlilik: Bütün bilgilerin sadece bu cihazda saklanır. Gerçek adını yazmana gerek yok.</p>
+  <button class="btn ghost" data-back="profile">← Geri</button>
+</div>
+
+<!-- SIRALAMA -->
+<div class="screen" id="board" style="justify-content:flex-start;overflow-y:auto;padding-top:56px">
+  <h2>📋 Sıralama</h2>
+  <div class="modes" id="boardTabs"></div>
+  <div class="evbox" id="boardBox"></div>
+  <div class="modes"><button class="mode" id="bGhostT"></button><button class="mode" id="bBoardClear">🗑️ Temizle</button></div>
+  <button class="btn ghost" data-back="board">← Geri</button>
+</div>
+
+<!-- PAYLAŞIM -->
+<div class="screen" id="shareScr" style="justify-content:flex-start;overflow-y:auto;padding-top:56px">
+  <h2>📤 Paylaş</h2>
+  <canvas id="qrCv" width="200" height="200" style="width:140px;height:140px;position:static;background:#fff;border-radius:10px"></canvas>
+  <p class="tip">Bu QR kodu okutan oyunu açar</p>
+  <button class="btn ghost" id="bShAch">🏅 Başarım kartını paylaş</button>
+  <button class="btn ghost" id="bShRocket">🚀 Roketimi paylaş</button>
+  <button class="btn ghost" id="bShDaily">📅 Günlük sonucu paylaş</button>
+  <button class="btn ghost" id="bShInvite">💌 Arkadaşını davet et</button>
+  <p class="tip" id="shReward"></p>
+  <button class="btn" id="bShBack">← Geri</button>
+</div>
+
 <!-- MAĞAZA -->
 <div class="screen" id="shop">
   <h2>🛒 Mağaza</h2>
@@ -387,12 +426,17 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
   <div class="tag" id="oMode">Puan</div>
   <div class="big" id="oScore">0</div>
   <div id="oNew" style="color:#ffd34d;font-weight:800;display:none">✨ YENİ REKOR! ✨</div>
+  <div id="oNote" style="display:none"><input id="noteIn" maxlength="40" placeholder="Rekoruna bir not yaz…" style="border-radius:10px;border:0;padding:6px 10px;width:220px"></div>
+  <div id="oMsg" class="tip" style="opacity:.9"></div>
+  <div id="oChal" class="evbox" style="display:none;text-align:center"></div>
+  <div id="oXp" class="tip" style="opacity:.9"></div>
   <div class="stats"><span>🏆 <b id="oBest">0</b></span><span>🪙 +<b id="oCoins">0</b></span></div>
   <div class="stats" style="font-size:14px;opacity:.8"><span>🌍 Seviye <b id="oLevel">1</b></span><span>⚡ Yakın kaçış <b id="oNear">0</b></span><span>🔥 En iyi kombo <b id="oCombo">x1</b></span></div>
   <button class="btn green" id="bContinue">🎬 Reklam izle, devam et</button>
   <button class="btn gold" id="bDouble">🎬 Altınları 2 katına çıkar</button>
   <button class="btn" id="bAgain">↻ Tekrar Oyna</button>
   <button class="btn ghost" id="bShare">📤 Skorunu paylaş</button>
+  <button class="btn ghost" id="bShareMore" style="padding:8px 14px;font-size:14px">📤 Diğer paylaşımlar</button>
   <button class="btn ghost" id="bMenu">Ana Menü</button>
 </div>
 
@@ -492,7 +536,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -566,6 +610,8 @@ const MODES = {
   daily:  { icon:'📅', name:'Günlük', desc:'Bugün herkes aynı meteorlarla oynuyor. Günlük rekorunu kır!' },
   zen:    { icon:'🧘', name:'Zen',    desc:'Ölüm yok! Çarpınca sadece kombon sıfırlanır. Rahatla.' },
   turbo:  { icon:'⚡', name:'Turbo',  desc:'Çok daha hızlı başlar, ama altınlar 2 kat sayılır!' },
+  duel:   { icon:'👥', name:'Düello', desc:'Aynı ekranda 2 kişi! Sol yarı 1. oyuncu, sağ yarı 2. oyuncu (klavye: A ve L). 3 turdan 2\'sini alan kazanır.' },
+  camp:   { icon:'🗺️', name:'Kampanya', desc:'', hidden:true },
 };
 function todayStr(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
 function hashStr(t){ let h = 2166136261; for(const c of t){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -659,6 +705,8 @@ const ACHS = [
   { id:'parts',  icon:'🔩', name:'Mühendis',       desc:'Bütün burun, kanat ve motor parçalarını topla', ok:s => (s.allParts||0) >= 1 },
   { id:'flames', icon:'🔥', name:'Alev Ustası',    desc:'Bütün alev renklerini topla',  ok:s => (s.allFlames||0) >= 1 },
   { id:'pilots', icon:'👨‍🚀', name:'Pilot Okulu',    desc:'Bütün pilotları topla',        ok:s => (s.allPilots||0) >= 1 },
+  { id:'duel1',  icon:'⚔️', name:'İlk Düello',      desc:'2 kişilik düello maçını bitir',    ok:s => (s.duels||0) >= 1 },
+  { id:'friend5',icon:'🤝', name:'Arkadaş Avcısı',  desc:'5 arkadaş meydan okumasını kazan', ok:s => (s.chWins||0) >= 5 },
   { id:'modes',  icon:'🧭', name:'Kaşif',           desc:'Her modu en az bir kez oyna',  ok:s => s.mode_normal && s.mode_daily && s.mode_zen && s.mode_turbo },
 ];
 function checkAch(){
@@ -681,6 +729,7 @@ function renderAch(){
 }
 
 // ---------- İSTATİSTİK EKRANI ----------
+function renderStatsChart(){ const c = $('chartCv'); if(c) drawChart(c); }
 function renderStats(){
   const st = save.stats, t = st.time || 0;
   const rows = [
@@ -698,7 +747,8 @@ function renderStats(){
     ['🗺️', 'Kampanya', `${Object.keys(save.camp.stars).length} bölüm · ${campStars()} ⭐ · ${Object.values(save.camp.stars).filter(v => v === 3).length} kusursuz`],
     ['🏅', 'Başarımlar', `${save.ach.length} / ${ACHS.length}`],
   ];
-  $('statList').innerHTML = rows.map(r => `<div class="card"><div class="ic">${r[0]}</div><div class="tx"><b>${r[1]}</b></div><b>${r[2]}</b></div>`).join('');
+  const rs = save.recentScores || []; rows.push(['📈', 'Ortalama skor (son 20)', rs.length ? Math.round(rs.reduce((a,b)=>a+b,0)/rs.length) : '-']);
+  $('statList').innerHTML = '<canvas id="chartCv" width="320" height="120" style="width:100%;height:120px;position:static;background:rgba(255,255,255,.05);border-radius:12px"></canvas>' + rows.map(r => `<div class="card"><div class="ic">${r[0]}</div><div class="tx"><b>${r[1]}</b></div><b>${r[2]}</b></div>`).join('');
 }
 
 // ---------- GÜNLÜK ÖDÜL ----------
@@ -1049,7 +1099,7 @@ function scoreCard(){
   return c;
 }
 async function shareScore(){
-  const link = `${GAME_URL}?hedef=${G.score}`;
+  const link = challengeLink();
   const text = `Yörünge Kaçışı'nda ${G.score} puan yaptım! 🚀 Beni geçebilir misin?`;
   try{
     const blob = await new Promise(r => scoreCard().toBlob(r, 'image/png'));
@@ -1104,6 +1154,7 @@ function refreshMenu(){
   $('eventBanner').textContent = (SEASON.holiday ? SEASON.holiday + ' · ' : '') + `🎪 ${w.name}: ${w.desc}`;
   $('dotW').classList.toggle('on', newItemCount() > 0 || save.boxDay !== todayStr());
   $('dotE').classList.toggle('on', save.card.day !== todayStr() || !save.card.stars);
+  { const xl = xpLevel(); $('xpLine').textContent = `${save.avatar} ${(save.name || 'Pilot')} · ⭐ Sv.${xl.l} ${titleOf(xl.l)}`; $('xpBar').style.width = (xl.x/xl.need*100) + '%'; }
   $('vipBadge').textContent = save.vip ? ' · 👑 VIP' : save.noAds ? ' · 🚫📺' : '';
   $('dotD').classList.toggle('on', dailyReady());
   refreshChest();
@@ -1113,6 +1164,7 @@ function refreshMenu(){
   $('mBest').textContent = modeBest(save.mode); $('mCoins').textContent = save.coins;
   const box = $('modes'); box.innerHTML = '';
   for(const k in MODES){
+    if(MODES[k].hidden) continue;
     const b = document.createElement('button');
     b.className = 'mode' + (save.mode === k ? ' sel' : '');
     b.textContent = MODES[k].icon + ' ' + MODES[k].name;
@@ -1157,7 +1209,11 @@ function startGame(){
   if(wk('shield') && !G.camp) G.shield = true;
   if(wk('mini')) G.mini = 8;
   if(G.card && G.card.id === 'noshield') G.shield = false;
-  if(G.card && G.card.id === 'three') G.three = true; hideAll(); floaters = [];
+  if(G.card && G.card.id === 'three') G.three = true;
+  if(mode === 'duel'){ G.mode = 'duel'; duelSetup(); }
+  if(CH2 && !G.camp && !G.card && !G.tourney && mode === 'normal' && !G.duel){ G.ch2 = CH2; rand = seededRand(CH2.seed); rand2 = seededRand(CH2.seed + 1); G.seed = CH2.seed; G.banner = { text:'⚔️ MEYDAN OKUMA', sub:`${CH2.name.replace(/[<>]/g,'')}: ${CH2.target} puan · Aynı meteorlar!`, t:3 }; }
+  else if(!G.camp && mode !== 'daily'){ G.seed = (Math.random()*1e9|0) + 1; rand = seededRand(G.seed); }
+  hideAll(); floaters = [];
   $('hud').classList.add('on'); $('pauseBtn').classList.add('on');
   state = 'play'; Platform.gameplayStart();
   updateHud();
@@ -1372,7 +1428,7 @@ function spawnAhead(){
       const ring = rnd(), oth = other(ring);
       addRock(G.nextT, ring);
       G.sinceP++;
-      if(G.sinceP >= (wk('power') ? 5 : 10) && rand() < .5 && !(G.card && G.card.id === 'nopower')){ addPower(G.nextT, oth); G.sinceP = 0; }
+      if(G.sinceP >= (wk('power') ? 5 : 10) && rand() < .5 && !(G.card && G.card.id === 'nopower') && !G.duel){ addPower(G.nextT, oth); G.sinceP = 0; }
       else if(rand() < .02) G.objs.push({ type:'gem', th:G.nextT, ring:oth });
       else if(rand() < .06) G.objs.push({ type:'hoop', th:G.nextT, ring:oth });
       else if(rand() < .3) addCoin(G.nextT, oth);
@@ -1398,6 +1454,8 @@ function objPos(o){
 function updateHud(){
   $('hudScore').textContent = G.score;
   checkChallenge();
+  const bst = G.mode && MODES[G.mode] && !MODES[G.mode].hidden ? modeBest(G.mode) : 0;
+  if(bst > 50 && !G.nearRec && G.score >= bst - 10 && G.score < bst){ G.nearRec = true; const p = playerPos(); floatText(p.x, p.y - 40, `Rekoruna ${bst - G.score} kaldı! 🔥`, '#ffd34d', 16); }
   $('hudCoins').textContent = '🪙 ' + G.coins;
 }
 function bumpScore(){
@@ -1422,7 +1480,7 @@ const EVENTS = {
 function updateEvent(dt){
   if(G.mode === 'zen' && !G.ev) { /* zen'de de olaylar olur */ }
   if(!G.ev){
-    if(G.level < 3 || G.flare || G.boss || G.camp) return;
+    if(G.level < 3 || G.flare || G.boss || G.camp || G.duel) return;
     G.eventCD = (G.eventCD ?? 20) - dt;
     if(G.eventCD > 0) return;
     const keys = Object.keys(EVENTS).filter(k => !EVENTS[k].three || G.three);
@@ -1481,7 +1539,7 @@ function clearSafeRing(){
 }
 function updateFlare(dt){
   if(!G.flare){
-    if((G.camp ? GALAXIES[G.camp.g].flare : G.level >= 5) && !G.boss){ G.flareCD -= dt; if(G.flareCD <= 0) startFlare(); }
+    if((G.camp ? GALAXIES[G.camp.g].flare : G.level >= 5) && !G.boss && !G.duel){ G.flareCD -= dt; if(G.flareCD <= 0) startFlare(); }
     return;
   }
   const f = G.flare; f.t -= dt; clearSafeRing();
@@ -2101,6 +2159,239 @@ function openBox(free){
   }, 1100);
 }
 
+// ======================================================================
+// SOSYAL VE REKABET
+// ======================================================================
+// ---- oyuncu seviyesi (XP)
+const xpNeed = l => Math.round(100 * Math.pow(l, 1.3));
+function xpLevel(){ let l = 1, x = save.xp; while(x >= xpNeed(l)){ x -= xpNeed(l); l++; } return { l, x, need: xpNeed(l) }; }
+const TITLES = [[1,'Çaylak'],[5,'Pilot'],[10,'Kaptan'],[20,'Komutan'],[35,'Amiral'],[50,'Efsane']];
+const titleOf = l => TITLES.filter(t => l >= t[0]).pop()[1];
+function addXp(n){
+  const before = xpLevel().l; save.xp += n; const after = xpLevel().l;
+  if(after > before){ const gift = after*25; save.coins += gift; toast(`⬆️ Oyuncu seviyesi ${after}! (${titleOf(after)}) +${gift} 🪙`); confetti(); }
+}
+// ---- yerel sıralama
+function recordScore(){
+  if(G.mode === 'duel' || G.practice || G.recScore) return; G.recScore = true;
+  save.scores.push({ s:G.score, m:G.mode, d:Date.now(), l:G.level, c:1 + Math.min(G.bestStreak||0, MAX_MULT-1), g:G.coins, note:'' });
+  save.scores.sort((a,b) => b.s - a.s); save.scores = save.scores.slice(0, 60);
+  Online.submitScore(G.score, G.mode);
+}
+let boardTab = 'all';
+function renderBoard(){
+  const tabs = { all:'Hepsi', normal:'🚀', daily:'📅', zen:'🧘', turbo:'⚡', camp:'🗺️', online:'🌐 Çevrimiçi' };
+  $('boardTabs').innerHTML = Object.entries(tabs).map(([k,v]) => `<button class="mode${boardTab === k ? ' sel' : ''}" data-bt="${k}">${v}</button>`).join('');
+  $('boardTabs').querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { boardTab = b.dataset.bt; renderBoard(); });
+  if(boardTab === 'online'){
+    $('boardBox').innerHTML = `<b>🌐 Çevrimiçi sıralama</b><span>${navigator.onLine ? '🟢 İnternet var' : '🔴 İnternet yok'}</span>
+      <span>🔜 Yakında! Çevrimiçi sıralama için bir sunucu gerekiyor. Skorların şimdilik bu cihazda bekliyor (${save.pending.length} skor).</span>`;
+  } else {
+    const list = save.scores.filter(x => boardTab === 'all' || x.m === boardTab).slice(0, 10);
+    const best = list[0];
+    $('boardBox').innerHTML = list.length ? `<table class="tt">${list.map((x,i) => `<tr class="${x === best ? 'me' : ''}"><td>${x === best ? '👑' : (i+1)+'.'}</td><td><b>${x.s}</b><br><small style="opacity:.7">${(MODES[x.m]||{icon:''}).icon} Sv.${x.l} · x${x.c} · ${x.g}🪙${x.note ? ' · “' + x.note.replace(/[<>]/g,'') + '”' : ''}</small></td><td style="text-align:right"><small>${new Date(x.d).toLocaleDateString('tr-TR')}</small></td></tr>`).join('')}</table>` : '<span>Henüz skor yok. Hadi oyna!</span>';
+  }
+  $('bGhostT').textContent = save.ghostOn ? '👻 Hayalet yarış: Açık' : '👻 Hayalet yarış: Kapalı';
+}
+// ---- çevrimiçi hazırlık (sunucu bağlanınca doldurulacak)
+// Hile önleme planı: skor sunucuda tohum + yörünge değiştirme zamanları ile yeniden oynatılarak doğrulanmalı.
+const Online = {
+  enabled:false,
+  submitScore(score, mode){ if(!this.enabled){ save.pending = save.pending.concat({ score, mode, t: Date.now(), name: save.name || 'Pilot', country: save.country }).slice(-20); } },
+  flush(){ /* internet gelince save.pending sunucuya gönderilecek */ },
+};
+addEventListener('online', () => Online.flush());
+// ---- hayalet yarış: en iyi oyunun kaydı
+function ghostKey(){ return G.mode === 'daily' ? 'daily-' + todayStr() : G.mode; }
+function ghostRecord(dt){
+  if(!G.ghostLog) G.ghostLog = [];
+  G.ghostAcc = (G.ghostAcc || 0) + dt;
+  if(G.ghostAcc >= .2){ G.ghostAcc = 0; G.ghostLog.push([+G.time.toFixed(2), +G.theta.toFixed(3), +G.rf.toFixed(2)]); }
+}
+function ghostSave(){
+  if(!G.ghostLog || G.mode === 'camp' || G.mode === 'duel' || G.practice) return;
+  const k = ghostKey(), old = save.ghosts[k];
+  if(!old || G.score > old.score){ save.ghosts[k] = { score:G.score, log:G.ghostLog.slice(0, 3000) };
+    // kayıt boyutu sınırı: en fazla 4 hayalet
+    const keys = Object.keys(save.ghosts); if(keys.length > 4) delete save.ghosts[keys.find(x => x.startsWith('daily-') && x !== k) || keys[0]]; }
+}
+function ghostAt(){
+  if(!save.ghostOn || !G || G.camp || G.duel) return null;
+  const g = save.ghosts[ghostKey()]; if(!g || !g.log.length) return null;
+  const L = g.log; if(G.time > L[L.length-1][0]) return { done:true, score:g.score };
+  let i = Math.min(L.length - 1, Math.floor(G.time/.2)); while(i > 0 && L[i][0] > G.time) i--;
+  return { th:L[i][1], rf:L[i][2], score:g.score };
+}
+function drawGhost(){
+  const g = ghostAt(); if(!g) return;
+  if(g.done){ if(!G.ghostBeat && G.time > 1){ G.ghostBeat = true; const p = playerPos(); floatText(p.x, p.y - 40, '👻 Hayaletini geçtin!', '#e8f0ff', 18); beep(880,.2,'triangle',.08,1320); } return; }
+  const a = angOf(g.th), r = R1 + (R2-R1)*g.rf;
+  ctx.globalAlpha = .3; drawRocket(CX + Math.cos(a)*r, CY + Math.sin(a)*r, a + G.dir*Math.PI/2, '#ffffff'); ctx.globalAlpha = 1;
+  const ahead = G.theta >= g.th;
+  ctx.font = '700 12px system-ui'; ctx.textAlign = 'right'; ctx.fillStyle = ahead ? '#3dffa0' : '#ff8a8a';
+  ctx.fillText(ahead ? '👻 Hayaletin önündesin' : '👻 Hayalet önde', W - 16, 78);
+}
+// ---- QR kod (sürüm 1-5, hata düzeltme L, bayt modu)
+const QR = (() => {
+  const EXP = new Array(512), LOG = new Array(256); let x = 1;
+  for(let i=0;i<255;i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if(x & 256) x ^= 0x11d; } for(let i=255;i<512;i++) EXP[i] = EXP[i-255];
+  const mul = (a,b) => a && b ? EXP[LOG[a] + LOG[b]] : 0;
+  const ECC = [0, [26,7], [44,10], [70,15], [100,20], [134,26]];
+  function rsRem(data, n){
+    let g = [1]; for(let i=0;i<n;i++){ const ng = new Array(g.length+1).fill(0); for(let j=0;j<g.length;j++){ ng[j] ^= g[j]; ng[j+1] ^= mul(g[j], EXP[i]); } g = ng; }
+    const res = new Array(n).fill(0);
+    for(const d of data){ const f = d ^ res[0]; res.shift(); res.push(0); for(let i=0;i<n;i++) res[i] ^= mul(g[i+1], f); }
+    return res;
+  }
+  return function make(text){
+    const bytes = [...new TextEncoder().encode(text)];
+    let v = 1; while(v <= 5 && 12 + 8*bytes.length > (ECC[v][0] - ECC[v][1])*8) v++;
+    if(v > 5) return null;
+    const [total, ecn] = ECC[v], dcw = total - ecn, size = 17 + 4*v;
+    const bits = []; const put = (val, n) => { for(let i=n-1;i>=0;i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, 8); bytes.forEach(b => put(b, 8));
+    put(0, Math.min(4, dcw*8 - bits.length)); while(bits.length % 8) bits.push(0);
+    const data = []; for(let i=0;i<bits.length;i+=8) data.push(parseInt(bits.slice(i,i+8).join(''), 2));
+    for(let p=0; data.length < dcw; p++) data.push(p % 2 ? 0x11 : 0xEC);
+    const cw = data.concat(rsRem(data, ecn));
+    const M = [...Array(size)].map(() => Array(size).fill(false)), F = [...Array(size)].map(() => Array(size).fill(false));
+    const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+    for(let i=0;i<size;i++){ set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    const finder = (cx, cy) => { for(let dy=-4;dy<=4;dy++) for(let dx=-4;dx<=4;dx++){ const xx = cx+dx, yy = cy+dy; if(xx < 0 || yy < 0 || xx >= size || yy >= size) continue; const d = Math.max(Math.abs(dx), Math.abs(dy)); set(xx, yy, d !== 2 && d !== 4); } };
+    finder(3,3); finder(size-4,3); finder(3,size-4);
+    if(v >= 2){ const a = size - 7; for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++) set(a+dx, a+dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+    const format = () => {
+      const d = (1 << 3) | 0; let rem = d; for(let i=0;i<10;i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const b = ((d << 10) | rem) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+      for(let i=0;i<=5;i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for(let i=9;i<15;i++) set(14 - i, 8, bit(i));
+      for(let i=0;i<8;i++) set(size - 1 - i, 8, bit(i));
+      for(let i=8;i<15;i++) set(8, size - 15 + i, bit(i));
+      set(8, size - 8, true);
+    };
+    format();
+    let i = 0;
+    for(let right = size - 1; right >= 1; right -= 2){
+      if(right === 6) right = 5;
+      for(let vert = 0; vert < size; vert++) for(let j=0;j<2;j++){
+        const xx = right - j, up = ((right + 1) & 2) === 0, yy = up ? size - 1 - vert : vert;
+        if(!F[yy][xx] && i < cw.length*8){ M[yy][xx] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+      }
+    }
+    for(let y=0;y<size;y++) for(let x2=0;x2<size;x2++) if(!F[y][x2] && (x2 + y) % 2 === 0) M[y][x2] = !M[y][x2];
+    format();
+    return M;
+  };
+})();
+function drawQR(canvas, text){
+  const M = QR(text), c = canvas.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0,0,canvas.width,canvas.height);
+  if(!M) return; const n = M.length, q = canvas.width/(n + 8);
+  c.fillStyle = '#000'; M.forEach((row, y) => row.forEach((d, x) => { if(d) c.fillRect((x+4)*q, (y+4)*q, q+.5, q+.5); }));
+}
+// ---- paylaşım II
+async function shareCanvas(canvas, text){
+  try{ const blob = await new Promise(r => canvas.toBlob(r, 'image/png')); const f = new File([blob], 'yorunge-kacisi.png', { type:'image/png' });
+    if(navigator.canShare && navigator.canShare({ files:[f] })){ await navigator.share({ files:[f], text }); shareReward(); return; }
+    if(navigator.share){ await navigator.share({ text }); shareReward(); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(text); toast('📋 Kopyalandı!'); shareReward(); }catch(e){ toast(text); }
+}
+async function shareText(text){ try{ if(navigator.share){ await navigator.share({ text }); shareReward(); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+  try{ await navigator.clipboard.writeText(text); toast('📋 Kopyalandı!'); shareReward(); }catch(e){ toast(text); } }
+function shareReward(){ if(save.shareDay !== todayStr()){ save.shareDay = todayStr(); save.coins += 20; persist(); toast('📤 Paylaşım ödülü: +20 🪙'); } }
+function cardCanvas(title, draw){
+  const c = document.createElement('canvas'); c.width = 600; c.height = 600; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0,0,600,600); g.addColorStop(0,'#0b1030'); g.addColorStop(1,'#2a0f40'); x.fillStyle = g; x.fillRect(0,0,600,600);
+  x.textAlign = 'center'; x.fillStyle = '#7cf'; x.font = '900 44px system-ui'; x.fillText('Yörünge Kaçışı', 300, 70);
+  x.fillStyle = '#ffd34d'; x.font = '800 28px system-ui'; x.fillText(title, 300, 120); draw(x); 
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '600 20px system-ui'; x.fillText(GAME_URL, 300, 575); return c;
+}
+const inviteLink = () => `${GAME_URL}?davet=${encodeURIComponent((save.name || 'Pilot').slice(0,16))}`;
+// ---- arkadaş meydan okuması II (tohumlu)
+const QS = new URLSearchParams(location.search);
+const CH2 = (() => { const t = parseInt(QS.get('tohum')); return t > 0 ? { seed:t, target: CHALLENGE, name: (QS.get('ad') || 'Arkadaşın').slice(0,16) } : null; })();
+function challengeLink(){ const seed = G.seed || (Math.random()*1e9|0); return `${GAME_URL}?hedef=${G.score}&tohum=${seed}&ad=${encodeURIComponent((save.name || 'Pilot').slice(0,16))}`; }
+function challengeResult(){
+  if(!G.ch2 || G.chDone) return; G.chDone = true;
+  const win = G.score > G.ch2.target;
+  save.chHist = [{ name:G.ch2.name, me:G.score, them:G.ch2.target, win, t:Date.now() }].concat(save.chHist).slice(0, 10);
+  save.chStreak = win ? save.chStreak + 1 : 0; if(win) track('chWins', 1);
+  $('oChal').style.display = 'flex';
+  $('oChal').innerHTML = `<b>${win ? '🏆 KAZANDIN!' : '😅 Kaybettin'}</b><span>Sen: ${G.score} · ${G.ch2.name.replace(/[<>]/g,'')}: ${G.ch2.target}</span>${save.chStreak > 1 ? `<span>🔥 ${save.chStreak} galibiyet serisi!</span>` : ''}<button class="mode sel" id="bRematch">🔁 Rövanş linki gönder</button>`;
+  $('bRematch').onclick = () => shareText(`Yörünge Kaçışı rövanş! Ben ${G.score} yaptım, aynı meteorlarla geç bakalım: ${GAME_URL}?hedef=${G.score}&tohum=${G.ch2.seed}&ad=${encodeURIComponent((save.name||'Pilot').slice(0,16))}`);
+}
+// ---- kulüp (yerel)
+const CLUB_GOAL = 1000;
+function clubData(){ const c = save.club; if(c && c.week !== weekNum()){ c.week = weekNum(); c.meteors = 0; c.claimed = false; } return c; }
+function renderProfile(){
+  const xl = xpLevel(), st = save.stats;
+  $('profCard').innerHTML = `<div class="row" style="font-size:40px">${save.avatar}<span style="font-size:16px"><b>${(save.name || 'Pilot').replace(/[<>]/g,'')}</b> ${save.country}<br>⭐ Seviye ${xl.l} · ${titleOf(xl.l)}</span></div>
+    <div class="bar"><i style="width:${xl.x/xl.need*100}%;background:#7cf"></i></div><small>${xl.x} / ${xl.need} XP</small>
+    <span>🏆 ${st.maxScore || 0} · 🎮 ${st.games || 0} oyun · 🏅 ${save.ach.length} rozet · 🏆 ${save.cups.length} kupa · ⚔️ ${(st.chWins||0)} düello galibiyeti</span>
+    <span style="font-size:22px">${save.ach.slice(-8).map(id => (ACHS.find(a => a.id === id) || {}).icon || '').join(' ')}</span>`;
+  $('nameIn').value = save.name; $('nameIn').oninput = () => { save.name = $('nameIn').value.replace(/[<>]/g,'').slice(0,16); persist(); };
+  $('avRow').innerHTML = ['🧑‍🚀','👩‍🚀','👨‍🚀','🐱','🐶','🦊','🐼','👽','🤖','🦄'].map(a => `<button class="${save.avatar === a ? 'sel' : ''}" style="background:#222;font-size:20px" data-av="${a}">${a}</button>`).join('');
+  $('avRow').querySelectorAll('[data-av]').forEach(b => b.onclick = () => { save.avatar = b.dataset.av; persist(); renderProfile(); });
+  $('ctRow').innerHTML = ['🇹🇷','🇩🇪','🇦🇿','🇬🇧','🇺🇸','🇳🇱','🇫🇷','🇯🇵','🌍'].map(a => `<button class="${save.country === a ? 'sel' : ''}" style="background:#222;font-size:20px" data-ct="${a}">${a}</button>`).join('');
+  $('ctRow').querySelectorAll('[data-ct]').forEach(b => b.onclick = () => { save.country = b.dataset.ct; persist(); renderProfile(); });
+  const c = clubData();
+  if(!c) $('clubBox').innerHTML = `<h3>🛡️ Kulüp</h3><span>Kendi kulübünü kur! Haftalık meteor hedefine ulaşınca sandık kazan. (Çevrimiçi kulüpler sunucu gelince.)</span><button class="mode sel" id="bClubNew">➕ Kulüp kur</button>`;
+  else $('clubBox').innerHTML = `<h3><span style="display:inline-flex;width:34px;height:34px;border-radius:${c.shape === 'circle' ? '50%' : c.shape === 'shield' ? '0 0 50% 50%' : '6px'};background:${c.color};align-items:center;justify-content:center">${c.icon}</span> ${c.name.replace(/[<>]/g,'')}</h3>
+    <span>Bu hafta: ${c.meteors} / ${CLUB_GOAL} meteor · Toplam katkı: ${c.total}</span><div class="bar"><i style="width:${Math.min(100, c.meteors/CLUB_GOAL*100)}%"></i></div>
+    <div class="row"><button class="mode" id="bClubChest" ${c.meteors < CLUB_GOAL || c.claimed ? 'disabled' : ''}>🎁 Kulüp sandığı</button><button class="mode" id="bClubEdit">✏️ Arma</button></div>`;
+  if($('bClubNew')) $('bClubNew').onclick = () => { const n = prompt('Kulübünün adı?', 'Yıldız Avcıları'); if(!n) return; save.club = { name:n.slice(0,20), icon:'⭐', color:'#4da6ff', shape:'circle', week:weekNum(), meteors:0, total:0, claimed:false }; persist(); renderProfile(); };
+  if($('bClubChest')) $('bClubChest').onclick = () => { c.claimed = true; save.coins += 300; addGems(2, 'Kulüp sandığı', true); persist(); toast('🛡️ Kulüp sandığı: +300 🪙 +2 💎'); renderProfile(); };
+  if($('bClubEdit')) $('bClubEdit').onclick = () => { const icons = ['⭐','🚀','🔥','🌙','👑','⚡','🐉','🌈'], cols = ['#4da6ff','#ff4d4d','#3dffa0','#c38bff','#ffd34d','#ff7ad9'], shapes = ['circle','square','shield'];
+    c.icon = icons[(icons.indexOf(c.icon)+1) % icons.length]; if(c.icon === '⭐'){ c.color = cols[(cols.indexOf(c.color)+1) % cols.length]; if(c.color === '#4da6ff') c.shape = shapes[(shapes.indexOf(c.shape)+1) % 3]; } persist(); renderProfile(); };
+}
+// ---- cesaret mesajları ve grafik
+const CHEER = ['Neredeyse! Bir daha dene 💪','Her deneme seni daha iyi yapıyor 🚀','Son anda kaçmayı dene, kombo gelir ⚡','Harika gidiyorsun, pes etme! 🌟','Bir mola verip su içmeye ne dersin? 💧'];
+function periodBest(ms){ return save.scores.filter(x => Date.now() - x.d < ms).reduce((a,x) => Math.max(a, x.s), 0); }
+function drawChart(canvas){
+  const c = canvas.getContext('2d'), w = canvas.width, h = canvas.height; c.clearRect(0,0,w,h);
+  const recent = save.recentScores || []; if(recent.length < 2){ c.fillStyle = '#fff'; c.font = '14px system-ui'; c.fillText('Grafik için birkaç oyun daha oyna', 10, h/2); return; }
+  const mx = Math.max(...recent, 1); c.strokeStyle = '#7cf'; c.lineWidth = 3; c.beginPath();
+  recent.forEach((v,i) => { const x = 10 + i*(w-20)/(recent.length-1), y = h - 10 - v/mx*(h-20); i ? c.lineTo(x,y) : c.moveTo(x,y); }); c.stroke();
+  c.fillStyle = '#ffd34d'; recent.forEach((v,i) => { const x = 10 + i*(w-20)/(recent.length-1), y = h - 10 - v/mx*(h-20); c.beginPath(); c.arc(x,y,3,0,Math.PI*2); c.fill(); });
+}
+// ---- 2 kişilik düello (aynı ekran)
+function duelSetup(){
+  G.duel = { p:[{ ring:1, rf:1, alive:true, col:'#77ccff', name:'1. Oyuncu' }, { ring:0, rf:0, alive:true, col:'#ff6a3d', name:'2. Oyuncu' }], wins: G.duelWins || [0,0], round: G.duelRound || 1 };
+  G.inv = 1e9; G.banner = { text:`👥 TUR ${G.duel.round}`, sub:'Sol: 1. oyuncu (A) · Sağ: 2. oyuncu (L)', t:2.5 };
+}
+function duelSwitch(i){ const d = G && G.duel; if(!d || state !== 'play' || !d.p[i].alive) return; d.p[i].ring = 1 - d.p[i].ring; beep(i ? 520 : 440, .06, 'sine', .07); }
+function duelPos(pl){ const r = R1 + (R2-R1)*pl.rf, a = angOf(G.theta); return { x: CX + Math.cos(a)*r, y: CY + Math.sin(a)*r }; }
+function duelUpdate(dt){
+  const d = G.duel;
+  for(const pl of d.p){
+    if(!pl.alive) continue;
+    pl.rf += (pl.ring - pl.rf) * Math.min(1, dt*14);
+    const p = duelPos(pl), pr = PR*0.24;
+    for(const o of G.objs){ if(o.type !== 'rock' || o.dead || Math.abs(o.th - G.theta) > .5) continue;
+      const op = objPos(o); if(Math.hypot(op.x-p.x, op.y-p.y) < rockR(o) + pr*.75){ pl.alive = false; burst(p.x, p.y, pl.col, 40, 260); shake = 12; beep(220,.4,'sawtooth',.12,50); break; } }
+  }
+  const alive = d.p.filter(x => x.alive);
+  if(alive.length < 2 && !d.over){
+    d.over = true;
+    const w = alive.length === 1 ? d.p.indexOf(alive[0]) : -1;
+    if(w >= 0) d.wins[w]++;
+    setTimeout(() => duelNext(w), 1200);
+  }
+}
+function duelNext(w){
+  const d = G.duel;
+  if(d.wins[0] >= 2 || d.wins[1] >= 2){
+    state = 'over'; track('duels', 1); $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on');
+    $('oMode').textContent = '👥 Düello · Sonuç'; $('oScore').textContent = `${d.wins[0]} - ${d.wins[1]}`;
+    $('oMsg').textContent = `🏆 ${d.p[d.wins[0] >= 2 ? 0 : 1].name} kazandı!`;
+    for(const id of ['oNew','oNote','oChal']) $(id).style.display = 'none';
+    $('bContinue').hidden = true; $('bDouble').hidden = true; showScreen('over'); confetti(); return;
+  }
+  const wins = d.wins.slice(), round = d.round + 1;
+  const m = save.mode; save.mode = 'duel'; startGame(); save.mode = m;
+  G.duelWins = wins; G.duelRound = round; duelSetup();
+  if(w < 0) toast('🤝 Berabere! Tur tekrar');
+}
+
 // ---------- BOSS SAVAŞLARI ----------
 // Her 5 seviyede bir boss gelir. Boss gezegenin yerine geçer ve saldırır.
 // Yakın kaçış = 1 hasar, MÜKEMMEL = 2 hasar. 35 saniyede yenemezsen boss kaçar.
@@ -2273,12 +2564,12 @@ function levelUp(){
   track('level', G.level);
   if(G.level % 5 === 0) addGems(1, `Seviye ${G.level}`);
   G.banner = { text:'SEVİYE ' + G.level, sub: `Yön değişti! 🔄  +${lb} puan` + (bonus ? `  +${bonus} 🪙` : ''), t:2.2 };
-  if(G.level >= THREE_LEVEL && !G.three){
+  if(G.level >= THREE_LEVEL && !G.three && !G.duel){
     G.three = true; G.ring = G.ring === 1 ? 2 : 0; G.switchFrom = G.ring;
     G.banner = { text:'3. YÖRÜNGE!', sub: 'Sol yarı: içeri ⬇️   Sağ yarı: dışarı ⬆️', t:3.2 };
     G.nextT = G.theta + 2.6;
   }
-  if(!G.camp && G.level % (wk('boss') ? 3 : 5) === 0) startBoss();
+  if(!G.camp && !G.duel && G.level % (wk('boss') ? 3 : 5) === 0) startBoss();
   shake = 8; G.flash = 1; camPunch(1.12, CX, CY); vib([40,30,40,30,80]);
   beep(523,.12,'triangle',.12); setTimeout(()=>beep(659,.12,'triangle',.12),110); setTimeout(()=>beep(784,.25,'triangle',.12,1046),220);
   updateHud();
@@ -2299,6 +2590,9 @@ function showOver(){
   if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); track('games', 1); track('time', Math.round(G.time)); if(G.mode) track('mode_' + G.mode, 1);
     weekAfterGame(); cardAfterGame(); tourAfterGame(); chainCheck(); }
   track('score', G.score);
+  if(!G.xpGiven){ G.xpGiven = true; const xp = G.passed + G.nears*2 + (G.perfects||0)*3 + G.level*5; addXp(xp); $('oXp').textContent = `+${xp} XP · ⭐ Seviye ${xpLevel().l}`;
+    recordScore(); ghostSave(); save.recentScores = (save.recentScores || []).concat(G.score).slice(-20);
+    const c = clubData(); if(c){ c.meteors += G.passed; c.total += G.passed; } }
   const best = modeBest(G.mode);
   if(G.isNew === undefined) G.isNew = G.score > best;
   if(G.score > best) setModeBest(G.mode, G.score);
@@ -2311,6 +2605,10 @@ function showOver(){
   $('oNear').textContent = G.nears;
   $('oCombo').textContent = 'x' + (1 + Math.min(G.bestStreak || 0, MAX_MULT - 1));
   $('oNew').style.display = G.isNew && G.score>0 ? 'block' : 'none';
+  $('oNote').style.display = G.isNew && G.score > 0 ? 'block' : 'none'; $('noteIn').value = '';
+  $('noteIn').oninput = () => { const e = save.scores.find(x => x.s === G.score); if(e){ e.note = $('noteIn').value.replace(/[<>]/g,'').slice(0,40); persist(); } };
+  $('oMsg').textContent = G.isNew ? '' : CHEER[Math.random()*CHEER.length|0] + `  ·  Bugünün en iyisi: ${periodBest(DAY_MS)} · Haftanın: ${periodBest(7*DAY_MS)}`;
+  $('oChal').style.display = 'none'; challengeResult();
   if(G.isNew && G.score > 0 && !G.confetti){ G.confetti = true; confetti(); Platform.happyTime();
     if(save.recordGemDay !== todayStr() && G.score >= 50){ save.recordGemDay = todayStr(); addGems(1, 'Yeni rekor!'); } }
   if(save.vip && !G.vipBonus && G.coins > 0){ G.vipBonus = Math.ceil(G.coins*VIP_COIN_BONUS); G.coins += G.vipBonus; save.coins += G.vipBonus; persist(); $('oCoins').textContent = G.coins + ' (👑 +' + G.vipBonus + ')'; }
@@ -2495,6 +2793,8 @@ function update(dt){
     G.flipped = false; G.time += dt;
     if(G.tut) updateTutorial(); else if(Math.floor(G.time*4) !== Math.floor((G.time-dt)*4)) checkHints();
     updateFlare(dt);
+    if(G.duel){ duelUpdate(dt); }
+    else ghostRecord(dt);
     updateEvent(dt);
     updateBoss(dt);
     if(G.camp){ campUpdate(); if(state !== 'play') return; }
@@ -2550,6 +2850,7 @@ function update(dt){
         if(o.type === 'coin' && G.clone > 0 && o.ring !== G.ring && Math.abs(d) < 0.08){
           o.dead = true; G.coins++; save.coins++; updateHud(); track('coins', 1); burst(op.x, op.y, '#c8f', 8, 100); continue;
         }
+        if(G.duel && o.type !== 'rock') continue;   // düelloda altın/güç yok
         if(o.type === 'coin' && (dist < coinR()+pr || o.pull >= 1)){
           if(G.card && G.card.id === 'nocoin'){ o.dead = true; const p2 = playerPos(); floatText(p2.x, p2.y - 26, '🃏 Altına dokundun!', '#ff5a5a', 18); die(); return; }
           const v = (G.dbl > 0 ? 2 : 1) * (G.mode === 'turbo' ? 2 : 1) * (wk('gold') ? 2 : 1);
@@ -2865,7 +3166,12 @@ function draw(){
       ctx.strokeStyle = `rgba(255,90,138,${.25+.2*Math.sin(T*10)})`; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(p.x, p.y, playerR()*2.4 + Math.sin(T*8)*3, 0, Math.PI*2); ctx.stroke();
     }
-    if(!(G.inv > 0 && Math.floor(T*12)%2)){
+    if(G.duel){
+      for(const pl of G.duel.p) if(pl.alive){ const q = duelPos(pl); drawRocket(q.x, q.y, angOf(G.theta) + G.dir*Math.PI/2, pl.col); }
+      ctx.font = '800 16px system-ui'; ctx.fillStyle = '#77ccff'; ctx.textAlign = 'left'; ctx.fillText(`1P: ${G.duel.wins[0]}`, 16, H - 30);
+      ctx.fillStyle = '#ff6a3d'; ctx.textAlign = 'right'; ctx.fillText(`2P: ${G.duel.wins[1]}`, W - 16, H - 30);
+    } else { drawGhost(); }
+    if(!G.duel && !(G.inv > 0 && Math.floor(T*12)%2)){
       if(G.ghost > 0) ctx.globalAlpha = .35 + .15*Math.sin(T*10);
       const jk = G.jumpT > 0 ? Math.sin(Math.PI*(1 - G.jumpT/JUMP_TIME)) : 0;
       if(jk > 0){ ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, playerR()*1.2, playerR()*.5, 0, 0, Math.PI*2); ctx.fill(); }
@@ -3241,6 +3547,7 @@ let swipeStart = null;
 cv.addEventListener('pointerdown', e => {
   e.preventDefault();
   if(save.touchZone === 'bottom' && e.clientY < H/2) return;
+  if(G && G.duel){ duelSwitch(e.clientX < W/2 ? 0 : 1); return; }
   if(save.ctrl === 'swipe'){ swipeStart = { x:e.clientX, y:e.clientY }; return; }
   if(G && G.three) switchRing(e.clientX < W/2 ? -1 : 1);   // 3 yörüngede: sol içeri, sağ dışarı
   else switchRing();
@@ -3279,6 +3586,7 @@ $('bPractice').onclick = () => {
   G.practice = true; G.banner = { text:'DENEME ALANI', sub:'Meteor yok. Çıkmak için ⏸', t:3 };
 };
 addEventListener('keydown', e => {
+  if(G && G.duel && state === 'play' && (e.code === 'KeyA' || e.code === 'KeyL')){ e.preventDefault(); duelSwitch(e.code === 'KeyA' ? 0 : 1); return; }
   const DIRS = { Space:0, ArrowUp:1, ArrowDown:-1, KeyD:1, KeyA:-1, ArrowRight:1, ArrowLeft:-1 };
   if(e.code in DIRS){
     e.preventDefault();
@@ -3294,7 +3602,7 @@ document.addEventListener('visibilitychange', () => {
 // ---------- BUTONLAR ----------
 $('bPlay').onclick = startGame;
 $('pauseBtn').onclick = (e) => { e.stopPropagation(); if(state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); } };
-$('bEnd').onclick = () => { hideScreen('pause'); G.continued = true; showOver(); };
+$('bEnd').onclick = () => { hideScreen('pause'); G.continued = true; if(G.camp){ state = 'over'; campFail(); } else if(G.duel){ hideAll(); state = 'menu'; G = null; refreshMenu(); showScreen('menu'); } else showOver(); };
 $('bResume').onclick = () => { hideScreen('pause'); last = performance.now(); state = 'play'; Platform.gameplayStart(); };
 $('bAgain').onclick = () => {
   if(G && G.tourney && save.tour){ hideAll(); renderTour(); showScreen('tourScr'); return; }
@@ -3440,7 +3748,7 @@ $('bRestore').onclick = () => Store.restore();
 $('bGemInfo').onclick = () => { hideScreen('shop'); renderGemInfo(); showScreen('gemInfo'); };
 $('bGemInfoBack').onclick = () => { hideScreen('gemInfo'); renderShop(); showScreen('shop'); };
 $('bThanks').onclick = () => hideScreen('thanks');
-$('bStats').onclick = () => { hideScreen('ach'); renderStats(); showScreen('statsScr'); };
+$('bStats').onclick = () => { hideScreen('ach'); renderStats(); renderStatsChart(); showScreen('statsScr'); };
 $('bStatsBack').onclick = () => { hideScreen('statsScr'); renderAch(); showScreen('ach'); };
 $('bShare').onclick = shareScore;
 $('bCamp').onclick = () => { hideScreen('menu'); if(!save.camp.seenStory.includes('intro')) playStory('intro', () => { renderCamp(); showScreen('camp'); }); else { renderCamp(); showScreen('camp'); } };
@@ -3458,6 +3766,16 @@ $('bLeCp').onclick = () => { hideScreen('lvlEnd'); playLevel(curLevel, true); };
 $('bLeMap').onclick = () => { hideScreen('lvlEnd'); G = null; state = 'menu'; renderCamp(); showScreen('camp'); };
 $('bStNext').onclick = nextStory;
 $('bStSkip').onclick = () => { storyQ = []; nextStory(); };
+$('bProfile').onclick = () => { hideScreen('menu'); renderProfile(); showScreen('profile'); };
+$('bBoard').onclick = () => { hideScreen('menu'); renderBoard(); showScreen('board'); };
+$('bGhostT').onclick = () => { save.ghostOn = !save.ghostOn; persist(); renderBoard(); };
+$('bBoardClear').onclick = () => { if(confirm('Yerel sıralama silinsin mi? Bu geri alınamaz.') && confirm('Emin misin?')){ save.scores = []; persist(); renderBoard(); } };
+$('bShareMore').onclick = () => { hideScreen('over'); drawQR($('qrCv'), GAME_URL); $('shReward').textContent = save.shareDay === todayStr() ? 'Bugünkü paylaşım ödülünü aldın.' : 'Bugün ilk paylaşımına +20 🪙!'; showScreen('shareScr'); };
+$('bShBack').onclick = () => { hideScreen('shareScr'); showScreen('over'); };
+$('bShAch').onclick = () => shareCanvas(cardCanvas(`🏅 ${save.ach.length} / ${ACHS.length} başarım`, x => { x.font = '56px system-ui'; save.ach.slice(0, 20).forEach((id,i) => { const a = ACHS.find(q => q.id === id); if(a) x.fillText(a.icon, 90 + (i%5)*105, 220 + Math.floor(i/5)*85); }); }), `Yörünge Kaçışı'nda ${save.ach.length} başarım açtım! 🏅 ${GAME_URL}`);
+$('bShRocket').onclick = () => shareCanvas(cardCanvas('🚀 Benim roketim', x => { const main = ctx; ctx = x; x.save(); x.translate(300, 330); const k = 120/(PR*0.24*1.25); x.scale(k, k); drawRocket(0, 0, -Math.PI/2, skinColor(save.skin)); x.restore(); ctx = main; }), `Roketime bak! 🚀 ${GAME_URL}`);
+$('bShDaily').onclick = () => { const d = save.daily.day === todayStr() ? save.daily.best : 0; shareText(`🚀 Yörünge Kaçışı · Günlük ${new Date().toLocaleDateString('tr-TR')}\n🏆 ${d} puan\n${'🟩'.repeat(Math.min(10, Math.ceil(d/100)))}${'⬛'.repeat(Math.max(0, 10 - Math.ceil(d/100)))}\n${GAME_URL}`); };
+$('bShInvite').onclick = () => shareText(`Gel birlikte Yörünge Kaçışı oynayalım! 🚀 ${inviteLink()}`);
 $('bWork').onclick = () => { hideScreen('menu'); renderWork(); showScreen('work'); };
 $('bUseCustom').onclick = () => { save.shape = 'custom'; persist(); renderWork(); toast('🛠️ Atölye roketin seçildi!'); };
 $('bColl').onclick = () => { hideScreen('work'); renderColl(); showScreen('coll'); };

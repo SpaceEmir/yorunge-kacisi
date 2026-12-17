@@ -440,85 +440,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 10. Sosyal ve Rekabet
 
 ### 10.1 Yerel Sıralama
-- [ ] **En iyi 10 skor:** Cihazdaki en iyi oyunlar
-- [ ] **Tarih ve mod:** Her skorun tarihi ve modu
-- [ ] **Mod filtresi:** Moda göre sıralama
-- [ ] **Kişisel en iyi işareti:** Taç simgesi
-- [ ] **Skor detayı:** Seviye, kombo, altın
-- [ ] **Sıralama ekranı:** Menüden açılır
-- [ ] **Temizle:** Sıralamayı sıfırlama (onaylı)
+- [x] **En iyi 10 skor:** Cihazdaki en iyi oyunlar
+- [x] **Tarih ve mod:** Her skorun tarihi ve modu
+- [x] **Mod filtresi:** Moda göre sıralama
+- [x] **Kişisel en iyi işareti:** Taç simgesi
+- [x] **Skor detayı:** Seviye, kombo, altın
+- [x] **Sıralama ekranı:** Menüden açılır
+- [x] **Temizle:** Sıralamayı sıfırlama (onaylı)
 
 ### 10.2 Oyuncu Profili
-- [ ] **Oyuncu adı:** Kendi adını yaz
-- [ ] **Avatar:** Emoji avatar seçimi
-- [ ] **Profil kartı:** Ad, seviye, rozetler
-- [ ] **Oyuncu seviyesi:** Oynadıkça XP ve seviye
-- [ ] **XP çubuğu:** Menüde
-- [ ] **Seviye ödülü:** Her seviyede altın
-- [ ] **Unvanlar:** "Çaylak", "Pilot", "Kaptan"…
+- [x] **Oyuncu adı:** Kendi adını yaz
+- [x] **Avatar:** Emoji avatar seçimi
+- [x] **Profil kartı:** Ad, seviye, rozetler
+- [x] **Oyuncu seviyesi:** Oynadıkça XP ve seviye
+- [x] **XP çubuğu:** Menüde
+- [x] **Seviye ödülü:** Her seviyede altın
+- [x] **Unvanlar:** "Çaylak", "Pilot", "Kaptan"…
 
 ### 10.3 Hayalet Yarış
-- [ ] **En iyi oyununun hayaleti:** Önceki rekorunun hayalet roketi
-- [ ] **Hayalet kaydı:** Yörünge geçiş anları kaydedilir
-- [ ] **Hayalet göstergesi:** Önde/arkada yazısı
-- [ ] **Hayaleti geçme:** Kutlama
-- [ ] **Hayalet aç/kapat:** Ayarlarda
-- [ ] **Günlük modda hayalet:** Aynı dizilimde yarış
-- [ ] **Hayalet rengi:** Yarı saydam beyaz
+- [x] **En iyi oyununun hayaleti:** Önceki rekorunun hayalet roketi
+- [x] **Hayalet kaydı:** Yörünge geçiş anları kaydedilir
+- [x] **Hayalet göstergesi:** Önde/arkada yazısı
+- [x] **Hayaleti geçme:** Kutlama
+- [x] **Hayalet aç/kapat:** Ayarlarda
+- [x] **Günlük modda hayalet:** Aynı dizilimde yarış
+- [x] **Hayalet rengi:** Yarı saydam beyaz
 
 ### 10.4 Paylaşım II
-- [ ] **Başarım paylaşma:** Rozet kartı resmi
-- [ ] **Roket paylaşma:** Tasarımını resim olarak paylaş
-- [ ] **Günlük skor paylaşma:** Günlük mod sonucu emoji kartı
-- [ ] **Paylaşım ödülü:** Günde bir paylaşıma 20 altın
-- [ ] **Kısa link:** Temiz paylaşım linki
-- [ ] **QR kod:** Oyun linki için QR (yerel çizim)
-- [ ] **Davet metni:** Hazır mesaj
+- [x] **Başarım paylaşma:** Rozet kartı resmi
+- [x] **Roket paylaşma:** Tasarımını resim olarak paylaş
+- [x] **Günlük skor paylaşma:** Günlük mod sonucu emoji kartı
+- [x] **Paylaşım ödülü:** Günde bir paylaşıma 20 altın
+- [x] **Kısa link:** Temiz paylaşım linki
+- [x] **QR kod:** Oyun linki için QR (yerel çizim)
+- [x] **Davet metni:** Hazır mesaj
 
 ### 10.5 Arkadaş Meydan Okuması II
-- [ ] **Tohumlu meydan okuma:** Link aynı meteor dizilimini açar
-- [ ] **Rakip adı:** Linkte arkadaşın adı
-- [ ] **Sonuç ekranı:** "Kazandın / Kaybettin"
-- [ ] **Rövanş linki:** Kendi skorunla geri gönder
-- [ ] **Meydan okuma geçmişi:** Son 10 meydan okuma
-- [ ] **Galibiyet serisi:** Üst üste kazanma
-- [ ] **Meydan okuma başarımı:** 5 arkadaş yen
+- [x] **Tohumlu meydan okuma:** Link aynı meteor dizilimini açar
+- [x] **Rakip adı:** Linkte arkadaşın adı
+- [x] **Sonuç ekranı:** "Kazandın / Kaybettin"
+- [x] **Rövanş linki:** Kendi skorunla geri gönder
+- [x] **Meydan okuma geçmişi:** Son 10 meydan okuma
+- [x] **Galibiyet serisi:** Üst üste kazanma
+- [x] **Meydan okuma başarımı:** 5 arkadaş yen
 
 ### 10.6 Çevrimiçi Hazırlık
-- [ ] **Sıralama arayüzü:** Çevrimiçi tablo ekranı (sunucu bağlanana kadar "Yakında")
-- [ ] **Sunucu kancası:** `Online.submitScore()` yeri
-- [ ] **Hile önleme notları:** Skor doğrulama planı
-- [ ] **Ülke seçimi:** Profilde ülke
-- [ ] **Gizlilik:** Ad yerine takma ad
-- [ ] **Çevrimdışı kuyruk:** İnternet gelince gönder (kanca)
-- [ ] **Bağlantı durumu:** Çevrimiçi/çevrimdışı simgesi
+- [x] **Sıralama arayüzü:** Çevrimiçi tablo ekranı (sunucu bağlanana kadar "Yakında")
+- [x] **Sunucu kancası:** `Online.submitScore()` yeri
+- [x] **Hile önleme notları:** Skor doğrulama planı
+- [x] **Ülke seçimi:** Profilde ülke
+- [x] **Gizlilik:** Ad yerine takma ad
+- [x] **Çevrimdışı kuyruk:** İnternet gelince gönder (kanca)
+- [x] **Bağlantı durumu:** Çevrimiçi/çevrimdışı simgesi
 
 ### 10.7 Kulüp (Yerel)
-- [ ] **Kulüp adı ve arması:** Kendi takımını kur
-- [ ] **Kulüp hedefi:** Haftalık meteor hedefi
-- [ ] **Kulüp ödülü:** Hedefe ulaşınca sandık
-- [ ] **Arma tasarımı:** Şekil + renk
-- [ ] **Kulüp istatistiği:** Toplam katkı
-- [ ] **Kulüp sayfası:** Menüde
-- [ ] **Çevrimiçi kulüp kancası:** İleride gerçek takım
+- [x] **Kulüp adı ve arması:** Kendi takımını kur
+- [x] **Kulüp hedefi:** Haftalık meteor hedefi
+- [x] **Kulüp ödülü:** Hedefe ulaşınca sandık
+- [x] **Arma tasarımı:** Şekil + renk
+- [x] **Kulüp istatistiği:** Toplam katkı
+- [x] **Kulüp sayfası:** Menüde
+- [x] **Çevrimiçi kulüp kancası:** İleride gerçek takım
 
 ### 10.8 Tebrik Sistemi
-- [ ] **Kendine not:** Rekor kırınca kısa not yaz
-- [ ] **Motivasyon mesajları:** Kaybedince cesaret sözü
-- [ ] **Kişisel rekor yaklaşımı:** "Rekoruna 10 kaldı!"
-- [ ] **Günün en iyisi:** Bugünkü en iyi skor
-- [ ] **Haftanın en iyisi:** Bu haftanın en iyisi
-- [ ] **Gelişme grafiği:** Son 20 skor çizgisi
-- [ ] **Ortalama skor:** İstatistiklerde
+- [x] **Kendine not:** Rekor kırınca kısa not yaz
+- [x] **Motivasyon mesajları:** Kaybedince cesaret sözü
+- [x] **Kişisel rekor yaklaşımı:** "Rekoruna 10 kaldı!"
+- [x] **Günün en iyisi:** Bugünkü en iyi skor
+- [x] **Haftanın en iyisi:** Bu haftanın en iyisi
+- [x] **Gelişme grafiği:** Son 20 skor çizgisi
+- [x] **Ortalama skor:** İstatistiklerde
 
 ### 10.9 Yerel Çok Oyunculu
-- [ ] **İki kişilik mod:** Aynı ekranda iki roket
-- [ ] **Bölünmüş dokunma:** Sol yarı 1. oyuncu, sağ yarı 2.
-- [ ] **İki renk:** Oyuncu renkleri
-- [ ] **Kim kazandı ekranı:** Son kalan kazanır
-- [ ] **Tur sayısı:** 3 turdan 2'si
-- [ ] **Klavye:** A ve L tuşları
-- [ ] **Çok oyunculu başarımı:** "İlk Düello"
+- [x] **İki kişilik mod:** Aynı ekranda iki roket
+- [x] **Bölünmüş dokunma:** Sol yarı 1. oyuncu, sağ yarı 2.
+- [x] **İki renk:** Oyuncu renkleri
+- [x] **Kim kazandı ekranı:** Son kalan kazanır
+- [x] **Tur sayısı:** 3 turdan 2'si
+- [x] **Klavye:** A ve L tuşları
+- [x] **Çok oyunculu başarımı:** "İlk Düello"
 
 ---
 
