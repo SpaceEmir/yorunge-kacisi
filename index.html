@@ -106,7 +106,7 @@ h2{font-size:28px}
   <div class="legend"><span>🛡️ Kalkan</span><span>🧲 Mıknatıs</span><span>⏳ Yavaş</span><span>💰 2x</span><span>👻 Hayalet</span><span>🔹 Mini</span></div>
   <div class="modes" id="modes"></div>
   <p class="tip" id="modeDesc"></p>
-  <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span></div>
+  <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span><span>💎 <b id="mGems">0</b></span></div>
   <button class="btn" id="bPlay">▶ OYNA</button>
   <button class="btn ghost" id="bInstall" hidden style="padding:10px 18px;font-size:15px">📲 Ana ekrana ekle</button>
   <button class="btn gold" id="bChest" style="padding:10px 18px;font-size:15px">🎁 Hediye sandığı</button>
@@ -166,7 +166,7 @@ h2{font-size:28px}
 <div class="screen" id="shop">
   <h2>🛒 Mağaza</h2>
   <canvas id="preview" width="240" height="240" style="width:120px;height:120px;position:static"></canvas>
-  <div class="stats"><span>🪙 <b id="sCoins">0</b></span></div>
+  <div class="stats"><span>🪙 <b id="sCoins">0</b></span><span>💎 <b id="sGems">0</b></span></div>
   <div id="deal" class="tip" style="color:#ffd34d;opacity:1;font-weight:700"></div>
   <div class="modes" id="shopTabs">
     <button class="mode" data-tab="rockets">🚀 Roketler</button>
@@ -266,7 +266,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, gems:0, gemLog:[], music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -357,6 +357,7 @@ function track(type, n){
       toast(`🎯 Görev tamam: ${t.text(m.target)}  +${m.reward} 🪙`);
       beep(784,.1,'triangle',.1); setTimeout(()=>beep(1046,.2,'triangle',.1),100);
       save.mLevel++;
+      if(save.mLevel % 5 === 0) setTimeout(() => addGems(1, `${save.mLevel}. görev`), 600);
     }
   }
   if(changed){ ensureMissions(); if(G && state === 'play') updateHud(); }
@@ -391,14 +392,14 @@ const ACHS = [
 function checkAch(){
   for(const a of ACHS){
     if(save.ach.includes(a.id) || !a.ok(save.stats)) continue;
-    save.ach.push(a.id); save.coins += ACH_REWARD;
+    save.ach.push(a.id); save.coins += ACH_REWARD; addGems(2, 'Başarım: ' + a.name, true);
     if(G && state === 'play'){ G.coins += ACH_REWARD; updateHud(); }
-    toast(`🏅 Başarım açıldı: ${a.name}!  +${ACH_REWARD} 🪙`);
+    toast(`🏅 Başarım açıldı: ${a.name}!  +${ACH_REWARD} 🪙  +2 💎`);
     beep(660,.1,'triangle',.1); setTimeout(()=>beep(880,.1,'triangle',.1),100); setTimeout(()=>beep(1320,.25,'triangle',.1),200);
   }
 }
 function renderAch(){
-  $('achCount').textContent = `${save.ach.length} / ${ACHS.length} açıldı · Her biri ${ACH_REWARD} 🪙`;
+  $('achCount').textContent = `${save.ach.length} / ${ACHS.length} açıldı · Her biri ${ACH_REWARD} 🪙 + 2 💎`;
   const l = $('achList'); l.innerHTML = '';
   for(const a of ACHS){
     const ok = save.ach.includes(a.id);
@@ -625,11 +626,11 @@ function openChest(){
   });
 }
 // Ödül animasyonu: altınlar ekranın ortasından sayaca uçar
-function flyCoins(n, target){
+function flyCoins(n, target, icon='🪙'){
   if(!target) return;
-  const tr = target.getBoundingClientRect(), k = Math.min(14, Math.max(5, n/5|0));
+  const tr = target.getBoundingClientRect(), k = icon === '💎' ? Math.min(8, Math.max(2, n)) : Math.min(14, Math.max(5, n/5|0));
   for(let i=0;i<k;i++){
-    const c = document.createElement('div'); c.className = 'flycoin'; c.textContent = '🪙';
+    const c = document.createElement('div'); c.className = 'flycoin'; c.textContent = icon;
     c.style.left = (W/2 + (Math.random()-.5)*120) + 'px'; c.style.top = (H/2 + (Math.random()-.5)*80) + 'px';
     document.body.appendChild(c);
     setTimeout(() => {
@@ -640,6 +641,22 @@ function flyCoins(n, target){
   }
   target.animate([{ transform:'scale(1)' }, { transform:'scale(1.5)' }, { transform:'scale(1)' }], { duration:400, delay:700 + k*60 });
 }
+
+// ---------- 💎 ELMAS ----------
+// Elmas nadir ikinci para birimidir: başarım, görev, seviye ve özel olaylardan gelir.
+function addGems(n, reason, quiet){
+  if(n <= 0) return;
+  save.gems += n;
+  save.gemLog = [{ n, reason, t: Date.now() }].concat(save.gemLog || []).slice(0, 20);
+  track('gems', n);
+  persist();
+  if(!quiet) toast(`💎 +${n} elmas · ${reason}`);
+  beep(1568,.08,'sine',.08); setTimeout(()=>beep(2093,.18,'sine',.08),80);
+  const tgt = $('menu').classList.contains('on') ? $('mGems') : $('shop').classList.contains('on') ? $('sGems') : null;
+  if(tgt) flyCoins(n, tgt, '💎');
+  if(typeof refreshGems === 'function') refreshGems();
+}
+function refreshGems(){ $('mGems').textContent = save.gems; $('sGems').textContent = save.gems; }
 
 // ---------- PAYLAŞIM ----------
 const GAME_URL = location.origin + location.pathname;
@@ -715,7 +732,7 @@ function countUp(el, to){
 }
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.opacity=1; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.opacity=0,1600); }
 function refreshMenu(){
-  ensureMissions();
+  ensureMissions(); refreshGems();
   $('dotD').classList.toggle('on', dailyReady());
   refreshChest();
   if(CHALLENGE){ $('challenge').style.display = 'block'; $('challenge').textContent = `🎯 Arkadaşın ${CHALLENGE} puan yaptı. Geçebilir misin?`; }
@@ -960,6 +977,7 @@ function levelUp(){
   G.objs = []; G.flare = null; G.flareCD = 5; G.flipped = true; G.trail = []; G.nextT = G.theta + 1.9; G.inv = Math.max(G.inv, 0.8);
   const lb = (G.level - 1) * 10; G.score += lb;
   track('level', G.level);
+  if(G.level % 5 === 0) addGems(1, `Seviye ${G.level}`);
   G.banner = { text:'SEVİYE ' + G.level, sub: `Yön değişti! 🔄  +${lb} puan` + (bonus ? `  +${bonus} 🪙` : ''), t:2.2 };
   shake = 8; G.flash = 1; camPunch(1.12, CX, CY); vib([40,30,40,30,80]);
   beep(523,.12,'triangle',.12); setTimeout(()=>beep(659,.12,'triangle',.12),110); setTimeout(()=>beep(784,.25,'triangle',.12,1046),220);
@@ -1634,7 +1652,7 @@ function renderItems(el, items, ownedKey, selKey, swatch){
   }
 }
 function renderShop(){
-  $('sCoins').textContent = save.coins;
+  $('sCoins').textContent = save.coins; refreshGems();
   renderItems($('shopList'), SKINS, 'owned', 'skin', s => {
     const bg = s.color === 'rainbow' ? 'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)'
              : s.color === 'lava' ? 'radial-gradient(#ffd34d,#ff5a1f,#8a1500)' : s.color;

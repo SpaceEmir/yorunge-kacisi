@@ -12,13 +12,13 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 5. Premium Mağaza ve Elmaslar
 
 ### 5.1 Elmas Para Birimi
-- [ ] **💎 Elmas:** Altından ayrı, nadir ikinci para birimi
-- [ ] **Elmas sayacı:** Menüde ve mağazada altının yanında görünür
-- [ ] **Başarım elması:** Her başarım +2 elmas verir
-- [ ] **Seviye elması:** Tek oyunda her 5 seviyede +1 elmas
-- [ ] **Görev elması:** Her 5. görev ekstra 1 elmas verir
-- [ ] **Elmas animasyonu:** Kazanılan elmas parlayarak sayaca uçar
-- [ ] **Elmas kaydı:** Elmaslar kayıtta ayrı tutulur, eski kayıtlarla uyumlu
+- [x] **💎 Elmas:** Altından ayrı, nadir ikinci para birimi
+- [x] **Elmas sayacı:** Menüde ve mağazada altının yanında görünür
+- [x] **Başarım elması:** Her başarım +2 elmas verir
+- [x] **Seviye elması:** Tek oyunda her 5 seviyede +1 elmas
+- [x] **Görev elması:** Her 5. görev ekstra 1 elmas verir
+- [x] **Elmas animasyonu:** Kazanılan elmas parlayarak sayaca uçar
+- [x] **Elmas kaydı:** Elmaslar kayıtta ayrı tutulur, eski kayıtlarla uyumlu
 
 ### 5.2 Premium Sekmesi
 - [ ] **💎 Premium sekmesi:** Mağazada yeni, parlayan sekme
