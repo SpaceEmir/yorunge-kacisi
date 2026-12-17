@@ -132,6 +132,7 @@ h2{font-size:28px}
   <h2>🏅 Başarımlar</h2>
   <p class="tip" id="achCount"></p>
   <div class="list" id="achList"></div>
+  <button class="btn ghost" id="bStats">📊 İstatistikler</button>
   <button class="btn ghost" data-back="ach">← Geri</button>
 </div>
 
@@ -152,6 +153,13 @@ h2{font-size:28px}
   <button class="btn ghost" data-toggle="vib"></button>
   <p class="tip">Sağ üstteki 🔊 düğmesi bütün sesleri birden kapatır.</p>
   <button class="btn" data-back="settings">← Geri</button>
+</div>
+
+<!-- İSTATİSTİKLER -->
+<div class="screen" id="statsScr">
+  <h2>📊 İstatistikler</h2>
+  <div class="list" id="statList"></div>
+  <button class="btn ghost" id="bStatsBack">← Geri</button>
 </div>
 
 <!-- MAĞAZA -->
@@ -228,14 +236,31 @@ const Ads = {
   // Geçiş reklamı: bittiğinde done() çağrılır.
   showInterstitial(done){ fakeAd(done); }
 };
+
+// ---------- PLATFORM OLAYLARI ----------
+// Oyun platformları (CrazyGames, Poki vb.) oyunun ne zaman oynandığını bilmek ister.
+// Platformun SDK'sını eklediğinde bu fonksiyonların içini doldur. Örnek (CrazyGames):
+//   gameplayStart(){ window.CrazyGames?.SDK.game.gameplayStart(); }
+const Platform = {
+  loadingFinished(){},   // oyun yüklendi
+  gameplayStart(){},     // oyuncu oynamaya başladı / devam etti
+  gameplayStop(){},      // oyun durdu (ölüm, duraklatma, reklam)
+  happyTime(){},         // sevinç anı (yeni rekor)
+};
+
+// Reklam sırasında oyun durur ve bütün sesler kısılır
+let adActive = false;
 function fakeAd(cb){
+  adActive = true; Platform.gameplayStop();
+  if(Music.gain && AC) Music.gain.gain.setTargetAtTime(0, AC.currentTime, .05);
+  const done = () => { adActive = false; cb && cb(); };
   showScreen('ad');
   let n = 3;
   const el = document.getElementById('adCount');
   el.textContent = n;
   const iv = setInterval(()=>{
     n--; el.textContent = n;
-    if(n <= 0){ clearInterval(iv); hideScreen('ad'); cb && cb(); }
+    if(n <= 0){ clearInterval(iv); hideScreen('ad'); done(); }
   }, 1000);
 }
 
@@ -382,6 +407,25 @@ function renderAch(){
   save.achSeen = save.ach.length; persist();
 }
 
+// ---------- İSTATİSTİK EKRANI ----------
+function renderStats(){
+  const st = save.stats, t = st.time || 0;
+  const rows = [
+    ['🎮', 'Toplam oyun', st.games || 0],
+    ['⏱️', 'Toplam oyun süresi', `${Math.floor(t/3600)} sa ${Math.floor(t%3600/60)} dk`],
+    ['🏆', 'En yüksek puan', st.maxScore || 0],
+    ['🌍', 'En yüksek seviye', st.maxLevel || 1],
+    ['🔥', 'En uzun kombo', st.maxCombo ? `${st.maxCombo} yakın kaçış (x${1 + Math.min(st.maxCombo, 4)})` : '-'],
+    ['☄️', 'Geçilen meteor', st.passed || 0],
+    ['⚡', 'Yakın kaçış', st.near || 0],
+    ['💎', 'MÜKEMMEL kaçış', st.perfect || 0],
+    ['🪙', 'Toplanan altın', st.coins || 0],
+    ['🎁', 'Toplanan güçlendirme', st.powers || 0],
+    ['🏅', 'Başarımlar', `${save.ach.length} / ${ACHS.length}`],
+  ];
+  $('statList').innerHTML = rows.map(r => `<div class="card"><div class="ic">${r[0]}</div><div class="tx"><b>${r[1]}</b></div><b>${r[2]}</b></div>`).join('');
+}
+
 // ---------- GÜNLÜK ÖDÜL ----------
 const DAILY = [20, 30, 40, 60, 80, 100, 200];
 function dayStr(offset){ const d = new Date(); d.setDate(d.getDate() + offset); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
@@ -440,7 +484,7 @@ function audio(){
   return AC;
 }
 function beep(freq, dur, type='sine', vol=.12, slideTo=0){
-  if(save.muted || save.sfx === false) return;
+  if(save.muted || save.sfx === false || adActive) return;
   try{
     const A = audio();
     const t = A.currentTime, o = A.createOscillator(), g = A.createGain();
@@ -459,7 +503,7 @@ const Music = {
   timer:null, next:0, step:0, gain:null,
   SCALE:[0,3,5,7,10],
   ROOTS:[0, -4, -7, -2],          // Am - F - D - G hissi
-  wanted(){ return !save.muted && save.music !== false && (state === 'play' || state === 'menu'); },
+  wanted(){ return !save.muted && !adActive && save.music !== false && (state === 'play' || state === 'menu'); },
   bpm(){ return state === 'play' && G ? Math.min(168, 104 + (G.level-1)*6 + (G.mode === 'turbo' ? 16 : 0)) : 92; },
   start(){
     if(this.timer) return;
@@ -719,7 +763,7 @@ function startGame(){
   rand2 = mode === 'daily' ? seededRand(hashStr('gunes-' + todayStr())) : Math.random;
   newGame(); G.mode = mode; G.shield = upg('shield') > 0; hideAll(); floaters = [];
   $('hud').classList.add('on'); $('pauseBtn').classList.add('on');
-  state = 'play';
+  state = 'play'; Platform.gameplayStart();
   updateHud();
   beep(520,.12,'triangle',.1,780);
 }
@@ -923,6 +967,7 @@ function levelUp(){
 }
 
 function die(){
+  Platform.gameplayStop();
   state = 'dying'; dieTimer = 0.75; shake = 14; timeScale = 0.15;
   const p = playerPos();
   camPunch(1.3, p.x, p.y);
@@ -934,7 +979,7 @@ function die(){
 
 function showOver(){
   state = 'over';
-  if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); track('games', 1); if(G.mode) track('mode_' + G.mode, 1); }
+  if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); track('games', 1); track('time', Math.round(G.time)); if(G.mode) track('mode_' + G.mode, 1); }
   track('score', G.score);
   const best = modeBest(G.mode);
   if(G.isNew === undefined) G.isNew = G.score > best;
@@ -947,7 +992,7 @@ function showOver(){
   $('oLevel').textContent = G.level;
   $('oNear').textContent = G.nears;
   $('oNew').style.display = G.isNew && G.score>0 ? 'block' : 'none';
-  if(G.isNew && G.score > 0 && !G.confetti){ G.confetti = true; confetti(); }
+  if(G.isNew && G.score > 0 && !G.confetti){ G.confetti = true; confetti(); Platform.happyTime(); }
   $('bContinue').hidden = G.continued || G.mode === 'zen';
   $('bDouble').hidden = G.doubled || G.coins === 0;
   $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on');
@@ -1522,14 +1567,14 @@ addEventListener('keydown', e => {
   }
 });
 document.addEventListener('visibilitychange', () => {
-  if(document.hidden && state === 'play'){ state = 'pause'; showScreen('pause'); }
+  if(document.hidden && state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); }
 });
 
 // ---------- BUTONLAR ----------
 $('bPlay').onclick = startGame;
-$('pauseBtn').onclick = (e) => { e.stopPropagation(); if(state === 'play'){ state = 'pause'; showScreen('pause'); } };
+$('pauseBtn').onclick = (e) => { e.stopPropagation(); if(state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); } };
 $('bEnd').onclick = () => { hideScreen('pause'); G.continued = true; showOver(); };
-$('bResume').onclick = () => { hideScreen('pause'); last = performance.now(); state = 'play'; };
+$('bResume').onclick = () => { hideScreen('pause'); last = performance.now(); state = 'play'; Platform.gameplayStart(); };
 $('bAgain').onclick = () => {
   // Adil reklam: oyunun ilk 2 dakikasında ve çok kısa oyunlardan sonra geçiş reklamı yok
   if(G && G.time >= 20) runsSinceAd++;
@@ -1545,7 +1590,7 @@ $('bContinue').onclick = () => {
     G.objs = G.objs.filter(o => !(o.type==='rock' && o.th < G.theta + 1.6));
     G.inv = 1.5; G.trail = [];
     $('hud').classList.add('on'); $('pauseBtn').classList.add('on');
-    state = 'play'; last = performance.now();
+    state = 'play'; last = performance.now(); Platform.gameplayStart();
   });
 };
 $('bDouble').onclick = () => {
@@ -1653,6 +1698,8 @@ function renderUpg(){
 }
 // ---------- MENÜ DÜĞMELERİ ----------
 $('bChest').onclick = openChest;
+$('bStats').onclick = () => { hideScreen('ach'); renderStats(); showScreen('statsScr'); };
+$('bStatsBack').onclick = () => { hideScreen('statsScr'); renderAch(); showScreen('ach'); };
 $('bShare').onclick = shareScore;
 $('bSettings').onclick = () => { hideScreen('menu'); refreshToggles(); showScreen('settings'); };
 $('bDaily').onclick = () => { hideScreen('menu'); renderDaily(); showScreen('daily'); };
@@ -1665,6 +1712,8 @@ $('bShopBack').onclick = () => { hideScreen('shop'); refreshMenu(); showScreen('
 
 refreshMenu();
 if(dailyReady()){ hideScreen('menu'); renderDaily(); showScreen('daily'); }
+
+Platform.loadingFinished();
 
 // ---------- UYGULAMA GİBİ ÇALIŞMA (PWA) ----------
 // İnternetsiz oynama için önbellek

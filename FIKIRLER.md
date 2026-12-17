@@ -114,6 +114,6 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **İnternetsiz oynama:** Bir kez açılınca internet olmadan da çalışır
 
 ### 4.5 İstatistik ve Platform Hazırlığı
-- [ ] **İstatistik ekranı:** Toplam oyun, toplam meteor, en uzun kombo, toplam altın
-- [ ] **Platform olayları:** Reklam platformlarının istediği "oyun başladı / bitti" kancaları
-- [ ] **Reklamda sessizlik:** Reklam sırasında oyun sesleri kısılır ve oyun durur
+- [x] **İstatistik ekranı:** Toplam oyun, toplam meteor, en uzun kombo, toplam altın
+- [x] **Platform olayları:** Reklam platformlarının istediği "oyun başladı / bitti" kancaları
+- [x] **Reklamda sessizlik:** Reklam sırasında oyun sesleri kısılır ve oyun durur
