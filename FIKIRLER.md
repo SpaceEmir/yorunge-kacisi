@@ -85,9 +85,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Sayan puan:** Oyun sonunda puan sıfırdan sayarak yükselir
 
 ### 3.5 Geri Bildirim
-- [ ] **Titreşim desenleri:** Yakın kaçış, güçlendirme ve ölüm için farklı titreşimler
-- [ ] **Rekor konfetisi:** Yeni rekorda ekranda konfeti
-- [ ] **Yavaş çekim ölüm:** Çarpınca zaman bir anlığına yavaşlar
+- [x] **Titreşim desenleri:** Yakın kaçış, güçlendirme ve ölüm için farklı titreşimler
+- [x] **Rekor konfetisi:** Yeni rekorda ekranda konfeti
+- [x] **Yavaş çekim ölüm:** Çarpınca zaman bir anlığına yavaşlar
 
 ---
 
