@@ -70,9 +70,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Uzak manzara:** Arkada yavaşça dönen uzak galaksi ve küçük bir ay
 
 ### 3.2 Efektler
-- [ ] **Hız çizgileri:** Hız arttıkça ekranda akan çizgiler
-- [ ] **Meteor parçalanması:** Patlayan meteorlar taş parçalarına ayrılır
-- [ ] **Kamera yakınlaşması:** Seviye atlarken ve ölünce kısa yakınlaşma
+- [x] **Hız çizgileri:** Hız arttıkça ekranda akan çizgiler
+- [x] **Meteor parçalanması:** Patlayan meteorlar taş parçalarına ayrılır
+- [x] **Kamera yakınlaşması:** Seviye atlarken ve ölünce kısa yakınlaşma
 
 ### 3.3 Müzik
 - [ ] **Arka plan ritmi:** Kodla üretilen basit, döngülü uzay müziği
