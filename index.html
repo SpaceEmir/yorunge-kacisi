@@ -35,6 +35,20 @@ h2{font-size:28px}
 .mode{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .mode.sel{border-color:#7cf;background:rgba(119,204,255,.18)}
 #mute{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;z-index:5}
+.iconRow{display:flex;gap:10px}
+.ibtn{width:64px;height:58px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;position:relative;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ibtn small{font-size:10px;opacity:.8;font-weight:600}
+.dot{position:absolute;top:-5px;right:-5px;background:#ff4d6d;color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;font-weight:800;display:none}
+.dot.on{display:block}
+.list{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;max-height:60vh;overflow-y:auto}
+.card{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center}
+.card .ic{font-size:26px}
+.card .tx{flex:1}
+.card .tx b{display:block;font-size:15px}
+.card .tx span{font-size:12px;opacity:.7}
+.bar{height:7px;background:rgba(255,255,255,.15);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#3dffa0;border-radius:4px}
+.card.lock{opacity:.45;filter:grayscale(1)}
 #shopList{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:360px}
 .item{background:rgba(255,255,255,.07);border:2px solid transparent;border-radius:14px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-family:inherit;font-size:15px}
 .item.sel{border-color:#7cf}
@@ -63,7 +77,18 @@ h2{font-size:28px}
   <p class="tip" id="modeDesc"></p>
   <div class="stats"><span>🏆 <b id="mBest">0</b></span><span>🪙 <b id="mCoins">0</b></span></div>
   <button class="btn" id="bPlay">▶ OYNA</button>
-  <button class="btn ghost" id="bShop">🚀 Roketler</button>
+  <div class="iconRow">
+    <button class="ibtn" id="bShop">🛒<small>Mağaza</small></button>
+    <button class="ibtn" id="bMissions">🎯<small>Görevler</small><span class="dot" id="dotM"></span></button>
+  </div>
+</div>
+
+<!-- GÖREVLER -->
+<div class="screen" id="missions">
+  <h2>🎯 Görevler</h2>
+  <p class="tip">Görevler oyunlar boyunca birikir. Biten görev altın verir ve yenisi gelir.</p>
+  <div class="list" id="missionList"></div>
+  <button class="btn ghost" data-back="missions">← Geri</button>
 </div>
 
 <!-- MAĞAZA -->
@@ -133,7 +158,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, recent:[], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, recent:[], missions:[], mLevel:0, stats:{}, mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -169,6 +194,58 @@ function setModeBest(m, v){
   if(m === 'normal') save.best = v;
   else if(m === 'daily') save.daily = { day: todayStr(), best: v };
   else save.bests[m] = v;
+}
+
+// ---------- GÖREVLER VE İSTATİSTİK ----------
+const MISSION_TYPES = {
+  passed:  { icon:'☄️', text:n=>`${n} meteor geç`,               base:40, step:20 },
+  near:    { icon:'⚡', text:n=>`${n} yakın kaçış yap`,          base:5,  step:3  },
+  coins:   { icon:'🪙', text:n=>`${n} altın topla`,              base:25, step:15 },
+  level:   { icon:'🌍', text:n=>`Tek oyunda seviye ${n}'e ulaş`, base:3,  step:1, max:true },
+  perfect: { icon:'💎', text:n=>`${n} MÜKEMMEL kaçış yap`,       base:2,  step:1  },
+  powers:  { icon:'🎁', text:n=>`${n} güçlendirme topla`,        base:3,  step:2  },
+  games:   { icon:'🎮', text:n=>`${n} oyun oyna`,                base:3,  step:1  },
+};
+const STAT_MAX = { level:'maxLevel', score:'maxScore', combo:'maxCombo' };
+function newMission(exclude){
+  const keys = Object.keys(MISSION_TYPES).filter(k => !exclude.includes(k));
+  const k = keys[Math.random()*keys.length|0], t = MISSION_TYPES[k], lv = save.mLevel;
+  return { type:k, target: t.base + t.step*Math.floor(lv/2), prog:0, reward: 30 + lv*10 };
+}
+function ensureMissions(){
+  save.missions = save.missions.filter(m => !m.done);
+  while(save.missions.length < 3) save.missions.push(newMission(save.missions.map(m=>m.type)));
+}
+// Her olay buradan geçer: istatistik, görev ve başarımlar güncellenir
+function track(type, n){
+  const st = save.stats;
+  if(STAT_MAX[type]) st[STAT_MAX[type]] = Math.max(st[STAT_MAX[type]] || 0, n);
+  else st[type] = (st[type] || 0) + n;
+  let changed = false;
+  for(const m of save.missions){
+    if(m.type !== type || m.done) continue;
+    const t = MISSION_TYPES[m.type];
+    m.prog = t.max ? Math.max(m.prog, n) : m.prog + n;
+    if(m.prog >= m.target){
+      m.done = true; changed = true;
+      save.coins += m.reward;
+      if(G && state === 'play') G.coins += m.reward;
+      toast(`🎯 Görev tamam: ${t.text(m.target)}  +${m.reward} 🪙`);
+      beep(784,.1,'triangle',.1); setTimeout(()=>beep(1046,.2,'triangle',.1),100);
+      save.mLevel++;
+    }
+  }
+  if(changed){ ensureMissions(); if(G && state === 'play') updateHud(); }
+  if(typeof checkAch === 'function') checkAch();
+}
+function renderMissions(){
+  ensureMissions();
+  const l = $('missionList'); l.innerHTML = '';
+  for(const m of save.missions){
+    const t = MISSION_TYPES[m.type], pct = Math.min(100, m.prog/m.target*100);
+    l.insertAdjacentHTML('beforeend', `<div class="card"><div class="ic">${t.icon}</div><div class="tx"><b>${t.text(m.target)}</b>
+      <span>${Math.min(m.prog,m.target)} / ${m.target} · Ödül: ${m.reward} 🪙</span><div class="bar"><i style="width:${pct}%"></i></div></div></div>`);
+  }
 }
 
 // ---------- GÜÇLENDİRMELER ----------
@@ -238,6 +315,8 @@ function hideScreen(id){ $(id).classList.remove('on'); }
 function hideAll(){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); }
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.opacity=1; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.opacity=0,1600); }
 function refreshMenu(){
+  ensureMissions();
+  $('dotM').classList.toggle('on', false);
   $('mBest').textContent = modeBest(save.mode); $('mCoins').textContent = save.coins;
   const box = $('modes'); box.innerHTML = '';
   for(const k in MODES){
@@ -474,6 +553,7 @@ function levelUp(){
   G.flipAng = a; G.flipTh = G.theta; G.dir *= -1;
   G.objs = []; G.flare = null; G.flareCD = 5; G.flipped = true; G.trail = []; G.nextT = G.theta + 1.9; G.inv = Math.max(G.inv, 0.8);
   const lb = (G.level - 1) * 10; G.score += lb;
+  track('level', G.level);
   G.banner = { text:'SEVİYE ' + G.level, sub: `Yön değişti! 🔄  +${lb} puan` + (bonus ? `  +${bonus} 🪙` : ''), t:2.2 };
   shake = 8; G.flash = 1;
   beep(523,.12,'triangle',.12); setTimeout(()=>beep(659,.12,'triangle',.12),110); setTimeout(()=>beep(784,.25,'triangle',.12,1046),220);
@@ -491,7 +571,8 @@ function die(){
 
 function showOver(){
   state = 'over';
-  if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); }
+  if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); track('games', 1); if(G.mode) track('mode_' + G.mode, 1); }
+  track('score', G.score);
   const best = modeBest(G.mode);
   if(G.isNew === undefined) G.isNew = G.score > best;
   if(G.score > best) setModeBest(G.mode, G.score);
@@ -540,6 +621,10 @@ function onRockPassed(o){
     beep(500 + Math.min(G.streak,8)*90, .12, 'triangle', .1);
     if(G.streak === 4) toast('🔥 KOMBO USTASI! x5');
   }
+  track('passed', 1);
+  if(near) track('near', 1);
+  if(perfect) track('perfect', 1);
+  if(near) track('combo', G.streak);
   const m = mult();
   G.score += m;
   if(m > 1 && !near) floatText(p.x, p.y - 26, '+' + m, '#ffd34d', 16);
@@ -549,6 +634,7 @@ function onRockPassed(o){
 
 function takePower(o, x, y){
   const P = POWERS[o.kind];
+  track('powers', 1);
   if(o.kind === 'shield') G.shield = true;
   if(o.kind === 'magnet') G.magnet = MAGNET_TIME;
   if(o.kind === 'slow')   G.slow = SLOW_TIME;
@@ -606,7 +692,7 @@ function update(dt){
         const op = objPos(o), dist = Math.hypot(op.x-p.x, op.y-p.y);
         if(o.type === 'coin' && (dist < coinR()+pr || o.pull >= 1)){
           const v = (G.dbl > 0 ? 2 : 1) * (G.mode === 'turbo' ? 2 : 1);
-          o.dead = true; G.coins += v; save.coins += v; updateHud();
+          o.dead = true; G.coins += v; save.coins += v; updateHud(); track('coins', v);
           if(v > 1) floatText(op.x, op.y - 14, '+' + v, '#ffd34d', 14);
           G.chain++;
           if(G.chain % 10 === 0){
@@ -970,6 +1056,8 @@ function renderShop(){
     list.appendChild(b);
   }
 }
+$('bMissions').onclick = () => { hideScreen('menu'); renderMissions(); showScreen('missions'); };
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { hideScreen(b.dataset.back); refreshMenu(); showScreen('menu'); });
 $('bShop').onclick = () => { hideScreen('menu'); renderShop(); showScreen('shop'); };
 $('bShopBack').onclick = () => { hideScreen('shop'); refreshMenu(); showScreen('menu'); };
 

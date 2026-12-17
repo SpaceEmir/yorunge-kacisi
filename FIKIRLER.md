@@ -36,9 +36,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 ## 2. İlerleme ve Ödüller
 
 ### 2.1 Görevler
-- [ ] **3 aktif görev:** Örneğin "50 meteor geç", "5 yakın kaçış yap", "20 altın topla"
-- [ ] **Görev ödülü:** Biten görev altın verir ve yerine yeni görev gelir
-- [ ] **Görev ekranı:** Menüde ilerleme çubuklarıyla görev listesi
+- [x] **3 aktif görev:** Örneğin "50 meteor geç", "5 yakın kaçış yap", "20 altın topla"
+- [x] **Görev ödülü:** Biten görev altın verir ve yerine yeni görev gelir
+- [x] **Görev ekranı:** Menüde ilerleme çubuklarıyla görev listesi
 
 ### 2.2 Başarımlar
 - [ ] **Rozetler:** 12 başarım (ilk oyun, 100 puan, seviye 10, 50 yakın kaçış vb.)
