@@ -133,22 +133,22 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 - [x] **Güçlendirme birleştirme:** İki güç aynı anda alınınca özel efekt
 
 ### 6.5 Kombo II
-- [ ] **Kombo seviyeleri:** x5'ten sonra x6-x10 (zor)
-- [ ] **Kombo ateşi:** Yüksek komboda roket alev alır
-- [ ] **Kombo kurtarma:** Kombo bitmeden altın toplayınca süre uzar
-- [ ] **Kombo rekor:** En yüksek kombo ayrı rekor
-- [ ] **Kombo sesi:** Her kademede farklı nota
-- [ ] **Kombo patlaması:** x10'da tüm meteorlar patlar
-- [ ] **Kombo göstergesi:** Daire şeklinde süre göstergesi
+- [x] **Kombo seviyeleri:** x5'ten sonra x6-x10 (zor)
+- [x] **Kombo ateşi:** Yüksek komboda roket alev alır
+- [x] **Kombo kurtarma:** Kombo bitmeden altın toplayınca süre uzar
+- [x] **Kombo rekor:** En yüksek kombo ayrı rekor
+- [x] **Kombo sesi:** Her kademede farklı nota
+- [x] **Kombo patlaması:** x10'da tüm meteorlar patlar
+- [x] **Kombo göstergesi:** Daire şeklinde süre göstergesi
 
 ### 6.6 Gezegen Olayları
-- [ ] **Meteor yağmuru dalgası:** 10 sn yoğun meteor, sonra ödül
-- [ ] **Altın kuşağı:** İki yörünge de altınla dolar
-- [ ] **Karanlık bölge:** Ekran kararır, sadece roket ışığı
-- [ ] **Yerçekimi tersine:** Yörünge geçişi ters çalışır (uyarılı)
-- [ ] **Hız patlaması:** 5 sn hız artar, puan 2 katı
-- [ ] **Sakin bölge:** 5 sn hiç meteor yok, nefes al
-- [ ] **Olay duyurusu:** Her olay öncesi büyük yazı
+- [x] **Meteor yağmuru dalgası:** 10 sn yoğun meteor, sonra ödül
+- [x] **Altın kuşağı:** İki yörünge de altınla dolar
+- [x] **Karanlık bölge:** Ekran kararır, sadece roket ışığı
+- [x] **Yerçekimi tersine:** Yörünge geçişi ters çalışır (uyarılı)
+- [x] **Hız patlaması:** 5 sn hız artar, puan 2 katı
+- [x] **Sakin bölge:** 5 sn hiç meteor yok, nefes al
+- [x] **Olay duyurusu:** Her olay öncesi büyük yazı
 
 ### 6.7 Kontrol Seçenekleri
 - [ ] **Dokunma bölgesi:** Tüm ekran veya sadece alt yarı

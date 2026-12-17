@@ -240,7 +240,7 @@ h2{font-size:28px}
   <div class="big" id="oScore">0</div>
   <div id="oNew" style="color:#ffd34d;font-weight:800;display:none">✨ YENİ REKOR! ✨</div>
   <div class="stats"><span>🏆 <b id="oBest">0</b></span><span>🪙 +<b id="oCoins">0</b></span></div>
-  <div class="stats" style="font-size:14px;opacity:.8"><span>🌍 Seviye <b id="oLevel">1</b></span><span>⚡ Yakın kaçış <b id="oNear">0</b></span></div>
+  <div class="stats" style="font-size:14px;opacity:.8"><span>🌍 Seviye <b id="oLevel">1</b></span><span>⚡ Yakın kaçış <b id="oNear">0</b></span><span>🔥 En iyi kombo <b id="oCombo">x1</b></span></div>
   <button class="btn green" id="bContinue">🎬 Reklam izle, devam et</button>
   <button class="btn gold" id="bDouble">🎬 Altınları 2 katına çıkar</button>
   <button class="btn" id="bAgain">↻ Tekrar Oyna</button>
@@ -958,7 +958,8 @@ function newGame(){
   };
 }
 const angOf = th => G.flipAng + G.dir*(th - G.flipTh);
-const mult  = () => 1 + Math.min(G.streak, 4);
+const MAX_MULT = 10;
+const mult  = () => 1 + Math.min(G.streak, MAX_MULT - 1);
 
 function startGame(){
   const mode = save.mode;
@@ -985,7 +986,7 @@ function switchRing(dir = 0){
   let to;
   if(n === 2) to = 1 - G.ring;
   else if(dir === 0) to = G.ring < n-1 ? G.ring + 1 : 0;
-  else to = Math.max(0, Math.min(n-1, G.ring + dir));
+  else { if(evOn('rev')) dir = -dir; to = Math.max(0, Math.min(n-1, G.ring + dir)); }
   if(to === G.ring) return;
   G.switchFrom = G.ring; G.switchTh = G.theta;
   G.ring = to;
@@ -997,6 +998,8 @@ function switchRing(dir = 0){
 // ---------- NESNE ÜRETİMİ (desenler) ----------
 const rnd = () => rand()*nRings() | 0;
 // verilen yörünge dışında rastgele bir yörünge
+// r ve o dışındaki yörünge (3 yörüngede)
+const other2 = (r, o) => [0,1,2].find(k => k !== r && k !== o) ?? r;
 const other = r => { const n = nRings(); let o = rand()*(n-1) | 0; return o >= r ? o + 1 : o; };
 function addRock(th, ring, extra){
   // güneş patlaması sırasında güvenli yörüngeye meteor yerine altın koy
@@ -1018,7 +1021,7 @@ function seededRand(seed){
 
 function gap(){
   const soft = G.passed < 8 ? 0.6*(1 - G.passed/8) : 0;   // yumuşak başlangıç
-  return Math.max(0.85, 1.25 - G.passed*0.012) + soft;
+  return Math.max(0.85, 1.25 - G.passed*0.012 - (evOn('wave') ? 0.25 : 0)) + soft;
 }
 
 // DESEN TABLOSU: hangi seviyeden itibaren hangi desen ne sıklıkta çıkar
@@ -1146,6 +1149,47 @@ function floatText(x, y, text, color='#fff', size=20){
   floaters.push({ x, y, text, color, size, t:1 });
 }
 
+// ---------- GEZEGEN OLAYLARI ----------
+const EVENTS = {
+  wave:  { name:'☄️ METEOR DALGASI!', time:10, color:'#ff8a3d' },
+  belt:  { name:'🪙 ALTIN KUŞAĞI!',   time:5,  color:'#ffd34d' },
+  dark:  { name:'🌑 KARANLIK BÖLGE!', time:8,  color:'#8888aa' },
+  rev:   { name:'🔃 TERS KONTROL!',   time:8,  color:'#c38bff', three:true },
+  speed: { name:'⚡ HIZ PATLAMASI! x2 puan', time:5, color:'#7cf' },
+  calm:  { name:'😌 SAKİN BÖLGE',     time:5,  color:'#3dffa0' },
+};
+function updateEvent(dt){
+  if(G.mode === 'zen' && !G.ev) { /* zen'de de olaylar olur */ }
+  if(!G.ev){
+    if(G.level < 3 || G.flare) return;
+    G.eventCD = (G.eventCD ?? 20) - dt;
+    if(G.eventCD > 0) return;
+    const keys = Object.keys(EVENTS).filter(k => !EVENTS[k].three || G.three);
+    const k = keys[rand2()*keys.length | 0];
+    G.ev = { kind:k, phase:'warn', t:1.5 };
+    G.banner = { text: EVENTS[k].name, sub: 'geliyor…', t:1.6 };
+    beep(660,.12,'triangle',.08); setTimeout(()=>beep(660,.12,'triangle',.08),180);
+    return;
+  }
+  const e = G.ev; e.t -= dt;
+  if(e.phase === 'warn' && e.t <= 0){
+    e.phase = 'on'; e.t = EVENTS[e.kind].time;
+    if(e.kind === 'belt'){
+      for(let th = G.theta + 1; th < G.theta + 3.2; th += 0.3)
+        for(let r=0;r<nRings();r++) if(!G.objs.some(o => o.type === 'rock' && o.ring === r && Math.abs(o.th - th) < 0.25)) addCoin(th, r);
+    }
+    if(e.kind === 'calm'){
+      const end = G.theta + G.omega*5 + 1;
+      for(const o of G.objs) if(o.type === 'rock' && !o.passed && o.th > G.theta + 0.3 && o.th < end){ o.type = 'coin'; o.wander = o.sat = false; if(o.ring < 0) o.ring = 0; }
+      G.nextT = Math.max(G.nextT, end);
+    }
+  } else if(e.phase === 'on' && e.t <= 0){
+    if(e.kind === 'wave'){ G.coins += 30; save.coins += 30; updateHud(); const p = playerPos(); floatText(p.x, p.y - 30, 'DALGA ATLATILDI! +30 🪙', '#ffd34d', 18); }
+    G.ev = null; G.eventCD = 22 + rand2()*12;
+  }
+}
+const evOn = k => G && G.ev && G.ev.kind === k && G.ev.phase === 'on';
+
 // ---------- GÜNEŞ PATLAMASI ----------
 function startFlare(){
   const n = nRings(), ring = rand2()*n | 0; let safe = rand2()*(n-1) | 0; if(safe >= ring) safe++;
@@ -1257,6 +1301,7 @@ function showOver(){
   $('oCoins').textContent = G.coins;
   $('oLevel').textContent = G.level;
   $('oNear').textContent = G.nears;
+  $('oCombo').textContent = 'x' + (1 + Math.min(G.bestStreak || 0, MAX_MULT - 1));
   $('oNew').style.display = G.isNew && G.score>0 ? 'block' : 'none';
   if(G.isNew && G.score > 0 && !G.confetti){ G.confetti = true; confetti(); Platform.happyTime();
     if(save.recordGemDay !== todayStr() && G.score >= 50){ save.recordGemDay = todayStr(); addGems(1, 'Yeni rekor!'); } }
@@ -1349,7 +1394,7 @@ function onRockPassed(o){
   const near = o.ring !== G.ring && G.switchFrom === o.ring && (G.theta - G.switchTh) < 0.6;
   const perfect = near && (G.theta - G.switchTh) < 0.42;
   if(near){
-    G.streak++; G.nears++; G.comboT = 3; G.flash = Math.max(G.flash, .5);
+    G.streak++; G.nears++; G.comboT = 3; G.bestStreak = Math.max(G.bestStreak || 0, G.streak); G.flash = Math.max(G.flash, .5);
     vib(perfect ? [20,30,20] : 15);
     if(perfect){
       G.perfects++; G.score += 5; G.flash = 1;
@@ -1359,12 +1404,13 @@ function onRockPassed(o){
     floatText(p.x, p.y - 26, G.streak >= 2 ? `YAKIN! x${mult()}` : 'YAKIN!', '#3dffa0', 22);
     beep(500 + Math.min(G.streak,8)*90, .12, 'triangle', .1);
     if(G.streak === 4) toast('🔥 KOMBO USTASI! x5');
+    if(G.streak === 9){ toast('💥 KOMBO PATLAMASI! x10'); bombAll(); floatText(CX, CY - R2 - 30, '💥 KOMBO PATLAMASI!', '#ff5af0', 26); }
   }
   track('passed', 1);
   if(near) track('near', 1);
   if(perfect) track('perfect', 1);
   if(near) track('combo', G.streak);
-  const m = mult();
+  const m = mult() * (evOn('speed') ? 2 : 1);
   G.score += m;
   if(m > 1 && !near) floatText(p.x, p.y - 26, '+' + m, '#ffd34d', 16);
   updateHud(); bumpScore();
@@ -1417,7 +1463,7 @@ function update(dt){
   if(state === 'play'){
     const ease = G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
     if(G.stop > 0) G.omega = 0.15;
-    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1);
+    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*14);
@@ -1436,6 +1482,7 @@ function update(dt){
     if(G.comboT > 0){ G.comboT -= dt; if(G.comboT <= 0 && G.streak > 0){ G.streak = 0; } }
     G.flipped = false; G.time += dt;
     updateFlare(dt);
+    updateEvent(dt);
     if(state !== 'play') return;
     spawnAhead();
     if(G.rain > 0) for(const o of G.objs){ if(o.type === 'rock' && !o.passed && o.th - G.theta < 1.6 && o.th > G.theta + 0.3){ o.type = 'coin'; o.wander = o.sat = false; if(o.ring < 0) o.ring = 0; } }
@@ -1492,6 +1539,7 @@ function update(dt){
           o.dead = true; G.coins += v; save.coins += v; updateHud(); track('coins', v);
           if(v > 1) floatText(op.x, op.y - 14, '+' + v, '#ffd34d', 14);
           G.chain++;
+          if(G.streak > 0) G.comboT = Math.min(3, G.comboT + 0.5);   // kombo kurtarma
           if(G.chain % 10 === 0){
             G.coins += 5; save.coins += 5; updateHud();
             floatText(op.x, op.y - 34, `🔗 ZİNCİR ${G.chain}! +5`, '#ffd34d', 18);
@@ -1769,6 +1817,7 @@ function draw(){
         ctx.globalAlpha = .4; drawRocket(CX + Math.cos(a)*r, CY + Math.sin(a)*r, a + G.dir*Math.PI/2, '#c8f'); ctx.globalAlpha = 1; }
     }
     if(G.turbo > 0){ burst(p.x, p.y, '#ff8a3d', 2, 80); }
+    if(G.streak >= 5 && state === 'play'){ particles.push({ x:p.x+(Math.random()-.5)*8, y:p.y+(Math.random()-.5)*8, vx:(Math.random()-.5)*30, vy:-40-Math.random()*40, life:.7, decay:2.4, color:`hsl(${20+Math.random()*30},100%,60%)`, size:2+Math.random()*3 }); }
     if(G.magnet > 0){
       ctx.strokeStyle = `rgba(255,90,138,${.25+.2*Math.sin(T*10)})`; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(p.x, p.y, playerR()*2.4 + Math.sin(T*8)*3, 0, Math.PI*2); ctx.stroke();
@@ -1828,6 +1877,11 @@ function draw(){
   ctx.globalAlpha = 1;
   ctx.restore();
 
+  if(G && state === 'play' && evOn('dark')){
+    const p = playerPos(), g = ctx.createRadialGradient(p.x, p.y, PR*.6, p.x, p.y, PR*3.2);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,5,.93)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  }
   if(G && (state === 'play' || state === 'pause')) drawHudCanvas();
   const jOn = G && state === 'play' && G.level >= 6;
   $('jumpBtn').classList.toggle('on', !!jOn); if(jOn) $('jumpBtn').classList.toggle('cd', G.jumpCD > 0);
@@ -1847,11 +1901,13 @@ function drawHudCanvas(){
   ctx.textAlign = 'center';
   // kombo
   if(G.streak > 0){
-    ctx.font = '800 20px system-ui, sans-serif';
-    ctx.fillStyle = `hsl(${140 - G.streak*25},100%,60%)`;
-    ctx.fillText(`KOMBO x${mult()}`, CX, 80);
-    ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(CX-50, 88, 100, 5);
-    ctx.fillStyle = `hsl(${140 - G.streak*25},100%,60%)`; ctx.fillRect(CX-50, 88, 100*Math.max(0,G.comboT/3), 5);
+    // daire şeklinde kombo süresi göstergesi
+    const hueC = Math.max(-80, 140 - G.streak*25), colC = `hsl(${(hueC+360)%360},100%,60%)`;
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(CX, 96, 22, 0, Math.PI*2); ctx.stroke();
+    ctx.strokeStyle = colC; ctx.beginPath(); ctx.arc(CX, 96, 22, -Math.PI/2, -Math.PI/2 + Math.PI*2*Math.max(0, G.comboT/3)); ctx.stroke();
+    ctx.font = `900 ${G.streak >= 9 ? 18 : 16}px system-ui, sans-serif`; ctx.fillStyle = colC;
+    ctx.fillText(`x${mult()}`, CX, 102);
   }
   // altın zinciri
   if(G.chain >= 3){
@@ -1886,6 +1942,10 @@ function drawHudCanvas(){
     ctx.font = '18px system-ui'; ctx.fillStyle = '#fff'; ctx.fillText(a[0], x, y+6);
   });
 
+  if(G.ev && G.ev.phase === 'on'){
+    const E = EVENTS[G.ev.kind]; ctx.font = '700 13px system-ui, sans-serif'; ctx.fillStyle = E.color; ctx.textAlign = 'center';
+    ctx.fillText(`${E.name.split('!')[0]} · ${Math.ceil(G.ev.t)} sn`, CX, H - 82);
+  }
   // seviye yazısı
   if(G.banner){
     const b = G.banner, a = Math.min(1, b.t*2, (2.2-b.t)*4);
