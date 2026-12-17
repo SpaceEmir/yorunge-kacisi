@@ -41,9 +41,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Görev ekranı:** Menüde ilerleme çubuklarıyla görev listesi
 
 ### 2.2 Başarımlar
-- [ ] **Rozetler:** 12 başarım (ilk oyun, 100 puan, seviye 10, 50 yakın kaçış vb.)
-- [ ] **Kilit açılma bildirimi:** Oyun içinde "🏅 Başarım açıldı!" yazısı
-- [ ] **Başarımlar ekranı:** Açılan ve kilitli rozetlerin listesi
+- [x] **Rozetler:** 12 başarım (ilk oyun, 100 puan, seviye 10, 50 yakın kaçış vb.)
+- [x] **Kilit açılma bildirimi:** Oyun içinde "🏅 Başarım açıldı!" yazısı
+- [x] **Başarımlar ekranı:** Açılan ve kilitli rozetlerin listesi
 
 ### 2.3 Günlük Ödül
 - [ ] **Günlük giriş ödülü:** Her gün ilk girişte altın
