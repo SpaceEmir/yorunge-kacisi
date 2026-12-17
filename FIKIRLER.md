@@ -525,85 +525,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 11. Sezon Kartı
 
 ### 11.1 Sezon Yapısı
-- [ ] **30 günlük sezon:** Ay başında başlar
-- [ ] **Sezon adı ve teması:** Her sezona isim
-- [ ] **Sezon geri sayımı:** Kalan gün
-- [ ] **Sezon XP'si:** Oynadıkça dolar
-- [ ] **30 kademe:** Her kademede ödül
-- [ ] **Sezon sonu:** İlerleme sıfırlanır, ödüller kalır
-- [ ] **Sezon özeti:** Bitince özet ekranı
+- [x] **30 günlük sezon:** Ay başında başlar
+- [x] **Sezon adı ve teması:** Her sezona isim
+- [x] **Sezon geri sayımı:** Kalan gün
+- [x] **Sezon XP'si:** Oynadıkça dolar
+- [x] **30 kademe:** Her kademede ödül
+- [x] **Sezon sonu:** İlerleme sıfırlanır, ödüller kalır
+- [x] **Sezon özeti:** Bitince özet ekranı
 
 ### 11.2 Ücretsiz Yol
-- [ ] **Ücretsiz ödüller:** Altın, iz, rozet
-- [ ] **Ödül al düğmesi:** Kademe dolunca
-- [ ] **Toplu al:** Hepsini birden al
-- [ ] **Kilitli kademe görünümü:** Gri
-- [ ] **Sonraki ödül:** Menüde küçük gösterge
-- [ ] **Ücretsiz roket:** 30. kademe
-- [ ] **İlerleme çubuğu:** Kademe arası
+- [x] **Ücretsiz ödüller:** Altın, iz, rozet
+- [x] **Ödül al düğmesi:** Kademe dolunca
+- [x] **Toplu al:** Hepsini birden al
+- [x] **Kilitli kademe görünümü:** Gri
+- [x] **Sonraki ödül:** Menüde küçük gösterge
+- [x] **Ücretsiz roket:** 30. kademe
+- [x] **İlerleme çubuğu:** Kademe arası
 
 ### 11.3 Premium Yol
-- [ ] **Premium ödüller:** Elmas, özel roket, efekt
-- [ ] **Elmasla açma:** Premium yolu elmasla aç
-- [ ] **Geriye dönük:** Açınca geçmiş premium ödüller alınır
-- [ ] **Premium rozet:** Sezon rozeti
-- [ ] **Altın çerçeve:** Premium kademeler altın
-- [ ] **Ön izleme:** Premium ödüller görünür ama kilitli
-- [ ] **Ödeme kancası:** Gerçek ödeme yeri (deneme)
+- [x] **Premium ödüller:** Elmas, özel roket, efekt
+- [x] **Elmasla açma:** Premium yolu elmasla aç
+- [x] **Geriye dönük:** Açınca geçmiş premium ödüller alınır
+- [x] **Premium rozet:** Sezon rozeti
+- [x] **Altın çerçeve:** Premium kademeler altın
+- [x] **Ön izleme:** Premium ödüller görünür ama kilitli
+- [x] **Ödeme kancası:** Gerçek ödeme yeri (deneme)
 
 ### 11.4 Sezon Görevleri
-- [ ] **Haftalık görevler:** Her hafta 5 görev
-- [ ] **Büyük XP:** Görevler çok XP verir
-- [ ] **Görev sekmesi:** Sezon ekranında
-- [ ] **Görev yenileme:** Haftada bir
-- [ ] **Zor görevler:** Ekstra ödül
-- [ ] **Görev ilerleme:** Oyun içinde bildirim
-- [ ] **Tamamlanan görevler:** Liste
+- [x] **Haftalık görevler:** Her hafta 5 görev
+- [x] **Büyük XP:** Görevler çok XP verir
+- [x] **Görev sekmesi:** Sezon ekranında
+- [x] **Görev yenileme:** Haftada bir
+- [x] **Zor görevler:** Ekstra ödül
+- [x] **Görev ilerleme:** Oyun içinde bildirim
+- [x] **Tamamlanan görevler:** Liste
 
 ### 11.5 XP Kaynakları
-- [ ] **Meteor XP:** Her meteor 1 XP
-- [ ] **Yakın kaçış XP:** +3
-- [ ] **Boss XP:** +100
-- [ ] **Günlük ilk oyun:** +50
-- [ ] **XP çarpanı:** Hafta sonu x2
-- [ ] **XP göstergesi:** Oyun sonunda kazanılan XP
-- [ ] **XP sınırı yok:** Son kademeden sonra bonus sandık
+- [x] **Meteor XP:** Her meteor 1 XP
+- [x] **Yakın kaçış XP:** +3
+- [x] **Boss XP:** +100
+- [x] **Günlük ilk oyun:** +50
+- [x] **XP çarpanı:** Hafta sonu x2
+- [x] **XP göstergesi:** Oyun sonunda kazanılan XP
+- [x] **XP sınırı yok:** Son kademeden sonra bonus sandık
 
 ### 11.6 Sezon Ekranı
-- [ ] **Yatay kaydırılır liste:** Kademeler
-- [ ] **İki şerit:** Ücretsiz üstte, premium altta
-- [ ] **Şu anki kademe vurgusu:** Parlayan
-- [ ] **Ödül simgeleri:** Büyük, net
-- [ ] **Kalan süre:** Üstte
-- [ ] **Bilgi düğmesi:** Nasıl çalışır
-- [ ] **Animasyonlu açılış:** Kademeler kayarak gelir
+- [x] **Yatay kaydırılır liste:** Kademeler
+- [x] **İki şerit:** Ücretsiz üstte, premium altta
+- [x] **Şu anki kademe vurgusu:** Parlayan
+- [x] **Ödül simgeleri:** Büyük, net
+- [x] **Kalan süre:** Üstte
+- [x] **Bilgi düğmesi:** Nasıl çalışır
+- [x] **Animasyonlu açılış:** Kademeler kayarak gelir
 
 ### 11.7 Sezon Temaları
-- [ ] **Sezon 1: Başlangıç** mavi tema
-- [ ] **Sezon 2: Ateş** kırmızı tema
-- [ ] **Sezon 3: Buz** beyaz tema
-- [ ] **Sezon 4: Neon** pembe tema
-- [ ] **Temalı menü arka planı:** Sezona göre
-- [ ] **Temalı müzik notu:** Ufak değişiklik
-- [ ] **Temalı meteor:** Sezona özel görünüm
+- [x] **Sezon 1: Başlangıç** mavi tema
+- [x] **Sezon 2: Ateş** kırmızı tema
+- [x] **Sezon 3: Buz** beyaz tema
+- [x] **Sezon 4: Neon** pembe tema
+- [x] **Temalı menü arka planı:** Sezona göre
+- [x] **Temalı müzik notu:** Ufak değişiklik
+- [x] **Temalı meteor:** Sezona özel görünüm
 
 ### 11.8 Sezon Ödül Türleri
-- [ ] **Emote:** Oyun sonunda roket dansı
-- [ ] **Profil çerçevesi:** Avatar çerçevesi
-- [ ] **Unvan:** Profil unvanı
-- [ ] **Ses paketi:** Farklı efekt sesleri
-- [ ] **Menü teması:** Menü renkleri
-- [ ] **Yükleme ekranı:** Özel açılış resmi
-- [ ] **Altın sandığı:** Büyük altın
+- [x] **Emote:** Oyun sonunda roket dansı
+- [x] **Profil çerçevesi:** Avatar çerçevesi
+- [x] **Unvan:** Profil unvanı
+- [x] **Ses paketi:** Farklı efekt sesleri
+- [x] **Menü teması:** Menü renkleri
+- [x] **Yükleme ekranı:** Özel açılış resmi
+- [x] **Altın sandığı:** Büyük altın
 
 ### 11.9 Sezon Adaleti
-- [ ] **Ücretsiz oyuncu da bitirebilir:** Ücretsiz yol tamamlanabilir
-- [ ] **Günlük XP hedefi:** 30 günde bitecek şekilde
-- [ ] **Telafi:** Geç başlayana bonus XP
-- [ ] **Reklamla XP:** Günde bir reklamla XP
-- [ ] **Şeffaflık:** Ödüller baştan görünür
-- [ ] **Kayıp yok:** Alınan ödül hiç gitmez
-- [ ] **Hatırlatma:** Sezon bitmeden 3 gün kala uyarı
+- [x] **Ücretsiz oyuncu da bitirebilir:** Ücretsiz yol tamamlanabilir
+- [x] **Günlük XP hedefi:** 30 günde bitecek şekilde
+- [x] **Telafi:** Geç başlayana bonus XP
+- [x] **Reklamla XP:** Günde bir reklamla XP
+- [x] **Şeffaflık:** Ödüller baştan görünür
+- [x] **Kayıp yok:** Alınan ödül hiç gitmez
+- [x] **Hatırlatma:** Sezon bitmeden 3 gün kala uyarı
 
 ---
 

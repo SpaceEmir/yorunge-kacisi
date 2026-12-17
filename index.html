@@ -83,6 +83,13 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
 .colrow button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.3);cursor:pointer}
 .colrow button.sel{border-color:#fff;box-shadow:0 0 8px #fff}
 @keyframes shakeBox{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.lane{display:flex;gap:6px;min-width:max-content;padding:0 10px}
+.tier{width:66px;min-height:66px;border-radius:12px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:#fff;font-family:inherit;animation:popIn .35s backwards}
+.tier small{font-size:9px;opacity:.85}
+.tier.got{opacity:.4}.tier.ready{border-color:#3dffa0;box-shadow:0 0 10px rgba(61,255,160,.5)}
+.tier.prem{border-color:rgba(255,211,77,.6);background:rgba(255,211,77,.1)}.tier.lock{filter:grayscale(.8)}
+.tier.cur{outline:2px solid #ffd34d}
+.tierNum{width:66px;text-align:center;font-size:11px;opacity:.7}
 #eventBanner{display:none;cursor:pointer;background:linear-gradient(90deg,rgba(255,138,61,.25),rgba(195,139,255,.25));border:1px solid rgba(255,211,77,.5);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700}
 #eventBanner.on{display:block}
 .ibtn{width:56px;height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;position:relative;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
@@ -163,6 +170,7 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
     <button class="ibtn" id="bMissions">🎯<small>Görevler</small></button>
     <button class="ibtn" id="bDaily">📅<small>Ödül</small><span class="dot" id="dotD">!</span></button>
     <button class="ibtn" id="bAch">🏅<small>Başarım</small><span class="dot" id="dotA"></span></button>
+    <button class="ibtn" id="bSeason">🎫<small>Sezon</small><span class="dot" id="dotS">!</span></button>
     <button class="ibtn" id="bProfile">🧑‍🚀<small>Profil</small></button>
     <button class="ibtn" id="bBoard">📋<small>Sıralama</small></button>
     <button class="ibtn" id="bWork">🛠️<small>Atölye</small><span class="dot" id="dotW">!</span></button>
@@ -378,6 +386,28 @@ table.tt tr.me{color:#ffd34d;font-weight:800}
   <button class="btn" id="bShBack">← Geri</button>
 </div>
 
+<!-- SEZON KARTI -->
+<div class="screen" id="season" style="justify-content:flex-start;overflow-y:auto;padding-top:50px">
+  <h2 id="seTitle">🎫 Sezon</h2>
+  <div class="evbox" id="seHead"></div>
+  <div id="seLanes" style="width:100%;overflow-x:auto;padding:6px 0"></div>
+  <div class="modes"><button class="mode sel" id="bSeClaimAll">🎁 Hepsini al</button><button class="mode" id="bSeAd">🎬 Reklamla +150 XP</button><button class="mode" id="bSeInfo">❔ Nasıl çalışır</button></div>
+  <div class="evbox" id="seQuests"></div>
+  <button class="btn ghost" data-back="season">← Geri</button>
+</div>
+<div class="screen" id="seHelp">
+  <h2>🎫 Sezon nasıl çalışır?</h2>
+  <div class="evbox"><span>• Her ay yeni bir sezon başlar (30 kademe).</span><span>• Oynadıkça sezon XP'si kazanırsın: meteor 1, yakın kaçış 3, boss 100, günün ilk oyunu 50. Hafta sonu XP 2 kat!</span>
+  <span>• Ücretsiz yolun tamamı oynayarak bitirilebilir. Premium yol 💎 ile açılır ve geçmiş kademeler de alınır.</span>
+  <span>• Geç başlayana yetişme bonusu var. Alınan ödül hiç kaybolmaz; sezon biterken alınmamış ücretsiz ödüller otomatik verilir.</span></div>
+  <button class="btn" id="bSeHelpBack">Tamam</button>
+</div>
+<div class="screen" id="seSummary">
+  <h2>🎫 Sezon bitti!</h2>
+  <div class="evbox" id="seSumBox"></div>
+  <button class="btn" id="bSeSumOk">Yeni sezona başla ▶</button>
+</div>
+
 <!-- MAĞAZA -->
 <div class="screen" id="shop">
   <h2>🛒 Mağaza</h2>
@@ -536,7 +566,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -555,6 +585,8 @@ const SKINS = [
   { id:'g1', name:'💙 Mavi Yıldız', color:'#4da6ff', price:0, vipOnly:true, camp:true },
   { id:'g2', name:'❤️ Kızıl Yıldız', color:'#ff4d4d', price:0, vipOnly:true, camp:true },
   { id:'g3', name:'💜 Mor Yıldız', color:'#b04dff', price:0, vipOnly:true, camp:true },
+  { id:'season-' + (new Date().getFullYear() + '-' + (new Date().getMonth()+1)), name:'🎫 Sezon roketi', color:'#ffffff', price:0, vipOnly:true, camp:true },
+  { id:'seasonP-' + (new Date().getFullYear() + '-' + (new Date().getMonth()+1)), name:'🌟 Efsanevi sezon', color:'rainbow', price:0, vipOnly:true, camp:true },
   { id:'zincir', name:'⛓️ Zincir',  color:'#5af0e0', price:0, vipOnly:true, chain:true },
   { id:'vip',    name:'👑 VIP',     color:'vipgold', price:0, vipOnly:true },
 ];
@@ -705,6 +737,7 @@ const ACHS = [
   { id:'parts',  icon:'🔩', name:'Mühendis',       desc:'Bütün burun, kanat ve motor parçalarını topla', ok:s => (s.allParts||0) >= 1 },
   { id:'flames', icon:'🔥', name:'Alev Ustası',    desc:'Bütün alev renklerini topla',  ok:s => (s.allFlames||0) >= 1 },
   { id:'pilots', icon:'👨‍🚀', name:'Pilot Okulu',    desc:'Bütün pilotları topla',        ok:s => (s.allPilots||0) >= 1 },
+  { id:'season10', icon:'🎫', name:'Sezon Gezgini', desc:'Bir sezonda 10. kademeye ulaş', ok:() => save.season && Math.floor(save.season.xp/TIER_XP) >= 10 },
   { id:'duel1',  icon:'⚔️', name:'İlk Düello',      desc:'2 kişilik düello maçını bitir',    ok:s => (s.duels||0) >= 1 },
   { id:'friend5',icon:'🤝', name:'Arkadaş Avcısı',  desc:'5 arkadaş meydan okumasını kazan', ok:s => (s.chWins||0) >= 5 },
   { id:'modes',  icon:'🧭', name:'Kaşif',           desc:'Her modu en az bir kez oyna',  ok:s => s.mode_normal && s.mode_daily && s.mode_zen && s.mode_turbo },
@@ -828,9 +861,9 @@ function beep(freq, dur, type='sine', vol=.12, slideTo=0){
   try{
     const A = audio();
     const t = A.currentTime, o = A.createOscillator(), g = A.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, t);
+    o.type = save.soundPack === 'retro' ? 'square' : type; o.frequency.setValueAtTime(freq, t);
     if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
-    g.gain.setValueAtTime(vol, t);
+    g.gain.setValueAtTime(save.soundPack === 'retro' ? vol*.6 : vol, t);
     g.gain.exponentialRampToValueAtTime(0.001, t+dur);
     o.connect(g).connect(A.destination);
     o.start(t); o.stop(t+dur);
@@ -880,7 +913,7 @@ const Music = {
     o.connect(g).connect(this.gain); o.start(t); o.stop(t + dur + 0.02);
   },
   play(step, t, spb){
-    const bar = Math.floor(step/8) % 4, root = 220 * Math.pow(2, (this.ROOTS[bar] + (G && G.camp ? (this.tr || 0) : 0))/12);
+    const bar = Math.floor(step/8) % 4, root = 220 * Math.pow(2, (this.ROOTS[bar] + (G && G.camp ? (this.tr || 0) : seasonTheme().tr))/12);
     const i = step % 8;
     if(i === 0 || i === 3 || i === 6) this.note(root/2, t, spb*2.5, 'triangle', .09);       // bas
     const pat = [0,2,4,2,3,1,4,2];                                                           // arpej
@@ -1152,6 +1185,7 @@ function refreshMenu(){
   ensureMissions(); refreshGems();
   const w = weekly(); $('eventBanner').classList.add('on');
   $('eventBanner').textContent = (SEASON.holiday ? SEASON.holiday + ' · ' : '') + `🎪 ${w.name}: ${w.desc}`;
+  $('dotS').classList.toggle('on', seasonReady());
   $('dotW').classList.toggle('on', newItemCount() > 0 || save.boxDay !== todayStr());
   $('dotE').classList.toggle('on', save.card.day !== todayStr() || !save.card.stars);
   { const xl = xpLevel(); $('xpLine').textContent = `${save.avatar} ${(save.name || 'Pilot')} · ⭐ Sv.${xl.l} ${titleOf(xl.l)}`; $('xpBar').style.width = (xl.x/xl.need*100) + '%'; }
@@ -1587,6 +1621,7 @@ function hurt(x, y, o){
 // ETKİNLİKLER: haftalık etkinlik, mevsim teması, görev zinciri, meydan okuma kartı, turnuva
 // ======================================================================
 const DAY_MS = 86400000;
+let SEASON_ROCK = null;   // sezon temasına göre meteor rengi
 const weekNum = () => Math.floor((Date.now()/DAY_MS + 3) / 7);           // pazartesi başlar
 function untilMonday(){ const ms = (weekNum() + 1)*7*DAY_MS - 3*DAY_MS - Date.now(); const d = Math.floor(ms/DAY_MS), h = Math.floor(ms%DAY_MS/3600000); return `${d} gün ${h} sa`; }
 
@@ -2324,10 +2359,20 @@ const CLUB_GOAL = 1000;
 function clubData(){ const c = save.club; if(c && c.week !== weekNum()){ c.week = weekNum(); c.meteors = 0; c.claimed = false; } return c; }
 function renderProfile(){
   const xl = xpLevel(), st = save.stats;
-  $('profCard').innerHTML = `<div class="row" style="font-size:40px">${save.avatar}<span style="font-size:16px"><b>${(save.name || 'Pilot').replace(/[<>]/g,'')}</b> ${save.country}<br>⭐ Seviye ${xl.l} · ${titleOf(xl.l)}</span></div>
+  $('profCard').innerHTML = `<div class="row" style="font-size:40px"><span style="${save.frame ? `border:3px solid ${save.frame};border-radius:50%;padding:2px 6px` : ''}">${save.avatar}</span><span style="font-size:16px"><b>${(save.name || 'Pilot').replace(/[<>]/g,'')}</b> ${save.country}<br>⭐ Seviye ${xl.l} · ${save.titleOv || titleOf(xl.l)}</span></div>
     <div class="bar"><i style="width:${xl.x/xl.need*100}%;background:#7cf"></i></div><small>${xl.x} / ${xl.need} XP</small>
     <span>🏆 ${st.maxScore || 0} · 🎮 ${st.games || 0} oyun · 🏅 ${save.ach.length} rozet · 🏆 ${save.cups.length} kupa · ⚔️ ${(st.chWins||0)} düello galibiyeti</span>
     <span style="font-size:22px">${save.ach.slice(-8).map(id => (ACHS.find(a => a.id === id) || {}).icon || '').join(' ')}</span>`;
+  const sc = save.seasonCosm;
+  if(sc.emotes.length || sc.frames.length || sc.titles.length || sc.sounds.length || sc.menus.length){
+    $('profCard').insertAdjacentHTML('beforeend', `<div class="tag">🎫 Sezon ödüllerin</div><div class="row">
+      ${sc.emotes.map(e => `<button class="mode${save.emote === e ? ' sel' : ''}" data-sc="emote" data-v="${e}">${e}</button>`).join('')}
+      ${sc.frames.map(f => `<button class="mode${save.frame === f ? ' sel' : ''}" data-sc="frame" data-v="${f}" style="border-color:${f}">🖼️</button>`).join('')}
+      ${sc.titles.map(t => `<button class="mode${save.titleOv === t ? ' sel' : ''}" data-sc="titleOv" data-v="${t}">📛 ${t}</button>`).join('')}
+      ${sc.sounds.map(t => `<button class="mode${save.soundPack === t ? ' sel' : ''}" data-sc="soundPack" data-v="${t}">🎵 Retro ses</button>`).join('')}
+      ${sc.menus.map(t => `<button class="mode${save.menuTheme === t ? ' sel' : ''}" data-sc="menuTheme" data-v="${t}">🎨 ${t} menüsü</button>`).join('')}</div>`);
+    $('profCard').querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { const k = b.dataset.sc; save[k] = save[k] === b.dataset.v ? '' : b.dataset.v; if(k === 'menuTheme') save.splash = save.menuTheme; persist(); applyMenuTheme(); renderProfile(); });
+  }
   $('nameIn').value = save.name; $('nameIn').oninput = () => { save.name = $('nameIn').value.replace(/[<>]/g,'').slice(0,16); persist(); };
   $('avRow').innerHTML = ['🧑‍🚀','👩‍🚀','👨‍🚀','🐱','🐶','🦊','🐼','👽','🤖','🦄'].map(a => `<button class="${save.avatar === a ? 'sel' : ''}" style="background:#222;font-size:20px" data-av="${a}">${a}</button>`).join('');
   $('avRow').querySelectorAll('[data-av]').forEach(b => b.onclick = () => { save.avatar = b.dataset.av; persist(); renderProfile(); });
@@ -2392,6 +2437,117 @@ function duelNext(w){
   if(w < 0) toast('🤝 Berabere! Tur tekrar');
 }
 
+// ======================================================================
+// SEZON KARTI (her ay 30 kademe)
+// ======================================================================
+const SEASON_THEMES = [
+  { name:'Başlangıç', icon:'💙', col:'#4da6ff', tr:0,  rock:null },
+  { name:'Ateş',      icon:'🔥', col:'#ff5a3d', tr:2,  rock:'#a85a3a' },
+  { name:'Buz',       icon:'❄️', col:'#bfe9ff', tr:-3, rock:'#9fb8c8' },
+  { name:'Neon',      icon:'💖', col:'#ff5af0', tr:5,  rock:'#8a5a9a' },
+];
+const TIER_XP = 300, TIERS = 30, PASS_GEMS = 50;
+const seasonId = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1); };
+const seasonTheme = () => SEASON_THEMES[new Date().getMonth() % 4];
+const seasonDays = () => { const d = new Date(); return { day: d.getDate(), len: new Date(d.getFullYear(), d.getMonth()+1, 0).getDate() }; };
+const EMOTES = ['💃','🕺','🎉','😎','🤘'], FRAMES = ['#ffd34d','#ff5af0','#3dffa0','#7cf'], STITLES = ['Sezon Yıldızı','Neon Pilot','Buz Kraliçesi/Kralı','Ateş Topu'];
+// kademe ödülleri: ücretsiz ve premium
+function tierReward(i, prem){
+  const th = seasonTheme();
+  if(!prem){
+    if(i === TIERS - 1) return { icon:th.icon, text:`${th.name} roketi`, give(){ addOwn('owned', 'season-' + seasonId()); } };
+    if(i % 10 === 4) return { icon:'✨', text:'İz: Kıvılcım', give(){ addOwn('ownedTrails', 'spark'); save.coins += 100; } };
+    if(i % 10 === 9) return { icon:'🏷️', text:'Rozet + 300 🪙', give(){ save.coins += 300; track('seasonBadges', 1); } };
+    return { icon:'🪙', text:`${60 + i*10} 🪙`, give(){ save.coins += 60 + i*10; } };
+  }
+  const k = i % 6;
+  if(i === TIERS - 1) return { icon:'🌟', text:'Efsanevi sezon roketi + 10 💎', give(){ addOwn('owned', 'seasonP-' + seasonId()); addGems(10, 'Sezon sonu', true); } };
+  if(k === 0) return { icon:'💎', text:'3 💎', give(){ addGems(3, 'Sezon kartı', true); } };
+  if(k === 1) { const e = EMOTES[i % EMOTES.length]; return { icon:e, text:'Dans: ' + e, give(){ addOwn2('emotes', e); } }; }
+  if(k === 2) { const f = FRAMES[i % FRAMES.length]; return { icon:'🖼️', text:'Profil çerçevesi', give(){ addOwn2('frames', f); } }; }
+  if(k === 3) { const t = STITLES[i % STITLES.length]; return { icon:'📛', text:'Unvan: ' + t, give(){ addOwn2('titles', t); } }; }
+  if(k === 4) return { icon:'🎵', text:'Retro ses paketi', give(){ addOwn2('sounds', 'retro'); } };
+  return { icon:'🎨', text:'Menü teması + açılış resmi', give(){ addOwn2('menus', th.name); addOwn2('splashes', th.name); } };
+}
+function addOwn2(k, v){ if(!save.seasonCosm[k].includes(v)) save.seasonCosm[k].push(v); }
+function seasonData(){
+  const id = seasonId();
+  if(!save.season || save.season.id !== id){
+    const old = save.season;
+    if(old){ // eski sezon: alınmamış ücretsiz ödülleri otomatik ver (kayıp yok)
+      const reached = Math.min(TIERS, Math.floor(old.xp / TIER_XP)); let auto = 0;
+      for(let i=0;i<reached;i++) if(!old.free.includes(i)){ auto += 60 + i*10; } save.coins += auto;
+      save.lastSeason = { id: old.id, tiers: reached, xp: old.xp, auto, theme: old.theme };
+    }
+    const sd = seasonDays();
+    save.season = { id, theme: seasonTheme().name, xp:0, free:[], prem:[], premium:false, adDay:'', firstDay:'', bonusDone:0, catchup: sd.day > 3 ? Math.min(1.8, 1 + (sd.day - 1)/sd.len) : 1, weekQ:null, remind:false };
+    persist();
+  }
+  return save.season;
+}
+const seasonTier = () => Math.floor(seasonData().xp / TIER_XP);
+function addSeasonXp(n, why){
+  const s = seasonData(), d = new Date(), wknd = d.getDay() === 0 || d.getDay() === 6;
+  const target = seasonDays().day / seasonDays().len * TIERS * TIER_XP;         // yetişme bonusu: hedefin gerisindeysen
+  const k = (wknd ? 2 : 1) * (s.xp < target ? s.catchup : 1);
+  const before = seasonTier(); s.xp += Math.round(n * k); const after = seasonTier();
+  if(after > before && after <= TIERS) toast(`🎫 Sezon kademesi ${after}! Ödülün hazır`);
+  // son kademeden sonra bonus sandık
+  if(after >= TIERS){ const extra = Math.floor((s.xp - TIERS*TIER_XP) / TIER_XP); if(extra > s.bonusDone){ s.bonusDone = extra; save.coins += 200; toast('🎫 Sezon bonus sandığı: +200 🪙'); } }
+}
+function seasonAfterGame(){
+  if(G.practice || G.duel) return;
+  const s = seasonData(); let xp = G.passed + G.nears*3 + (G.bossKills || 0)*100;
+  if(s.firstDay !== todayStr()){ s.firstDay = todayStr(); xp += 50; }
+  addSeasonXp(xp); seasonQuestCheck(); G.seasonXp = xp;
+}
+// haftalık sezon görevleri
+const SQ_TYPES = [['passed',200,'meteor geç'],['near',25,'yakın kaçış yap'],['coins',80,'altın topla'],['games',8,'oyun oyna'],['powers',8,'güçlendirme topla'],['bosses',1,'boss yen'],['perfect',5,'MÜKEMMEL kaçış yap']];
+function seasonQuests(){
+  const s = seasonData();
+  if(!s.weekQ || s.weekQ.n !== weekNum()){
+    const seed = seededRand(weekNum()*7 + 3), pick = SQ_TYPES.slice().sort(() => seed() - .5).slice(0,5);
+    s.weekQ = { n: weekNum(), list: pick.map((q,i) => ({ type:q[0], n: q[1] * (i === 4 ? 2 : 1), text:q[2], hard: i === 4, base: save.stats[q[0]] || 0, done:false })) };
+  }
+  return s.weekQ;
+}
+function seasonQuestCheck(){
+  for(const q of seasonQuests().list){
+    if(q.done) continue;
+    if((save.stats[q.type] || 0) - q.base >= q.n){ q.done = true; addSeasonXp(q.hard ? 600 : 300); if(q.hard) save.coins += 150; toast(`🎫 Sezon görevi: ${q.n} ${q.text} ✓ +${q.hard ? 600 : 300} XP`); }
+  }
+}
+function claimTier(i, prem){
+  const s = seasonData(); if(i >= seasonTier()) return false;
+  const list = prem ? s.prem : s.free; if(list.includes(i) || (prem && !s.premium)) return false;
+  tierReward(i, prem).give(); list.push(i); return true;
+}
+function renderSeason(){
+  const s = seasonData(), th = seasonTheme(), t = seasonTier(), sd = seasonDays();
+  $('seTitle').textContent = `🎫 Sezon: ${th.icon} ${th.name}`;
+  const left = sd.len - sd.day + 1, perDay = Math.ceil((TIERS*TIER_XP - s.xp) / Math.max(1, left));
+  $('seHead').innerHTML = `<b>Kademe ${Math.min(t, TIERS)} / ${TIERS}</b><div class="bar"><i style="width:${Math.min(100, (s.xp % TIER_XP)/TIER_XP*100)}%;background:${th.col}"></i></div>
+    <span>${s.xp} XP · Sonraki kademe: ${TIER_XP - s.xp % TIER_XP} XP · ⏳ ${left} gün kaldı</span>
+    <span class="tip" style="max-width:none">Günlük hedef: ~${Math.max(0, perDay)} XP${s.catchup > 1 ? ` · 🏃 Yetişme bonusu x${s.catchup.toFixed(1)}` : ''}${[0,6].includes(new Date().getDay()) ? ' · 🎉 Hafta sonu x2 XP' : ''}</span>
+    ${s.premium ? '<span>💎 Premium yol AÇIK</span>' : `<button class="btn gold" id="bSePrem" style="padding:8px 14px;font-size:14px">💎 Premium yolu aç (${PASS_GEMS} 💎)</button>`}`;
+  const tile = (i, prem) => { const r = tierReward(i, prem), got = (prem ? s.prem : s.free).includes(i), ready = i < t && !got && (!prem || s.premium);
+    return `<button class="tier${prem ? ' prem' : ''}${got ? ' got' : ''}${ready ? ' ready' : ''}${prem && !s.premium ? ' lock' : ''}${i === t ? ' cur' : ''}" data-tier="${i}" data-prem="${prem ? 1 : 0}" style="animation-delay:${i*.02}s">${got ? '✅' : r.icon}<small>${r.text}</small></button>`; };
+  $('seLanes').innerHTML = `<div class="lane">${[...Array(TIERS)].map((_,i) => `<div class="tierNum">${i+1}</div>`).join('')}</div>
+    <div class="lane">${[...Array(TIERS)].map((_,i) => tile(i, false)).join('')}</div>
+    <div class="lane" style="margin-top:6px">${[...Array(TIERS)].map((_,i) => tile(i, true)).join('')}</div>`;
+  $('seLanes').querySelectorAll('[data-tier]').forEach(b => b.onclick = () => { const i = +b.dataset.tier, pr = b.dataset.prem === '1';
+    if(claimTier(i, pr)){ beep(988,.15,'triangle',.1); persist(); renderSeason(); } else toast(pr && !s.premium ? '💎 Premium yol kilitli' : i >= t ? `Bu kademe için ${ (i+1)*TIER_XP - s.xp } XP daha` : 'Zaten alındı'); });
+  setTimeout(() => { const c = $('seLanes').querySelector('.cur'); if(c) c.scrollIntoView({ inline:'center', block:'nearest' }); }, 60);
+  if($('bSePrem')) $('bSePrem').onclick = () => { if(save.gems < PASS_GEMS){ toast('Yeterli elmas yok 💎'); return; } if(!confirm(`Premium sezon yolu ${PASS_GEMS} 💎 ile açılsın mı?`)) return; save.gems -= PASS_GEMS; s.premium = true; persist(); confetti(); renderSeason(); };
+  $('bSeAd').disabled = s.adDay === todayStr();
+  const qs = seasonQuests();
+  $('seQuests').innerHTML = `<h3>📋 Bu haftanın sezon görevleri</h3>` + qs.list.map(q => { const v = Math.min(q.n, (save.stats[q.type] || 0) - q.base);
+    return `<span>${q.done ? '✅' : '⬜'} ${q.n} ${q.text}${q.hard ? ' (zor: +600 XP +150 🪙)' : ' (+300 XP)'} · ${Math.max(0,v)}/${q.n}</span>`; }).join('');
+  if(seasonDays().len - seasonDays().day < 3 && !s.remind){ s.remind = true; toast('⏳ Sezonun bitmesine 3 günden az kaldı!'); }
+}
+function seasonClaimAll(){ const t = seasonTier(); let n = 0; for(let i=0;i<Math.min(t,TIERS);i++){ if(claimTier(i,false)) n++; if(claimTier(i,true)) n++; } persist(); toast(n ? `🎫 ${n} ödül alındı!` : 'Alınacak ödül yok'); renderSeason(); }
+const seasonReady = () => { const s = seasonData(), t = Math.min(seasonTier(), TIERS); for(let i=0;i<t;i++) if(!s.free.includes(i) || (s.premium && !s.prem.includes(i))) return true; return false; };
+
 // ---------- BOSS SAVAŞLARI ----------
 // Her 5 seviyede bir boss gelir. Boss gezegenin yerine geçer ve saldırır.
 // Yakın kaçış = 1 hasar, MÜKEMMEL = 2 hasar. 35 saniyede yenemezsen boss kaçar.
@@ -2429,7 +2585,7 @@ function endBoss(win){
     G.coins += 100; save.coins += 100; G.score += 50; updateHud();
     G.banner = { text:'BOSS YENİLDİ! 🎉', sub:'+100 🪙  +50 puan  +2 💎', t:2.6 };
     addGems(2, B.name + ' yenildi', true);
-    track('bosses', 1); track('boss_' + b.kind, 1);
+    track('bosses', 1); track('boss_' + b.kind, 1); G.bossKills = (G.bossKills || 0) + 1;
     beep(523,.15,'triangle',.12); setTimeout(()=>beep(784,.15,'triangle',.12),150); setTimeout(()=>beep(1046,.4,'triangle',.12),300);
   } else {
     G.banner = { text:'Boss kaçtı… 💨', sub:'Bir dahakine!', t:2 };
@@ -2590,7 +2746,7 @@ function showOver(){
   if(!G.recorded){ G.recorded = true; save.recent = save.recent.concat(G.passed).slice(-3); track('games', 1); track('time', Math.round(G.time)); if(G.mode) track('mode_' + G.mode, 1);
     weekAfterGame(); cardAfterGame(); tourAfterGame(); chainCheck(); }
   track('score', G.score);
-  if(!G.xpGiven){ G.xpGiven = true; const xp = G.passed + G.nears*2 + (G.perfects||0)*3 + G.level*5; addXp(xp); $('oXp').textContent = `+${xp} XP · ⭐ Seviye ${xpLevel().l}`;
+  if(!G.xpGiven){ seasonAfterGame(); G.xpGiven = true; const xp = G.passed + G.nears*2 + (G.perfects||0)*3 + G.level*5; addXp(xp); $('oXp').textContent = `+${xp} XP · ⭐ Seviye ${xpLevel().l} · 🎫 +${G.seasonXp || 0} sezon XP`;
     recordScore(); ghostSave(); save.recentScores = (save.recentScores || []).concat(G.score).slice(-20);
     const c = clubData(); if(c){ c.meteors += G.passed; c.total += G.passed; } }
   const best = modeBest(G.mode);
@@ -2609,6 +2765,7 @@ function showOver(){
   $('noteIn').oninput = () => { const e = save.scores.find(x => x.s === G.score); if(e){ e.note = $('noteIn').value.replace(/[<>]/g,'').slice(0,40); persist(); } };
   $('oMsg').textContent = G.isNew ? '' : CHEER[Math.random()*CHEER.length|0] + `  ·  Bugünün en iyisi: ${periodBest(DAY_MS)} · Haftanın: ${periodBest(7*DAY_MS)}`;
   $('oChal').style.display = 'none'; challengeResult();
+  if(save.emote) $('oMsg').textContent = save.emote + ' ' + $('oMsg').textContent;
   if(G.isNew && G.score > 0 && !G.confetti){ G.confetti = true; confetti(); Platform.happyTime();
     if(save.recordGemDay !== todayStr() && G.score >= 50){ save.recordGemDay = todayStr(); addGems(1, 'Yeni rekor!'); } }
   if(save.vip && !G.vipBonus && G.coins > 0){ G.vipBonus = Math.ceil(G.coins*VIP_COIN_BONUS); G.coins += G.vipBonus; save.coins += G.vipBonus; persist(); $('oCoins').textContent = G.coins + ' (👑 +' + G.vipBonus + ')'; }
@@ -3452,7 +3609,7 @@ function drawRock(x, y, o){
   if(!o.shape) o.shape = rockShape();
   const r = rockR(o);
   ctx.save(); ctx.translate(x,y); ctx.rotate(o.rot);
-  ctx.fillStyle = o.ice ? '#bfe9ff' : o.pierce ? '#d63b3b' : o.mine ? '#555a66' : '#8a7f78';
+  ctx.fillStyle = o.ice ? '#bfe9ff' : o.pierce ? '#d63b3b' : o.mine ? '#555a66' : (SEASON_ROCK || '#8a7f78');
   ctx.strokeStyle = o.ice ? '#6fb8e0' : o.pierce ? '#7a1010' : o.mine ? '#ff3b3b' : '#4b433e'; ctx.lineWidth = 2;
   if(o.pierce || (o.mine && o.grow > 0)){ ctx.shadowColor = '#ff3b3b'; ctx.shadowBlur = 10 + 20*(o.grow || 0); }
   if(o.twin && !o.swapped && Math.floor(T*8)%2){ ctx.shadowColor = '#ff9a3d'; ctx.shadowBlur = 18; }
@@ -3741,6 +3898,19 @@ function renderUpg(){
     row.appendChild(b); l.appendChild(row);
   }
 }
+// ---------- SEZON MENÜ TEMASI VE AÇILIŞ RESMİ ----------
+function applyMenuTheme(){
+  const th = SEASON_THEMES.find(t => t.name === save.menuTheme);
+  $('menu').style.background = th ? `radial-gradient(circle at 50% 30%, ${th.col}33, rgba(5,6,15,.6) 70%)` : '';
+}
+function showSplash(){
+  const th = SEASON_THEMES.find(t => t.name === save.splash); if(!th) return;
+  const d = document.createElement('div');
+  d.style.cssText = `position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(${th.col}55,#05060f);font-size:80px;transition:opacity .5s`;
+  d.innerHTML = `${th.icon}<div style="font-size:28px;font-weight:900">Yörünge Kaçışı</div><div style="font-size:14px;opacity:.8">${th.name} sezonu</div>`;
+  document.body.appendChild(d); setTimeout(() => d.style.opacity = 0, 1100); setTimeout(() => d.remove(), 1700);
+}
+
 // ---------- MENÜ DÜĞMELERİ ----------
 $('bChest').onclick = openChest;
 $('bGemAd').onclick = watchGemAd;
@@ -3766,6 +3936,12 @@ $('bLeCp').onclick = () => { hideScreen('lvlEnd'); playLevel(curLevel, true); };
 $('bLeMap').onclick = () => { hideScreen('lvlEnd'); G = null; state = 'menu'; renderCamp(); showScreen('camp'); };
 $('bStNext').onclick = nextStory;
 $('bStSkip').onclick = () => { storyQ = []; nextStory(); };
+$('bSeason').onclick = () => { hideScreen('menu'); renderSeason(); showScreen('season'); };
+$('bSeClaimAll').onclick = seasonClaimAll;
+$('bSeAd').onclick = () => { const s = seasonData(); if(s.adDay === todayStr()) return; hideScreen('season'); Ads.showRewarded(() => { s.adDay = todayStr(); addSeasonXp(150); persist(); renderSeason(); showScreen('season'); }); };
+$('bSeInfo').onclick = () => { hideScreen('season'); showScreen('seHelp'); };
+$('bSeHelpBack').onclick = () => { hideScreen('seHelp'); showScreen('season'); };
+$('bSeSumOk').onclick = () => { save.lastSeason = null; persist(); hideScreen('seSummary'); showScreen('menu'); };
 $('bProfile').onclick = () => { hideScreen('menu'); renderProfile(); showScreen('profile'); };
 $('bBoard').onclick = () => { hideScreen('menu'); renderBoard(); showScreen('board'); };
 $('bGhostT').onclick = () => { save.ghostOn = !save.ghostOn; persist(); renderBoard(); };
@@ -3801,6 +3977,8 @@ $('bShopBack').onclick = () => { hideScreen('shop'); refreshMenu(); showScreen('
 refreshMenu();
 if(!save.giftGiven){ save.giftGiven = true; setTimeout(() => addGems(5, '🎁 Hoş geldin hediyesi'), 1200); }
 vipDaily();
+seasonData(); SEASON_ROCK = seasonTheme().rock; applyMenuTheme(); showSplash();
+if(save.lastSeason){ const L = save.lastSeason; $('seSumBox').innerHTML = `<b>${L.theme} sezonu</b><span>Ulaştığın kademe: ${L.tiers} / ${TIERS}</span><span>Toplam XP: ${L.xp}</span><span>${L.auto ? `Alınmamış ücretsiz ödüllerin otomatik verildi: +${L.auto} 🪙` : 'Bütün ödüllerini almıştın 👏'}</span>`; hideScreen('menu'); showScreen('seSummary'); }
 if(dailyReady()){ hideScreen('menu'); renderDaily(); showScreen('daily'); }
 
 Platform.loadingFinished();
