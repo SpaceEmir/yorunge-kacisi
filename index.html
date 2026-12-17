@@ -150,6 +150,7 @@ h2{font-size:28px}
 <div class="screen" id="pause">
   <h2>Duraklatıldı</h2>
   <button class="btn" id="bResume">▶ Devam</button>
+  <div class="modes"><button class="mode" data-toggle="music"></button><button class="mode" data-toggle="sfx"></button></div>
   <button class="btn ghost" id="bEnd">🏁 Oyunu bitir</button>
 </div>
 
@@ -192,7 +193,7 @@ function fakeAd(cb){
 
 // ---------- KAYIT ----------
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); } catch(e){}
 function persist(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch(e){} }
 
@@ -383,25 +384,95 @@ const MAGNET_TIME = () => 8 + upg('magnet');
 const SLOW_TIME   = () => 5 + upg('slow');
 
 // ---------- SES ----------
+// save.sfx: ses efektleri, save.music: müzik. 🔊 düğmesi hepsini birden açar/kapatır (save.muted).
 let AC = null;
+function audio(){
+  AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+  if(AC.state === 'suspended') AC.resume();
+  return AC;
+}
 function beep(freq, dur, type='sine', vol=.12, slideTo=0){
-  if(save.muted) return;
+  if(save.muted || save.sfx === false) return;
   try{
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    if(AC.state === 'suspended') AC.resume();
-    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    const A = audio();
+    const t = A.currentTime, o = A.createOscillator(), g = A.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.001, t+dur);
-    o.connect(g).connect(AC.destination);
+    o.connect(g).connect(A.destination);
     o.start(t); o.stop(t+dur);
   }catch(e){}
 }
+
+// ---------- MÜZİK (kodla üretilir) ----------
+// La minör pentatonik; 4 ölçülük akor döngüsü. Tempo seviyeyle artar.
+const Music = {
+  timer:null, next:0, step:0, gain:null,
+  SCALE:[0,3,5,7,10],
+  ROOTS:[0, -4, -7, -2],          // Am - F - D - G hissi
+  wanted(){ return !save.muted && save.music !== false && (state === 'play' || state === 'menu'); },
+  bpm(){ return state === 'play' && G ? Math.min(168, 104 + (G.level-1)*6 + (G.mode === 'turbo' ? 16 : 0)) : 92; },
+  start(){
+    if(this.timer) return;
+    try{
+      const A = audio();
+      if(!this.gain){ this.gain = A.createGain(); this.gain.connect(A.destination); }
+      this.next = A.currentTime + 0.08;
+      this.timer = setInterval(() => this.tick(), 40);
+    }catch(e){}
+  },
+  stop(){ clearInterval(this.timer); this.timer = null; },
+  tick(){
+    if(!this.wanted()){ this.gain.gain.setTargetAtTime(0, AC.currentTime, .1); return; }
+    this.gain.gain.setTargetAtTime(state === 'menu' ? .45 : .7, AC.currentTime, .3);
+    const spb = 60 / this.bpm() / 2;     // sekizlik nota süresi
+    while(this.next < AC.currentTime + 0.2){
+      this.play(this.step, this.next, spb);
+      this.next += spb; this.step++;
+    }
+  },
+  note(f, t, dur, type, vol){
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(this.gain); o.start(t); o.stop(t + dur + 0.02);
+  },
+  play(step, t, spb){
+    const bar = Math.floor(step/8) % 4, root = 220 * Math.pow(2, this.ROOTS[bar]/12);
+    const i = step % 8;
+    if(i === 0 || i === 3 || i === 6) this.note(root/2, t, spb*2.5, 'triangle', .09);       // bas
+    const pat = [0,2,4,2,3,1,4,2];                                                           // arpej
+    const deg = this.SCALE[(pat[i] + bar) % 5];
+    this.note(root * Math.pow(2, deg/12) * (i % 4 === 3 ? 2 : 1), t, spb*.9, 'square', .018);
+    if(i % 2 === 1){                                                                         // hafif zil
+      this.note(6000 + Math.random()*2000, t, .03, 'square', .006);
+    }
+  }
+};
+
 const muteBtn = document.getElementById('mute');
 function refreshMute(){ muteBtn.textContent = save.muted ? '🔇' : '🔊'; }
-muteBtn.onclick = (e)=>{ e.stopPropagation(); save.muted = !save.muted; persist(); refreshMute(); };
+muteBtn.onclick = (e)=>{ e.stopPropagation(); save.muted = !save.muted; persist(); refreshMute(); if(!save.muted) Music.start(); };
 refreshMute();
+// Müzik ve efektler için ayrı aç/kapa düğmeleri (data-toggle="music" / "sfx")
+const TOGGLES = { music:['🎵 Müzik','music'], sfx:['🔈 Efektler','sfx'], vib:['📳 Titreşim','vib'] };
+function refreshToggles(){
+  document.querySelectorAll('[data-toggle]').forEach(b => {
+    const k = b.dataset.toggle, on = save[k] !== false;
+    b.textContent = TOGGLES[k][0] + ': ' + (on ? 'Açık' : 'Kapalı');
+    b.classList.toggle('sel', on);
+  });
+}
+document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = (e) => {
+  e.stopPropagation(); const k = b.dataset.toggle; save[k] = save[k] === false; persist(); refreshToggles();
+  if(k === 'music' && save.music) Music.start();
+});
+refreshToggles();
+// Tarayıcılar sesi ilk dokunuştan sonra açmaya izin verir
+addEventListener('pointerdown', () => Music.start(), { once:true });
+addEventListener('keydown', () => Music.start(), { once:true });
 
 // ---------- EKRAN / ÖLÇÜLER ----------
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');

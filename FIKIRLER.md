@@ -75,9 +75,9 @@ Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x
 - [x] **Kamera yakınlaşması:** Seviye atlarken ve ölünce kısa yakınlaşma
 
 ### 3.3 Müzik
-- [ ] **Arka plan ritmi:** Kodla üretilen basit, döngülü uzay müziği
-- [ ] **Hızlanan tempo:** Seviye arttıkça müzik hızlanır
-- [ ] **Ayrı ayar:** Müzik ve ses efektleri ayrı ayrı açılıp kapanır
+- [x] **Arka plan ritmi:** Kodla üretilen basit, döngülü uzay müziği
+- [x] **Hızlanan tempo:** Seviye arttıkça müzik hızlanır
+- [x] **Ayrı ayar:** Müzik ve ses efektleri ayrı ayrı açılıp kapanır
 
 ### 3.4 Arayüz
 - [ ] **Ayarlar ekranı:** Müzik, ses, titreşim ayarları
