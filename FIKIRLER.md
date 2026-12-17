@@ -2,6 +2,1291 @@
 
 Bu fikirler sırayla oyuna ekleniyor. Biten fikirlerin kutusu işaretleniyor: [x]
 
+# Bölüm 2: Büyük Geliştirme Planı
+
+15 başlık × 9 alt başlık × 7 fikir = 945 fikir. Numaralar Bölüm 1'in devamıdır (5'ten 19'a).
+Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) önce **yerel / deneme** hâliyle yapılır; gerçek sürüm için hesap ve sunucu gerekir.
+
+---
+
+## 5. Premium Mağaza ve Elmaslar
+
+### 5.1 Elmas Para Birimi
+- [ ] **💎 Elmas:** Altından ayrı, nadir ikinci para birimi
+- [ ] **Elmas sayacı:** Menüde ve mağazada altının yanında görünür
+- [ ] **Başarım elması:** Her başarım +2 elmas verir
+- [ ] **Seviye elması:** Tek oyunda her 5 seviyede +1 elmas
+- [ ] **Görev elması:** Her 5. görev ekstra 1 elmas verir
+- [ ] **Elmas animasyonu:** Kazanılan elmas parlayarak sayaca uçar
+- [ ] **Elmas kaydı:** Elmaslar kayıtta ayrı tutulur, eski kayıtlarla uyumlu
+
+### 5.2 Premium Sekmesi
+- [ ] **💎 Premium sekmesi:** Mağazada yeni, parlayan sekme
+- [ ] **Premium kartları:** Altın çerçeveli, ışıltılı ürün kartları
+- [ ] **Elmasla fiyat:** Premium ürünler elmasla satılır
+- [ ] **Kilit rozeti:** Alınmamış premium ürünlerde 💎 rozeti
+- [ ] **Premium etiketi:** Satın alınan ürünlerde "PREMIUM" yazısı
+- [ ] **Önizleme:** Premium ürün seçilince önizlemede hemen görünür
+- [ ] **Sıralama:** Ucuzdan pahalıya sıralı liste
+
+### 5.3 Premium Roketler
+- [ ] **Kristal roket:** Yarı saydam, ışık kıran roket
+- [ ] **Altın kanat:** Kanatları parlayan altın roket
+- [ ] **Neon roket:** Yanıp sönen neon çizgili roket
+- [ ] **Kara delik roket:** Etrafında dönen karanlık halka
+- [ ] **Ejderha roketi:** Pul desenli, kuyruklu özel şekil
+- [ ] **Uzay mekiği:** Beyaz-siyah klasik mekik şekli
+- [ ] **Yıldız gemisi:** Uzun, sivri bilim kurgu gemisi
+
+### 5.4 Premium İzler
+- [ ] **Gökkuşağı izi:** Renk değiştiren kalın iz
+- [ ] **Alev izi:** Arkasında dalgalanan ateş
+- [ ] **Elmas izi:** Parlayan küçük elmaslar bırakır
+- [ ] **Müzik notası izi:** Uçan nota simgeleri
+- [ ] **Galaksi izi:** Mor-mavi yıldız tozu
+- [ ] **Şimşek izi:** Zikzak elektrik çizgileri
+- [ ] **Kar tanesi izi:** Dönerek düşen kar taneleri
+
+### 5.5 Premium Gezegen Temaları
+- [ ] **Tema seçimi:** Gezegen görünümünü kendin seçebilme
+- [ ] **Şeker gezegeni:** Pembe-beyaz şekerli gezegen
+- [ ] **Altın gezegen:** Parlayan altın küre
+- [ ] **Gözlü gezegen:** Sana bakan sevimli göz
+- [ ] **Dünya:** Kıtaları olan mavi-yeşil gezegen
+- [ ] **Disko gezegeni:** Renkli kareli, dönen ışıklar
+- [ ] **Varsayılan:** Seviyeye göre değişen normal temaya dönme
+
+### 5.6 Premium Paketler
+- [ ] **Başlangıç paketi:** Altın + roket + iz birlikte, indirimli
+- [ ] **Paket kartı:** İçindekileri simgelerle gösterir
+- [ ] **Tek seferlik:** Paket bir kez alınabilir
+- [ ] **Altın paketleri:** Elmasla altın satın alma (küçük/orta/büyük)
+- [ ] **Bonus yüzdesi:** Büyük paketlerde "+%20 bonus" etiketi
+- [ ] **Koleksiyoncu paketi:** Tüm premium izler bir arada
+- [ ] **Paket satın alma kutlaması:** Konfeti ve ses
+
+### 5.7 Reklamsız Paket
+- [ ] **Reklamsız ürünü:** Geçiş reklamlarını kapatır
+- [ ] **Ödüllü reklamlar kalır:** İsteyen yine reklamla ödül alabilir
+- [ ] **Reklamsız rozeti:** Menüde 🚫📺 simgesi
+- [ ] **Ödeme kancası:** Gerçek ödeme için `Store.buy()` yeri
+- [ ] **Deneme modu:** Yerelde ücretsiz denenir, canlıda "Yakında"
+- [ ] **Satın alımı geri yükle:** "Satın alımları geri yükle" düğmesi (kanca)
+- [ ] **Teşekkür ekranı:** Satın alma sonrası teşekkür mesajı
+
+### 5.8 VIP Üyelik
+- [ ] **VIP durumu:** Premium üyelik bayrağı
+- [ ] **Günlük VIP elması:** VIP her gün +3 elmas
+- [ ] **Altın bonusu:** VIP'ye her oyunda +%25 altın
+- [ ] **VIP çerçevesi:** HUD'da altın çerçeve
+- [ ] **VIP rengi:** Özel "VIP" roket rengi
+- [ ] **VIP sandığı:** Hediye sandığı reklamsız açılır
+- [ ] **VIP bilgi ekranı:** Avantajların listesi
+
+### 5.9 Elmas Kazanma Yolları
+- [ ] **Reklamla elmas:** Günde 1 kez reklam izle, +1 elmas
+- [ ] **7. gün elması:** Günlük ödülün 7. günü +5 elmas
+- [ ] **Rekor elması:** Yeni rekor kırınca +1 elmas (günde bir)
+- [ ] **İlk oyun hediyesi:** Yeni oyuncuya 5 elmas
+- [ ] **Elmas meteoru:** Çok nadir parlayan meteor, kırınca elmas
+- [ ] **Elmas geçmişi:** Son kazanılan elmasların listesi
+- [ ] **Elmas ipucu ekranı:** Elmas nasıl kazanılır açıklaması
+
+---
+
+## 6. Yeni Oyun Mekanikleri
+
+### 6.1 Üçüncü Yörünge
+- [ ] **Üç yörünge modu:** Seviye 8'den sonra orta yörünge açılır
+- [ ] **İki yönlü geçiş:** Ekranın sol/sağ yarısı içeri/dışarı
+- [ ] **Klavye:** Yukarı/aşağı ok ile yörünge seçimi
+- [ ] **Orta yörünge çizgisi:** Farklı renkte gösterilir
+- [ ] **Üç yörünge desenleri:** İki yörüngeyi kapatan duvarlar
+- [ ] **Adalet kontrolü:** Her duvarda en az bir boşluk
+- [ ] **Öğretici yazı:** İlk açıldığında "Yeni yörünge!" uyarısı
+
+### 6.2 Zıplama
+- [ ] **Uzun basış zıplaması:** Basılı tutunca kısa süre yörüngeden kalkar
+- [ ] **Zıplama göstergesi:** Dolum çubuğu
+- [ ] **Bekleme süresi:** Zıplama sonrası 2 sn bekleme
+- [ ] **Zıplama sesi:** Yükselen ton
+- [ ] **Alçak engeller:** Sadece zıplayarak geçilen yerdeki kayalar
+- [ ] **Zıplama puanı:** Engelin üstünden atlayınca +3
+- [ ] **Zıplama görevi:** "10 kez zıpla" görevi
+
+### 6.3 Yeni Engeller II
+- [ ] **Dönen lazer:** Gezegenden çıkan, dönen ışın
+- [ ] **Mayın:** Yaklaşınca büyüyüp patlayan mayın
+- [ ] **Buz meteoru:** Çarpınca ölmezsin, 2 sn yavaşlarsın
+- [ ] **Kara delik:** Yakından geçince roketi yörüngeye doğru çeker
+- [ ] **Uzay çöpü yağmuru:** Kısa süreli küçük parça sağanağı
+- [ ] **Kalkan delici:** Kalkanı geçen kırmızı meteor
+- [ ] **İkiz meteor:** Birlikte yörünge değiştiren çift
+
+### 6.4 Yeni Güçlendirmeler II
+- [ ] **Lazer:** 5 sn önündeki meteorları otomatik vurur
+- [ ] **Turbo:** 3 sn çok hızlı ve dokunulmaz
+- [ ] **Zaman durdurma:** 2 sn meteorlar donar
+- [ ] **Altın yağmuru:** 5 sn her yer altın olur
+- [ ] **Klon:** Diğer yörüngede seni kopyalayan hayalet
+- [ ] **Bomba:** Ekrandaki bütün meteorları patlatır
+- [ ] **Güçlendirme birleştirme:** İki güç aynı anda alınınca özel efekt
+
+### 6.5 Kombo II
+- [ ] **Kombo seviyeleri:** x5'ten sonra x6-x10 (zor)
+- [ ] **Kombo ateşi:** Yüksek komboda roket alev alır
+- [ ] **Kombo kurtarma:** Kombo bitmeden altın toplayınca süre uzar
+- [ ] **Kombo rekor:** En yüksek kombo ayrı rekor
+- [ ] **Kombo sesi:** Her kademede farklı nota
+- [ ] **Kombo patlaması:** x10'da tüm meteorlar patlar
+- [ ] **Kombo göstergesi:** Daire şeklinde süre göstergesi
+
+### 6.6 Gezegen Olayları
+- [ ] **Meteor yağmuru dalgası:** 10 sn yoğun meteor, sonra ödül
+- [ ] **Altın kuşağı:** İki yörünge de altınla dolar
+- [ ] **Karanlık bölge:** Ekran kararır, sadece roket ışığı
+- [ ] **Yerçekimi tersine:** Yörünge geçişi ters çalışır (uyarılı)
+- [ ] **Hız patlaması:** 5 sn hız artar, puan 2 katı
+- [ ] **Sakin bölge:** 5 sn hiç meteor yok, nefes al
+- [ ] **Olay duyurusu:** Her olay öncesi büyük yazı
+
+### 6.7 Kontrol Seçenekleri
+- [ ] **Dokunma bölgesi:** Tüm ekran veya sadece alt yarı
+- [ ] **Kaydırma kontrolü:** Yukarı/aşağı kaydırarak geçiş
+- [ ] **Klavye tuşları:** Boşluk, W/S, yön tuşları
+- [ ] **Gamepad desteği:** Oyun kolu A tuşu
+- [ ] **Sol el modu:** Düğmeler sola alınır
+- [ ] **Hassasiyet:** Geçiş hızı ayarı
+- [ ] **Kontrol öğreticisi:** Ayarlar'da deneme alanı
+
+### 6.8 Öğretici
+- [ ] **İlk oyun öğreticisi:** Adım adım "dokun", "kaç", "topla"
+- [ ] **Yavaş öğretici:** Öğreticide oyun yavaş akar
+- [ ] **İpucu balonları:** Yeni engel ilk görünce açıklama
+- [ ] **Güçlendirme açıklaması:** İlk alınınca ne yaptığı yazar
+- [ ] **Öğreticiyi tekrar oyna:** Ayarlardan
+- [ ] **Öğreticiyi atla:** Deneyimli oyuncu için
+- [ ] **Öğretici ödülü:** Bitirince 50 altın
+
+### 6.9 Çeşitli Mekanikler
+- [ ] **Hedef halkası:** İçinden geçince bonus puan
+- [ ] **Sıradaki meteor oku:** Ekran kenarında yaklaşan tehlike oku
+- [ ] **Yakın kaçış titreşimi:** Ekran hafif sarsılır
+- [ ] **Son şans:** Ölmeden önce 0.3 sn yavaş çekim uyarısı (günde 1)
+- [ ] **Puan çarpanı yıldızı:** Toplayınca 10 sn x2 puan
+- [ ] **Yörünge kilidi:** Bazı anlarda bir yörünge kapanır (uyarılı)
+- [ ] **Mesafe sayacı:** Kaç km uçtuğunu gösterir
+
+---
+
+## 7. Boss Savaşları ve Etkinlikler
+
+### 7.1 Boss Sistemi
+- [ ] **Boss gelişi:** Her 5 seviyede bir boss
+- [ ] **Boss can çubuğu:** Ekranın üstünde
+- [ ] **Boss hasarı:** Yakın kaçış yaptıkça boss hasar alır
+- [ ] **Boss uyarısı:** "⚠️ BOSS GELİYOR" yazısı ve müzik
+- [ ] **Boss ödülü:** Yenince çok altın ve elmas
+- [ ] **Boss kaçarsa:** 30 sn'de yenemezsen gider
+- [ ] **Boss sayacı:** Yenilen boss istatistiği
+
+### 7.2 Meteor Kralı
+- [ ] **Dev meteor boss:** Gezegenin etrafında dönen dev kaya
+- [ ] **Parça fırlatma:** Yörüngelere küçük taşlar atar
+- [ ] **Öfke modu:** Canı azalınca hızlanır
+- [ ] **Çatlak görünüm:** Hasar aldıkça çatlar
+- [ ] **Yenilme efekti:** Büyük patlama
+- [ ] **Özel müzik:** Daha sert ritim
+- [ ] **Başarım:** "Kral Avcısı"
+
+### 7.3 Uzay Ahtapotu
+- [ ] **Kollu boss:** Yörüngelere uzanan kollar
+- [ ] **Kol uyarısı:** Kol gelmeden yörünge kızarır
+- [ ] **Mürekkep:** Ekranın bir kısmını karartır
+- [ ] **Kol kesme:** Yakın kaçışla kol düşer
+- [ ] **Sevimli tasarım:** Büyük gözler
+- [ ] **Yenilme animasyonu:** Kaçıp gider
+- [ ] **Başarım:** "Ahtapot Terbiyecisi"
+
+### 7.4 Robot Gemi
+- [ ] **Lazer atan gemi:** Hedefli lazer çizgileri
+- [ ] **Hedef işareti:** Lazer öncesi nişangah
+- [ ] **Kalkan aşaması:** Bir süre hasar almaz
+- [ ] **Mini dronlar:** Etrafında dönen küçük dronlar
+- [ ] **Bozulma efekti:** Hasar alınca kıvılcım
+- [ ] **Yenilme:** Parçalara ayrılır
+- [ ] **Başarım:** "Robot Avcısı"
+
+### 7.5 Haftalık Etkinlik
+- [ ] **Haftanın etkinliği:** Her hafta farklı kural (ör. çift altın)
+- [ ] **Etkinlik afişi:** Menüde renkli afiş
+- [ ] **Etkinlik puanı:** Ayrı sıralama (yerel)
+- [ ] **Etkinlik ödülü:** Hedefe ulaşınca özel ödül
+- [ ] **Geri sayım:** Etkinliğin bitmesine kalan süre
+- [ ] **Etkinlik listesi:** Dönen 6 etkinlik
+- [ ] **Etkinlik görevi:** Etkinliğe özel görevler
+
+### 7.6 Mevsimsel Etkinlikler
+- [ ] **Kış:** Kar yağar, kardan adam meteorlar
+- [ ] **Cadılar Bayramı:** Balkabağı meteorlar
+- [ ] **Yılbaşı:** Hediye kutusu altınlar
+- [ ] **Bahar:** Çiçekli gezegen
+- [ ] **Yaz:** Güneş gözlüklü gezegen
+- [ ] **Bayram teması:** Özel günlerde süsleme
+- [ ] **Otomatik tarih:** Tarihe göre kendiliğinden açılır
+
+### 7.7 Görev Zinciri Etkinliği
+- [ ] **5 adımlı zincir:** Sırayla açılan görevler
+- [ ] **Zincir haritası:** Adımlar yol gibi gösterilir
+- [ ] **Son adım ödülü:** Özel roket
+- [ ] **Zincir süresi:** 3 gün
+- [ ] **Atlama:** Elmasla bir adımı atlama
+- [ ] **İlerleme bildirimi:** Adım bitince toast
+- [ ] **Zincir yenileme:** Bitince yenisi gelir
+
+### 7.8 Meydan Okuma Kartları
+- [ ] **Günlük kart:** "Kalkansız 30 meteor geç" gibi kurallar
+- [ ] **Zorluk yıldızları:** 1-3 yıldız
+- [ ] **Kart ödülü:** Yıldıza göre altın
+- [ ] **Kart koleksiyonu:** Tamamlanan kartlar
+- [ ] **Kart yenileme:** Reklamla yeni kart
+- [ ] **Kural göstergesi:** Oyun içinde kural yazısı
+- [ ] **Başarısızlık mesajı:** Kural bozulunca uyarı
+
+### 7.9 Turnuva (Yerel)
+- [ ] **Bot rakipler:** 7 yapay rakiple turnuva (bot olduğu belli)
+- [ ] **Turnuva tablosu:** Sıralama
+- [ ] **3 tur:** Her tur bir oyun
+- [ ] **Turnuva kupası:** Birinciye kupa
+- [ ] **Bot isimleri:** Uzay temalı isimler
+- [ ] **Bot zorluğu:** Oyuncunun seviyesine göre
+- [ ] **Kupa dolabı:** Kazanılan kupalar
+
+---
+
+## 8. Hikâye ve Kampanya Modu
+
+### 8.1 Kampanya Haritası
+- [ ] **Gezegen haritası:** Bölümler gezegen olarak
+- [ ] **30 bölüm:** 3 galakside 10'ar bölüm
+- [ ] **Bölüm kilidi:** Önceki bitince açılır
+- [ ] **Yıldız sistemi:** Her bölümde 3 yıldız
+- [ ] **Harita kaydırma:** Parmakla kaydırma
+- [ ] **Şu anki bölüm:** Roket simgesiyle işaretli
+- [ ] **Toplam yıldız:** Harita üstünde sayaç
+
+### 8.2 Bölüm Hedefleri
+- [ ] **Mesafe hedefi:** "40 meteor geç"
+- [ ] **Altın hedefi:** "30 altın topla"
+- [ ] **Hayatta kal:** "60 saniye dayan"
+- [ ] **Kombo hedefi:** "x4 kombo yap"
+- [ ] **Kusursuz:** "Hiç çarpmadan bitir"
+- [ ] **Hedef göstergesi:** Oyun içinde ilerleme
+- [ ] **Bölüm sonu ekranı:** Yıldızlar tek tek gelir
+
+### 8.3 Hikâye
+- [ ] **Kahraman:** Kayıp gezegenini arayan küçük astronot
+- [ ] **Giriş hikâyesi:** 3 karelik çizgi roman
+- [ ] **Galaksi sonu sahneleri:** Hikâye devam eder
+- [ ] **Konuşma balonları:** Kısa diyaloglar
+- [ ] **Atla düğmesi:** Hikâyeyi geçme
+- [ ] **Son sahne:** Gezegen bulunur
+- [ ] **Hikâye tekrar:** Menüden tekrar izleme
+
+### 8.4 Karakterler
+- [ ] **Astronot:** Ana karakter
+- [ ] **Robot yardımcı:** İpucu veren robot
+- [ ] **Kötü kaptan:** Meteorları gönderen kötü
+- [ ] **Uzaylı dost:** Güçlendirme getiren uzaylı
+- [ ] **Karakter portreleri:** Konuşmalarda resim
+- [ ] **Karakter kartları:** Galeri ekranında
+- [ ] **Karakter sesleri:** Her birine özel bip
+
+### 8.5 Galaksiler
+- [ ] **Mavi galaksi:** Kolay, öğretici
+- [ ] **Kızıl galaksi:** Lav ve güneş patlaması
+- [ ] **Mor galaksi:** Kara delikler ve boss
+- [ ] **Galaksi müziği:** Her birine farklı ton
+- [ ] **Galaksi arka planı:** Özel renkler
+- [ ] **Galaksi ödülü:** Bitirince roket
+- [ ] **Gizli galaksi:** Tüm yıldızlarla açılır
+
+### 8.6 Zorluk Ayarları
+- [ ] **Kolay/Normal/Zor:** Kampanya zorluğu
+- [ ] **Zorlukta ödül:** Zor = daha çok altın
+- [ ] **Can sistemi:** Kolayda 3 can
+- [ ] **Kontrol noktası:** Uzun bölümlerde yarı yol
+- [ ] **Tekrar dene:** Hızlı yeniden başlama
+- [ ] **İpucu:** 3 kez kaybedince ipucu
+- [ ] **Zorluk rozeti:** Zor bitirilen bölümde rozet
+
+### 8.7 Bölüm Tasarım Aracı
+- [ ] **Bölüm verisi:** Bölümler tablo hâlinde (kod içinde)
+- [ ] **Desen dizisi:** Her bölümün meteor sırası
+- [ ] **Bölüm tohumu:** Her bölüm hep aynı
+- [ ] **Bölüm önizleme:** Haritada bölüm bilgisi
+- [ ] **Bölüm süresi:** Tahmini süre
+- [ ] **Bölüm kuralları:** Özel kurallar (ör. kalkansız)
+- [ ] **Bölüm testleri:** Her bölümün geçilebilir olduğu kontrolü
+
+### 8.8 Ödüller ve Koleksiyon
+- [ ] **Yıldız sandıkları:** 10, 20, 30 yıldızda sandık
+- [ ] **Hikâye roketi:** Kampanyaya özel roket
+- [ ] **Çıkartmalar:** Her bölümde bir çıkartma
+- [ ] **Çıkartma albümü:** Toplanan çıkartmalar
+- [ ] **Galaksi rozetleri:** Başarım olarak
+- [ ] **Mükemmel bölüm:** 3 yıldız rozeti
+- [ ] **Kampanya istatistiği:** Toplam yıldız/süre
+
+### 8.9 Sonsuz Mod Bağlantısı
+- [ ] **Kampanyada açılan temalar:** Sonsuz modda kullanılabilir
+- [ ] **Kampanya engelleri:** Sonsuz moda eklenir
+- [ ] **Ortak ilerleme:** Altın her iki modda ortak
+- [ ] **Mod seçimi:** Menüde "Kampanya" düğmesi
+- [ ] **Kaldığın yerden devam:** Son bölüm hatırlanır
+- [ ] **Kampanya bitirme sertifikası:** Paylaşılabilir resim
+- [ ] **Yeni oyun+:** Kampanyayı daha zor tekrar oynama
+
+---
+
+## 9. Roket Özelleştirme
+
+### 9.1 Renk Atölyesi
+- [ ] **Özel renk seçici:** Kendi rengini seç
+- [ ] **İki renk:** Gövde ve kanat ayrı renk
+- [ ] **Hazır paletler:** 12 hazır renk kombinasyonu
+- [ ] **Desenler:** Çizgili, puantiyeli, şimşekli
+- [ ] **Desen rengi:** Desen için ayrı renk
+- [ ] **Kaydet:** 3 özel tasarım yuvası
+- [ ] **Rastgele:** "Şans eseri" düğmesi
+
+### 9.2 Parçalar
+- [ ] **Burun parçası:** Sivri, yuvarlak, çift
+- [ ] **Kanat parçası:** Küçük, büyük, delta
+- [ ] **Motor parçası:** Tek, çift, üçlü alev
+- [ ] **Parça kilidi:** Altınla açılır
+- [ ] **Parça birleştirme:** Seçilenler birlikte çizilir
+- [ ] **Parça önizleme:** Anında görünür
+- [ ] **Parça başarımı:** Tüm parçaları topla
+
+### 9.3 Çıkartmalar
+- [ ] **Roket çıkartması:** Yıldız, kalp, alev, numara
+- [ ] **Çıkartma yeri:** Gövdeye yerleşir
+- [ ] **Çıkartma rengi:** Beyaz/siyah/altın
+- [ ] **Numara seçimi:** 0-99 arası numara
+- [ ] **Bayrak çıkartması:** Ülke bayrakları (basit)
+- [ ] **Çıkartma kilidi:** Başarımlarla açılır
+- [ ] **Çıkartma kaldır:** Temiz görünüm
+
+### 9.4 Motor Alevleri
+- [ ] **Alev rengi:** Turuncu, mavi, yeşil, mor
+- [ ] **Alev boyu:** Hızla birlikte uzar
+- [ ] **Pembe alev:** Premium alev
+- [ ] **Kıvılcımlı alev:** Kıvılcım saçar
+- [ ] **Alev sesi:** Hafif motor uğultusu
+- [ ] **Alev önizleme:** Mağazada
+- [ ] **Alev başarımı:** Hepsini topla
+
+### 9.5 Pilotlar
+- [ ] **Pilot seçimi:** Kokpitte görünen pilot
+- [ ] **Kedi pilot:** Sevimli kedi
+- [ ] **Robot pilot:** Küçük robot
+- [ ] **Uzaylı pilot:** Yeşil uzaylı
+- [ ] **Pilot ifadesi:** Yakın kaçışta şaşırır
+- [ ] **Pilot sesi:** Kısa ses efektleri
+- [ ] **Pilot başarımı:** Hepsini topla
+
+### 9.6 Patlama Efektleri
+- [ ] **Konfeti patlaması:** Ölünce konfeti
+- [ ] **Yıldız patlaması:** Yıldızlar saçılır
+- [ ] **Piksel patlaması:** Retro kareler
+- [ ] **Kalp patlaması:** Kalpler
+- [ ] **Patlama sesi:** Her birine özel
+- [ ] **Patlama seçimi:** Mağazada
+- [ ] **Patlama önizleme:** Denemek için düğme
+
+### 9.7 Kalkan Görünümleri
+- [ ] **Altıgen kalkan:** Bal peteği deseni
+- [ ] **Ateş kalkanı:** Alevli halka
+- [ ] **Buz kalkanı:** Kristal halka
+- [ ] **Kalp kalkanı:** Kalp şekli
+- [ ] **Kalkan kırılma efekti:** Görünüme göre değişir
+- [ ] **Kalkan seçimi:** Mağazada
+- [ ] **Kalkan önizleme:** Önizlemede görünür
+
+### 9.8 Koleksiyon Ekranı
+- [ ] **Koleksiyon albümü:** Tüm öğeler tek ekranda
+- [ ] **Tamamlanma yüzdesi:** "%45 tamamlandı"
+- [ ] **Nadirlik:** Sıradan, nadir, efsanevi renkleri
+- [ ] **Yeni etiketi:** Yeni alınan öğede "YENİ"
+- [ ] **Koleksiyon ödülü:** %50 ve %100'de ödül
+- [ ] **Filtre:** Sadece sahip olunanlar
+- [ ] **Kategori sayacı:** Her kategoride x/y
+
+### 9.9 Şans Kutusu (Altınla)
+- [ ] **Sürpriz kutu:** Altınla rastgele kozmetik
+- [ ] **Olasılık tablosu:** Şanslar açıkça yazılır
+- [ ] **Aynısı çıkarsa:** Altın iadesi
+- [ ] **Kutu açma animasyonu:** Sallanır ve açılır
+- [ ] **Günlük ücretsiz kutu:** Günde bir
+- [ ] **Garanti:** 10 kutuda bir nadir öğe
+- [ ] **Gerçek para yok:** Sadece oyun altınıyla
+
+---
+
+## 10. Sosyal ve Rekabet
+
+### 10.1 Yerel Sıralama
+- [ ] **En iyi 10 skor:** Cihazdaki en iyi oyunlar
+- [ ] **Tarih ve mod:** Her skorun tarihi ve modu
+- [ ] **Mod filtresi:** Moda göre sıralama
+- [ ] **Kişisel en iyi işareti:** Taç simgesi
+- [ ] **Skor detayı:** Seviye, kombo, altın
+- [ ] **Sıralama ekranı:** Menüden açılır
+- [ ] **Temizle:** Sıralamayı sıfırlama (onaylı)
+
+### 10.2 Oyuncu Profili
+- [ ] **Oyuncu adı:** Kendi adını yaz
+- [ ] **Avatar:** Emoji avatar seçimi
+- [ ] **Profil kartı:** Ad, seviye, rozetler
+- [ ] **Oyuncu seviyesi:** Oynadıkça XP ve seviye
+- [ ] **XP çubuğu:** Menüde
+- [ ] **Seviye ödülü:** Her seviyede altın
+- [ ] **Unvanlar:** "Çaylak", "Pilot", "Kaptan"…
+
+### 10.3 Hayalet Yarış
+- [ ] **En iyi oyununun hayaleti:** Önceki rekorunun hayalet roketi
+- [ ] **Hayalet kaydı:** Yörünge geçiş anları kaydedilir
+- [ ] **Hayalet göstergesi:** Önde/arkada yazısı
+- [ ] **Hayaleti geçme:** Kutlama
+- [ ] **Hayalet aç/kapat:** Ayarlarda
+- [ ] **Günlük modda hayalet:** Aynı dizilimde yarış
+- [ ] **Hayalet rengi:** Yarı saydam beyaz
+
+### 10.4 Paylaşım II
+- [ ] **Başarım paylaşma:** Rozet kartı resmi
+- [ ] **Roket paylaşma:** Tasarımını resim olarak paylaş
+- [ ] **Günlük skor paylaşma:** Günlük mod sonucu emoji kartı
+- [ ] **Paylaşım ödülü:** Günde bir paylaşıma 20 altın
+- [ ] **Kısa link:** Temiz paylaşım linki
+- [ ] **QR kod:** Oyun linki için QR (yerel çizim)
+- [ ] **Davet metni:** Hazır mesaj
+
+### 10.5 Arkadaş Meydan Okuması II
+- [ ] **Tohumlu meydan okuma:** Link aynı meteor dizilimini açar
+- [ ] **Rakip adı:** Linkte arkadaşın adı
+- [ ] **Sonuç ekranı:** "Kazandın / Kaybettin"
+- [ ] **Rövanş linki:** Kendi skorunla geri gönder
+- [ ] **Meydan okuma geçmişi:** Son 10 meydan okuma
+- [ ] **Galibiyet serisi:** Üst üste kazanma
+- [ ] **Meydan okuma başarımı:** 5 arkadaş yen
+
+### 10.6 Çevrimiçi Hazırlık
+- [ ] **Sıralama arayüzü:** Çevrimiçi tablo ekranı (sunucu bağlanana kadar "Yakında")
+- [ ] **Sunucu kancası:** `Online.submitScore()` yeri
+- [ ] **Hile önleme notları:** Skor doğrulama planı
+- [ ] **Ülke seçimi:** Profilde ülke
+- [ ] **Gizlilik:** Ad yerine takma ad
+- [ ] **Çevrimdışı kuyruk:** İnternet gelince gönder (kanca)
+- [ ] **Bağlantı durumu:** Çevrimiçi/çevrimdışı simgesi
+
+### 10.7 Kulüp (Yerel)
+- [ ] **Kulüp adı ve arması:** Kendi takımını kur
+- [ ] **Kulüp hedefi:** Haftalık meteor hedefi
+- [ ] **Kulüp ödülü:** Hedefe ulaşınca sandık
+- [ ] **Arma tasarımı:** Şekil + renk
+- [ ] **Kulüp istatistiği:** Toplam katkı
+- [ ] **Kulüp sayfası:** Menüde
+- [ ] **Çevrimiçi kulüp kancası:** İleride gerçek takım
+
+### 10.8 Tebrik Sistemi
+- [ ] **Kendine not:** Rekor kırınca kısa not yaz
+- [ ] **Motivasyon mesajları:** Kaybedince cesaret sözü
+- [ ] **Kişisel rekor yaklaşımı:** "Rekoruna 10 kaldı!"
+- [ ] **Günün en iyisi:** Bugünkü en iyi skor
+- [ ] **Haftanın en iyisi:** Bu haftanın en iyisi
+- [ ] **Gelişme grafiği:** Son 20 skor çizgisi
+- [ ] **Ortalama skor:** İstatistiklerde
+
+### 10.9 Yerel Çok Oyunculu
+- [ ] **İki kişilik mod:** Aynı ekranda iki roket
+- [ ] **Bölünmüş dokunma:** Sol yarı 1. oyuncu, sağ yarı 2.
+- [ ] **İki renk:** Oyuncu renkleri
+- [ ] **Kim kazandı ekranı:** Son kalan kazanır
+- [ ] **Tur sayısı:** 3 turdan 2'si
+- [ ] **Klavye:** A ve L tuşları
+- [ ] **Çok oyunculu başarımı:** "İlk Düello"
+
+---
+
+## 11. Sezon Kartı
+
+### 11.1 Sezon Yapısı
+- [ ] **30 günlük sezon:** Ay başında başlar
+- [ ] **Sezon adı ve teması:** Her sezona isim
+- [ ] **Sezon geri sayımı:** Kalan gün
+- [ ] **Sezon XP'si:** Oynadıkça dolar
+- [ ] **30 kademe:** Her kademede ödül
+- [ ] **Sezon sonu:** İlerleme sıfırlanır, ödüller kalır
+- [ ] **Sezon özeti:** Bitince özet ekranı
+
+### 11.2 Ücretsiz Yol
+- [ ] **Ücretsiz ödüller:** Altın, iz, rozet
+- [ ] **Ödül al düğmesi:** Kademe dolunca
+- [ ] **Toplu al:** Hepsini birden al
+- [ ] **Kilitli kademe görünümü:** Gri
+- [ ] **Sonraki ödül:** Menüde küçük gösterge
+- [ ] **Ücretsiz roket:** 30. kademe
+- [ ] **İlerleme çubuğu:** Kademe arası
+
+### 11.3 Premium Yol
+- [ ] **Premium ödüller:** Elmas, özel roket, efekt
+- [ ] **Elmasla açma:** Premium yolu elmasla aç
+- [ ] **Geriye dönük:** Açınca geçmiş premium ödüller alınır
+- [ ] **Premium rozet:** Sezon rozeti
+- [ ] **Altın çerçeve:** Premium kademeler altın
+- [ ] **Ön izleme:** Premium ödüller görünür ama kilitli
+- [ ] **Ödeme kancası:** Gerçek ödeme yeri (deneme)
+
+### 11.4 Sezon Görevleri
+- [ ] **Haftalık görevler:** Her hafta 5 görev
+- [ ] **Büyük XP:** Görevler çok XP verir
+- [ ] **Görev sekmesi:** Sezon ekranında
+- [ ] **Görev yenileme:** Haftada bir
+- [ ] **Zor görevler:** Ekstra ödül
+- [ ] **Görev ilerleme:** Oyun içinde bildirim
+- [ ] **Tamamlanan görevler:** Liste
+
+### 11.5 XP Kaynakları
+- [ ] **Meteor XP:** Her meteor 1 XP
+- [ ] **Yakın kaçış XP:** +3
+- [ ] **Boss XP:** +100
+- [ ] **Günlük ilk oyun:** +50
+- [ ] **XP çarpanı:** Hafta sonu x2
+- [ ] **XP göstergesi:** Oyun sonunda kazanılan XP
+- [ ] **XP sınırı yok:** Son kademeden sonra bonus sandık
+
+### 11.6 Sezon Ekranı
+- [ ] **Yatay kaydırılır liste:** Kademeler
+- [ ] **İki şerit:** Ücretsiz üstte, premium altta
+- [ ] **Şu anki kademe vurgusu:** Parlayan
+- [ ] **Ödül simgeleri:** Büyük, net
+- [ ] **Kalan süre:** Üstte
+- [ ] **Bilgi düğmesi:** Nasıl çalışır
+- [ ] **Animasyonlu açılış:** Kademeler kayarak gelir
+
+### 11.7 Sezon Temaları
+- [ ] **Sezon 1: Başlangıç** mavi tema
+- [ ] **Sezon 2: Ateş** kırmızı tema
+- [ ] **Sezon 3: Buz** beyaz tema
+- [ ] **Sezon 4: Neon** pembe tema
+- [ ] **Temalı menü arka planı:** Sezona göre
+- [ ] **Temalı müzik notu:** Ufak değişiklik
+- [ ] **Temalı meteor:** Sezona özel görünüm
+
+### 11.8 Sezon Ödül Türleri
+- [ ] **Emote:** Oyun sonunda roket dansı
+- [ ] **Profil çerçevesi:** Avatar çerçevesi
+- [ ] **Unvan:** Profil unvanı
+- [ ] **Ses paketi:** Farklı efekt sesleri
+- [ ] **Menü teması:** Menü renkleri
+- [ ] **Yükleme ekranı:** Özel açılış resmi
+- [ ] **Altın sandığı:** Büyük altın
+
+### 11.9 Sezon Adaleti
+- [ ] **Ücretsiz oyuncu da bitirebilir:** Ücretsiz yol tamamlanabilir
+- [ ] **Günlük XP hedefi:** 30 günde bitecek şekilde
+- [ ] **Telafi:** Geç başlayana bonus XP
+- [ ] **Reklamla XP:** Günde bir reklamla XP
+- [ ] **Şeffaflık:** Ödüller baştan görünür
+- [ ] **Kayıp yok:** Alınan ödül hiç gitmez
+- [ ] **Hatırlatma:** Sezon bitmeden 3 gün kala uyarı
+
+---
+
+## 12. Görsel Dünya ve Atmosfer
+
+### 12.1 Arka Plan Katmanları
+- [ ] **Paralaks yıldızlar:** 3 katman farklı hız
+- [ ] **Bulutsu katmanı:** Yavaş dönen renkli bulut
+- [ ] **Uzak gezegenler:** Arkada küçük gezegenler
+- [ ] **Kayan yıldız:** Ara sıra çizgi
+- [ ] **Uydu geçişi:** Arkada yavaş uydu
+- [ ] **Uzay istasyonu:** Seviye 10+'da arkada
+- [ ] **Katman ayarı:** Düşük kalitede azaltma
+
+### 12.2 Işık Efektleri
+- [ ] **Güneş ışığı:** Bir yönden gelen ışık
+- [ ] **Gölge:** Gezegenin yarısı gölgede
+- [ ] **Roket ışığı:** Önüne ışık hüzmesi
+- [ ] **Parlayan altın:** Altın yanında ışık
+- [ ] **Patlama ışığı:** Ekranı kısa aydınlatır
+- [ ] **Bloom etkisi:** Parlak şeyler daha parlak
+- [ ] **Işık ayarı:** Kapatılabilir
+
+### 12.3 Gezegen Detayları
+- [ ] **Dönen bulutlar:** Gezegen üstünde
+- [ ] **Şehir ışıkları:** Gece tarafında
+- [ ] **Volkan:** Lav gezegeninde patlama
+- [ ] **Buz kırılması:** Buz gezegeninde çatlak
+- [ ] **Halka parçaları:** Halkada küçük taşlar
+- [ ] **Gezegen ifadesi:** Yakın kaçışta gezegen şaşırır
+- [ ] **Gezegen adı:** Seviye başında gezegen adı
+
+### 12.4 Meteor Çeşitliliği
+- [ ] **Farklı taş renkleri:** Gri, kahve, kızıl
+- [ ] **Kraterli meteor:** Daha çok detay
+- [ ] **Buzlu meteor:** Beyaz parıltı
+- [ ] **Yanan meteor:** Alev kuyruğu
+- [ ] **Metal meteor:** Parlak gri
+- [ ] **Kristal meteor:** Renkli
+- [ ] **Seviyeye göre:** Gezegen temasına uygun meteor
+
+### 12.5 Animasyonlar
+- [ ] **Roket sallanma:** Hafif yukarı aşağı
+- [ ] **Geçiş eğilmesi:** Yörünge değiştirirken eğilir
+- [ ] **Altın parlaması:** Ara sıra parıltı
+- [ ] **Güç simgesi zıplaması:** Hafif zıplar
+- [ ] **Menü roketi:** Menüde akrobasi yapar
+- [ ] **Düğme animasyonu:** Basınca büyür
+- [ ] **Sayı animasyonu:** Puan değişince zıplar
+
+### 12.6 Ekran Efektleri
+- [ ] **Kenar vinyeti:** Kenarlar hafif karanlık
+- [ ] **Hasar kırmızısı:** Kalkan kırılınca kırmızı kenar
+- [ ] **Hız bulanıklığı:** Çok hızda hafif iz
+- [ ] **Renk geçişi:** Güçlendirmeye göre ekran tonu
+- [ ] **Sarsıntı ayarı:** Sarsıntı gücü ayarı
+- [ ] **Flaş ayarı:** Flaşı kapatma
+- [ ] **CRT modu:** Retro ekran filtresi (eğlence)
+
+### 12.7 Menü Görselleri
+- [ ] **Canlı menü arka planı:** Gezegen ve roket döner
+- [ ] **Logo animasyonu:** Başlık parlar
+- [ ] **Mevsim süsü:** Menüde süsleme
+- [ ] **Seçili roket menüde:** Menüde kendi roketin
+- [ ] **Gece/gündüz:** Saate göre menü rengi
+- [ ] **Bulut geçişi:** Menüde bulut
+- [ ] **Yıldız tıklama:** Yıldıza dokununca parlar
+
+### 12.8 Kalite Ayarları
+- [ ] **Düşük/Orta/Yüksek:** Grafik kalitesi
+- [ ] **Otomatik kalite:** FPS düşerse azalt
+- [ ] **Parçacık sınırı:** Kaliteye göre
+- [ ] **Gölge kapatma:** Düşükte gölge yok
+- [ ] **Çözünürlük:** Düşükte 1x
+- [ ] **FPS göstergesi:** Ayarlarda açılabilir
+- [ ] **Pil tasarrufu:** 30 FPS modu
+
+### 12.9 Fotoğraf Modu
+- [ ] **Duraklatınca fotoğraf:** Ekran görüntüsü al
+- [ ] **Arayüzü gizle:** Temiz resim
+- [ ] **Filtreler:** Siyah-beyaz, sepya, neon
+- [ ] **Çerçeve:** Oyun logolu çerçeve
+- [ ] **Kaydet/paylaş:** Resmi paylaş
+- [ ] **Yakınlaştır:** Fotoğraf için zoom
+- [ ] **Fotoğraf başarımı:** "Fotoğrafçı"
+
+---
+
+## 13. Ses ve Müzik
+
+### 13.1 Müzik Parçaları
+- [ ] **Menü müziği:** Sakin parça
+- [ ] **Oyun müziği 2:** Farklı akor dizisi
+- [ ] **Oyun müziği 3:** Daha hızlı
+- [ ] **Boss müziği:** Gerilimli
+- [ ] **Zen müziği:** Çok yumuşak
+- [ ] **Turbo müziği:** Hızlı davul
+- [ ] **Parça seçici:** Ayarlarda müzik seçimi
+
+### 13.2 Dinamik Müzik
+- [ ] **Kombo katmanı:** Komboda yeni enstrüman
+- [ ] **Tehlike katmanı:** Güneş patlamasında gerilim
+- [ ] **Yavaş zamanda yavaş müzik:** Perde düşer
+- [ ] **Ölünce müzik kesilir:** Yumuşak kapanış
+- [ ] **Seviye atlama geçişi:** Akor değişimi
+- [ ] **Güç müziği:** Güçlendirmede parlak nota
+- [ ] **Menüye dönüş:** Yumuşak geçiş
+
+### 13.3 Ses Efektleri II
+- [ ] **Meteor geçiş sesi:** Hafif "vınn"
+- [ ] **Altın sesi çeşitleri:** Rastgele perde
+- [ ] **Kalkan sesi:** Elektrikli
+- [ ] **Uydu sesi:** Bip bip
+- [ ] **Güneş patlaması sesi:** Uğultu
+- [ ] **Düğme sesleri:** Menüde tık
+- [ ] **Satın alma sesi:** Kasa sesi
+
+### 13.4 Ses Ayarları
+- [ ] **Müzik ses düzeyi:** Kaydırıcı
+- [ ] **Efekt ses düzeyi:** Kaydırıcı
+- [ ] **Sessiz modda titreşim:** Sadece titreşim
+- [ ] **Kulaklık modu:** Stereo efekt
+- [ ] **Ses testi:** Ayarlarda deneme sesi
+- [ ] **Hatırlama:** Ayarlar kaydedilir
+- [ ] **Arka planda sustur:** Uygulama arkadayken
+
+### 13.5 Stereo ve Uzay Sesi
+- [ ] **Sağ/sol ses:** Meteor hangi taraftaysa oradan
+- [ ] **Uzaklık:** Uzak meteor daha kısık
+- [ ] **Yankı:** Hafif uzay yankısı
+- [ ] **Geçiş sesi kaydırma:** Yörünge değişirken
+- [ ] **Patlama basında:** Derin bas
+- [ ] **Stereo ayarı:** Aç/kapat
+- [ ] **Mono uyumluluk:** Tek hoparlörde de iyi
+
+### 13.6 Ritim Bağlantısı
+- [ ] **Vuruşa göre meteor:** Meteorlar müzik vuruşunda gelir
+- [ ] **Ritim kombosu:** Vuruşta geçiş yapınca bonus
+- [ ] **Ritim göstergesi:** Ekran kenarı vuruşta parlar
+- [ ] **Ritim modu:** Ayrı mod
+- [ ] **Tempo seçimi:** Ritim modunda hız
+- [ ] **Ritim başarımı:** "Ritim Ustası"
+- [ ] **Metronom:** Ayarlarda
+
+### 13.7 Ses Paketleri
+- [ ] **Retro paket:** 8-bit sesler
+- [ ] **Bilim kurgu paketi:** Lazerli sesler
+- [ ] **Komik paket:** Sevimli sesler
+- [ ] **Paket seçimi:** Mağazada
+- [ ] **Paket önizleme:** Dinleme düğmesi
+- [ ] **Paket fiyatı:** Altınla
+- [ ] **Varsayılan:** Normale dönüş
+
+### 13.8 Seslendirme (Bip Dili)
+- [ ] **Robot sesi:** "Harika!" yerine bip dizisi
+- [ ] **Kombo sesleri:** Kademeye göre bip
+- [ ] **Seviye anonsu:** Melodi
+- [ ] **Rekor anonsu:** Fanfar
+- [ ] **Geri sayım sesi:** Devam ederken 3-2-1
+- [ ] **Uyarı sesi:** Tehlike bipleri
+- [ ] **Kapatılabilir:** Ayarlarda
+
+### 13.9 Müzik Kutusu
+- [ ] **Müzik kutusu ekranı:** Parçaları dinle
+- [ ] **Açılan parçalar:** Oynadıkça açılır
+- [ ] **Görselleştirici:** Çubuklarla ses
+- [ ] **Döngü:** Tekrar çal
+- [ ] **Sıradaki parça:** Otomatik geçiş
+- [ ] **Favori:** Oyun müziği olarak seç
+- [ ] **Müzik başarımı:** Hepsini dinle
+
+---
+
+## 14. Arayüz ve Kullanılabilirlik
+
+### 14.1 Menü Düzeni
+- [ ] **Sade ana menü:** Büyük OYNA, küçük diğerleri
+- [ ] **Alt gezinme çubuğu:** Mağaza, görev, profil
+- [ ] **Bildirim noktaları:** Yeni şey varsa nokta
+- [ ] **Mod kartları:** Mod seçimi büyük kartlarla
+- [ ] **Hızlı oyna:** Menüye girmeden tekrar
+- [ ] **Geri tuşu:** Telefon geri tuşu menüye döner
+- [ ] **Kaydırılabilir menü:** Küçük ekranlarda
+
+### 14.2 HUD Geliştirmeleri
+- [ ] **Sade HUD:** Gereksiz yazılar gizli
+- [ ] **HUD konumu:** Üst veya alt seçimi
+- [ ] **Seviye ilerleme çubuğu:** Sonraki seviyeye kalan
+- [ ] **Rekor çizgisi:** Rekoru geçince işaret
+- [ ] **Güç süre çubukları:** Daha büyük
+- [ ] **Altın sayacı animasyonu:** Toplayınca zıplar
+- [ ] **HUD saydamlığı:** Ayar
+
+### 14.3 Oyun Sonu Ekranı
+- [ ] **Özet kartları:** Meteor, kombo, altın ayrı kartlar
+- [ ] **Rekor karşılaştırma:** Rekora göre fark
+- [ ] **Görev ilerlemesi:** Bu oyunda ilerleyen görevler
+- [ ] **XP kazancı:** Çubuk dolar
+- [ ] **Hızlı tekrar:** Büyük düğme
+- [ ] **İpucu:** Kaybedince ipucu
+- [ ] **Ölüm sebebi:** "Gezgin meteora çarptın"
+
+### 14.4 Bildirimler
+- [ ] **Toast kuyruğu:** Mesajlar üst üste binmez
+- [ ] **Toast simgeleri:** Türüne göre
+- [ ] **Uzun mesajlar:** İki satır
+- [ ] **Dokununca kapat:** Toast'a dokun
+- [ ] **Önemli bildirim:** Büyük kart
+- [ ] **Bildirim geçmişi:** Son 20 mesaj
+- [ ] **Oyun içi sade:** Oyunda daha küçük
+
+### 14.5 Onaylar ve Güvenlik
+- [ ] **Satın alma onayı:** Pahalı ürünlerde "Emin misin?"
+- [ ] **Sıfırlama onayı:** İlerleme silmede iki onay
+- [ ] **Geri alma:** Yanlış seçimi geri al
+- [ ] **Yanlış dokunma koruması:** Oyun bitince 0.5 sn düğme kilidi
+- [ ] **Çıkış onayı:** Oyun ortasında menüye dönüşte
+- [ ] **Kayıt yedeği:** Kayıt bozulursa yedekten yükle
+- [ ] **Kayıt dışa aktar:** Kayıt kodunu kopyala/yapıştır
+
+### 14.6 Yükleme ve Açılış
+- [ ] **Açılış ekranı:** Logo ve yükleme çubuğu
+- [ ] **İpuçları:** Yüklenirken ipucu
+- [ ] **Hızlı açılış:** Gereksiz bekleme yok
+- [ ] **Hoş geldin geri:** Uzun aradan sonra mesaj
+- [ ] **Yenilikler ekranı:** Güncellemeden sonra "Yeni ne var?"
+- [ ] **Sürüm numarası:** Ayarlarda
+- [ ] **Hata ekranı:** Bir şey bozulursa dostça mesaj
+
+### 14.7 Dil Desteği
+- [ ] **Dil sistemi:** Tüm yazılar tek tabloda
+- [ ] **Türkçe:** Varsayılan
+- [ ] **İngilizce:** İkinci dil
+- [ ] **Almanca:** Üçüncü dil
+- [ ] **Otomatik dil:** Telefon diline göre
+- [ ] **Dil seçimi:** Ayarlarda
+- [ ] **Sayı biçimi:** 1.000 / 1,000
+
+### 14.8 Ekran Uyumu
+- [ ] **Yatay ekran:** Yatayda da düzgün
+- [ ] **Tablet düzeni:** Büyük ekranda daha geniş
+- [ ] **Çentik uyumu:** Güvenli alan boşlukları
+- [ ] **Çok küçük ekran:** Yazılar küçülür
+- [ ] **Masaüstü:** Fare ile oynanabilir
+- [ ] **Tam ekran düğmesi:** Masaüstünde
+- [ ] **Yeniden boyutlandırma:** Oyun bozulmadan
+
+### 14.9 Yardım
+- [ ] **Nasıl oynanır ekranı:** Resimli anlatım
+- [ ] **Engel ansiklopedisi:** Tüm engeller ve açıklamaları
+- [ ] **Güçlendirme rehberi:** Ne işe yarar
+- [ ] **SSS:** Sık sorulan sorular
+- [ ] **İletişim:** Geri bildirim için adres yeri
+- [ ] **Hakkında:** Yapan kişi
+- [ ] **Krediler:** Teşekkürler ekranı
+
+---
+
+## 15. Erişilebilirlik
+
+### 15.1 Renk Körlüğü
+- [ ] **Renk körü modu:** Kırmızı/yeşil yerine mavi/turuncu
+- [ ] **Şekil ipuçları:** Renge ek olarak şekil
+- [ ] **Yüksek kontrast:** Net renkler
+- [ ] **Desenli tehlike:** Tehlikeli yörünge çizgili
+- [ ] **Önizleme:** Ayarlarda örnek
+- [ ] **3 tür:** Protanopi, döteranopi, tritanopi
+- [ ] **Kaydedilir**
+
+### 15.2 Hareket Hassasiyeti
+- [ ] **Azaltılmış hareket:** Sarsıntı ve flaş yok
+- [ ] **Sistem ayarına uy:** Telefon "hareketi azalt" ayarı
+- [ ] **Yıldız dönüşü kapalı:** Sabit arka plan
+- [ ] **Kamera yakınlaşması kapalı**
+- [ ] **Yumuşak geçişler:** Ani değişim yok
+- [ ] **Parçacık azaltma**
+- [ ] **Hız çizgisi kapalı**
+
+### 15.3 Yazı ve Okunabilirlik
+- [ ] **Büyük yazı modu:** Tüm yazılar büyük
+- [ ] **Kalın yazı:** Daha kalın
+- [ ] **Yazı gölgesi:** Arka plandan ayrışır
+- [ ] **Basit dil:** Kısa açıklamalar
+- [ ] **Simge + yazı:** Sadece simge yok
+- [ ] **Okuma süresi:** Toast daha uzun kalır
+- [ ] **Disleksi dostu yazı tipi:** Seçenek
+
+### 15.4 Kontrol Erişilebilirliği
+- [ ] **Tek tuş:** Oyun zaten tek tuş, her yerde
+- [ ] **Basılı tutma modu:** Basılıyken dış yörünge
+- [ ] **Otomatik ateş:** Zıplama gibi şeyler otomatik
+- [ ] **Geniş dokunma alanı:** Düğmeler büyük
+- [ ] **Klavye ile menü:** Tab ile gezinme
+- [ ] **Odak çerçevesi:** Seçili düğme belli
+- [ ] **Anahtar cihaz desteği:** Tek düğmeli cihaz
+
+### 15.5 Oyun Hızı Yardımı
+- [ ] **Yardımlı mod:** Oyun %80 hızda
+- [ ] **Geniş boşluk:** Meteorlar daha seyrek
+- [ ] **Ekstra kalkan:** Başta 2 kalkan
+- [ ] **Yardım rozeti:** Skorda küçük işaret (adil)
+- [ ] **Yavaş öğretici**
+- [ ] **Uyarı süresi uzun:** Tehlikeler daha erken gösterilir
+- [ ] **Kendi hızında:** Hız kaydırıcısı
+
+### 15.6 Ekran Okuyucu
+- [ ] **Düğme etiketleri:** Tüm düğmeler okunabilir
+- [ ] **Ekran adları:** Açılan ekran duyurulur
+- [ ] **Skor duyurusu:** Oyun sonunda skor okunur
+- [ ] **Canlı bölge:** Toast'lar okunur
+- [ ] **Görsel olmayan ipucu:** Ses ipuçları
+- [ ] **Resim açıklamaları**
+- [ ] **Doğru sıra:** Okuma sırası mantıklı
+
+### 15.7 Sesli İpuçları
+- [ ] **Tehlike sesi yönü:** Hangi yörünge tehlikeli
+- [ ] **Altın sesi:** Yaklaşan altın
+- [ ] **Güç sesi:** Yaklaşan güçlendirme
+- [ ] **Yörünge sesi:** İç/dış farklı ton
+- [ ] **Sesli mod:** Görmeden oynamayı dene
+- [ ] **Ses ipucu ayarı**
+- [ ] **Öğretici sesli**
+
+### 15.8 Mola ve Sağlık
+- [ ] **Mola hatırlatması:** 30 dk sonra "Biraz dinlen"
+- [ ] **Göz dinlendirme:** Gece modu
+- [ ] **Oyun süresi:** Bugün ne kadar oynadın
+- [ ] **Günlük sınır:** İstersen sınır koy
+- [ ] **Gece mavisi filtresi:** Akşam sıcak renkler
+- [ ] **Duraklatma her an**
+- [ ] **Sağlıklı mesajlar:** Su iç, esne
+
+### 15.9 Ebeveyn Ayarları
+- [ ] **Reklam sınırı:** Günlük reklam sayısı
+- [ ] **Satın alma kilidi:** Elmas harcamasında onay sorusu
+- [ ] **Paylaşım kilidi:** Paylaşım kapatılabilir
+- [ ] **Basit soru kilidi:** "7 × 8 = ?" ile açılır
+- [ ] **Süre raporu:** Haftalık oyun süresi
+- [ ] **Sohbet yok:** Oyunda yabancıyla iletişim yok (zaten)
+- [ ] **Gizlilik notu:** Hangi bilgilerin cihazda kaldığı
+
+---
+
+## 16. Ekonomi ve Denge
+
+### 16.1 Altın Dengesi
+- [ ] **Altın kazanma tablosu:** Kaynaklar belgelenir
+- [ ] **Harcama tablosu:** Fiyatlar belgelenir
+- [ ] **Saatlik kazanç hedefi:** Dengeli ilerleme
+- [ ] **Fiyat ayarı:** Gerekirse fiyatlar düşer/artar
+- [ ] **Kombo altını:** Yüksek komboda altın değeri artar
+- [ ] **Mod altını:** Moda göre çarpan
+- [ ] **Denge testi:** Bot ile kazanç ölçümü
+
+### 16.2 Elmas Dengesi
+- [ ] **Ayda ücretsiz elmas hedefi**
+- [ ] **Elmas fiyatları:** Premium ürünler dengeli
+- [ ] **Elmas-altın kuru:** Sabit oran
+- [ ] **Elmas harcama geçmişi**
+- [ ] **Hediye sınırı:** Reklam elması sınırlı
+- [ ] **Elmas indirimi:** Ara sıra
+- [ ] **Denge raporu:** Belge
+
+### 16.3 Zorluk Eğrisi
+- [ ] **Hız eğrisi grafiği:** Seviyeye göre hız
+- [ ] **Desen eğrisi:** Seviyeye göre desen
+- [ ] **Zorluk zirveleri:** Boss sonrası rahat
+- [ ] **Ölüm analizi:** Nerede ölündüğü istatistiği
+- [ ] **Zorluk ayarı:** Ölüm analizine göre
+- [ ] **Yeni oyuncu koruması:** İlk 3 oyun kolay
+- [ ] **Usta oyuncu:** Seviye 20+ ekstra zorluk
+
+### 16.4 Ödül Ritmi
+- [ ] **Her oyunda bir şey:** En az bir ödül hissi
+- [ ] **5 dakikada bir büyük ödül**
+- [ ] **Günlük hedef:** Günde 3 oyun ödülü
+- [ ] **Sürpriz ödül:** Rastgele bonus
+- [ ] **Geri dönüş ödülü:** 3 gün yoksa hediye
+- [ ] **Seri koruma:** Bir gün kaçırınca seri donar (1 kez)
+- [ ] **Ödül takvimi**
+
+### 16.5 Fiyat Etiketleri
+- [ ] **"En popüler" etiketi**
+- [ ] **"En iyi değer" etiketi**
+- [ ] **Yeni ürün etiketi**
+- [ ] **Sınırlı süre etiketi**
+- [ ] **İndirim yüzdesi**
+- [ ] **Satın alınabilir işareti:** Paran yetiyorsa yeşil
+- [ ] **Hedef ürün:** "Bunu almak için X altın kaldı"
+
+### 16.6 İstek Listesi
+- [ ] **Ürünü listeye ekle:** ⭐
+- [ ] **Hedef gösterge:** Menüde ilerleme
+- [ ] **Yeterince altın olunca bildirim**
+- [ ] **Liste ekranı**
+- [ ] **Listeden kaldır**
+- [ ] **İndirimde uyarı**
+- [ ] **Tek dokunuşla al**
+
+### 16.7 Ekonomik Etkinlikler
+- [ ] **Altın saati:** Saat başı 5 dk x2 altın
+- [ ] **Hafta sonu indirimi**
+- [ ] **Kara Cuma:** Büyük indirim günü
+- [ ] **Doğum günü:** Oyunun doğum günü hediyesi
+- [ ] **Ay sonu satışı**
+- [ ] **Etkinlik afişi**
+- [ ] **Etkinlik geri sayımı**
+
+### 16.8 Kayıt ve Güvenlik
+- [ ] **Kayıt sürümü:** Eski kayıtlar güvenle yükseltilir
+- [ ] **Kayıt doğrulama:** Bozuk değerler düzeltilir
+- [ ] **Negatif altın koruması**
+- [ ] **Çift ödül koruması:** Aynı ödül iki kez alınamaz
+- [ ] **Saat hilesi koruması:** Günlük ödülde ileri tarih kontrolü
+- [ ] **Yedek kayıt**
+- [ ] **Kayıt boyutu kontrolü**
+
+### 16.9 Denge Araçları
+- [ ] **Geliştirici paneli:** Gizli test paneli (?dev)
+- [ ] **Altın ver/al:** Test için
+- [ ] **Seviye atla:** Test için
+- [ ] **Bot oynat:** Otomatik pilot
+- [ ] **Denge raporu:** Bot sonuçları tablosu
+- [ ] **Sıfırla:** Test kaydı
+- [ ] **Canlıda gizli:** Normal oyuncu görmez
+
+---
+
+## 17. Performans ve Teknik
+
+### 17.1 Çizim Performansı
+- [ ] **Yıldızları önbelleğe çiz:** Arka plan tek resim
+- [ ] **Gölge azaltma:** shadowBlur az kullan
+- [ ] **Parçacık havuzu:** Nesneleri yeniden kullan
+- [ ] **Ekran dışı çizme yok**
+- [ ] **Gradyan önbelleği**
+- [ ] **Yazı önbelleği:** Sabit yazılar resim olarak
+- [ ] **FPS ölçümü:** İç ölçüm
+
+### 17.2 Kod Düzeni
+- [ ] **Bölümlere ayırma:** Kod başlıkları net
+- [ ] **Sabitler tablosu:** Ayarlar tek yerde
+- [ ] **Yorumlar:** Türkçe açıklamalar
+- [ ] **Tekrar eden kodu azalt**
+- [ ] **Global değişkenleri topla**
+- [ ] **Hata yakalama:** Bir hata oyunu dondurmasın
+- [ ] **Kod boyutu takibi**
+
+### 17.3 Kayıt Sistemi
+- [ ] **Kayıt şeması:** Tüm alanlar belgelenir
+- [ ] **Varsayılan birleştirme:** Yeni alanlar otomatik
+- [ ] **Kayıt sıkıştırma**
+- [ ] **Kayıt kodu:** Başka cihaza taşıma
+- [ ] **Kayıt sıfırlama:** Onaylı
+- [ ] **Kayıt hatası bildirimi**
+- [ ] **Kayıt testi**
+
+### 17.4 Otomatik Testler
+- [ ] **Test sayfası:** test.html
+- [ ] **Bot testleri:** Her modda hayatta kalma
+- [ ] **Menü testi:** Tüm düğmeler
+- [ ] **Kayıt testi:** Eski kayıt yükleme
+- [ ] **Adalet testi:** İmkânsız desen yok
+- [ ] **Performans testi:** 1000 kare süresi
+- [ ] **Test raporu:** Sonuç tablosu
+
+### 17.5 Önbellek ve Çevrimdışı
+- [ ] **Sürümlü önbellek:** Yeni sürümde yenilenir
+- [ ] **Güncelleme bildirimi:** "Yeni sürüm var, yenile"
+- [ ] **Çevrimdışı göstergesi**
+- [ ] **Önbellek boyutu küçük**
+- [ ] **Yalnız gerekli dosyalar**
+- [ ] **Yedek sayfa:** Hiçbir şey yoksa
+- [ ] **Hata kaydı:** Çevrimdışı hatalar
+
+### 17.6 Pil ve Isınma
+- [ ] **Arka planda dur:** Sekme gizliyken döngü yavaş
+- [ ] **Menüde düşük FPS**
+- [ ] **Pil modu:** Efektler azalır
+- [ ] **Uyku önleme:** Oyunda ekran kapanmasın
+- [ ] **Isınma uyarısı:** Uzun oyunda kalite düşür
+- [ ] **Animasyon optimizasyonu**
+- [ ] **Ses düğümlerini temizle**
+
+### 17.7 Yükleme Hızı
+- [ ] **Tek dosya:** Az istek
+- [ ] **Simge boyutları küçük**
+- [ ] **Yazı tipi indirme yok:** Sistem yazı tipi
+- [ ] **Geç yükleme:** Nadir ekranlar sonra oluşturulur
+- [ ] **Sıkıştırma notları**
+- [ ] **İlk boyama hızlı**
+- [ ] **Yükleme süresi ölçümü**
+
+### 17.8 Tarayıcı Uyumu
+- [ ] **Safari uyumu:** iPhone'da test notları
+- [ ] **Eski Android:** Yedek kodlar
+- [ ] **Titreşim yoksa sessizce geç**
+- [ ] **Paylaşım yoksa kopyala**
+- [ ] **AudioContext yedekleri**
+- [ ] **Dokunma ve fare birlikte**
+- [ ] **Uyum listesi:** Belge
+
+### 17.9 Sürüm Yönetimi
+- [ ] **Sürüm numarası:** Oyunda görünür
+- [ ] **Değişiklik günlüğü:** CHANGELOG.md
+- [ ] **Yenilikler ekranı ile bağlantı**
+- [ ] **Etiketler:** Git sürüm etiketleri
+- [ ] **Geri alma planı:** Bozuk sürümde eskiye dönüş
+- [ ] **Test sonrası yayın:** Her yayında test
+- [ ] **README güncel:** Özellik listesi
+
+---
+
+## 18. Reklam ve Gelir
+
+### 18.1 Reklam Yönetimi
+- [ ] **Reklam sağlayıcı seçimi:** Tek ayarla değişir
+- [ ] **Reklam hazır mı kontrolü**
+- [ ] **Reklam yoksa ödül yine verilsin mi:** Ayar
+- [ ] **Reklam hata mesajı:** "Reklam yüklenemedi"
+- [ ] **Reklam zaman aşımı**
+- [ ] **Reklam sayacı:** Günlük sayılar
+- [ ] **Reklam test modu**
+
+### 18.2 Ödüllü Reklam Yerleri
+- [ ] **Devam et:** Var
+- [ ] **2x altın:** Var
+- [ ] **Hediye sandığı:** Var
+- [ ] **Ekstra görev:** Reklamla 4. görev
+- [ ] **Şans kutusu:** Reklamla ücretsiz kutu
+- [ ] **Kalkanla başla:** Reklamla tek oyunluk kalkan
+- [ ] **Sezon XP'si:** Reklamla XP
+
+### 18.3 Reklam Deneyimi
+- [ ] **Reklam öncesi soru:** "Reklam izleyip X ister misin?"
+- [ ] **Ödül görünür:** Ne kazanılacağı net
+- [ ] **Reklam sonrası animasyon**
+- [ ] **Reklam sırasında oyun durur:** Var
+- [ ] **Reklam sesi:** Oyun sessiz
+- [ ] **Çocuk dostu ayar:** Reklam sınırı
+- [ ] **Reklam sıklığı raporu**
+
+### 18.4 Satın Alma Altyapısı
+- [ ] **Ürün listesi:** Tüm ürünler tek tabloda
+- [ ] **`Store.buy()` kancası:** Gerçek ödeme yeri
+- [ ] **Satın alma durumu:** Bekliyor/başarılı/hata
+- [ ] **Geri yükleme**
+- [ ] **Makbuz kaydı:** Yerel kayıt
+- [ ] **Deneme modu:** Yerelde ücretsiz
+- [ ] **Canlıda kapalı:** Gerçek ödeme bağlanana kadar "Yakında"
+
+### 18.5 Platform Entegrasyonları
+- [ ] **CrazyGames hazırlığı:** SDK kancaları
+- [ ] **Poki hazırlığı**
+- [ ] **GameDistribution hazırlığı**
+- [ ] **AdSense H5 hazırlığı**
+- [ ] **Platform algılama:** Hangi sitede açıldığını anla
+- [ ] **Platforma göre ayar**
+- [ ] **Entegrasyon rehberi:** REKLAM.md belgesi
+
+### 18.6 Gelir Takibi (Yerel)
+- [ ] **İzlenen reklam sayısı**
+- [ ] **Hangi reklam yeri popüler**
+- [ ] **Oturum uzunluğu**
+- [ ] **Geri gelme oranı (yerel)**
+- [ ] **Rapor ekranı:** Geliştirici panelinde
+- [ ] **Kişisel veri yok:** Sadece sayılar
+- [ ] **Dışa aktar:** JSON
+
+### 18.7 Teklifler
+- [ ] **Yeni oyuncu teklifi:** İlk gün özel paket
+- [ ] **Seviye teklifi:** Seviye 10'da paket
+- [ ] **Kayıp sonrası teklif:** Kalkan paketi (nadiren)
+- [ ] **Teklif sınırı:** Günde en fazla 1
+- [ ] **Teklif kapatma**
+- [ ] **Teklif süresi**
+- [ ] **Teklif ekranı tasarımı**
+
+### 18.8 Adil Para Kazanma
+- [ ] **Kazanmak için ödeme yok:** Para sadece görünüm/kolaylık
+- [ ] **Her şey oynayarak açılır** (premium hariç kozmetik)
+- [ ] **Şeffaf fiyatlar**
+- [ ] **Gizli ücret yok**
+- [ ] **Çocuk koruması**
+- [ ] **İade bilgisi:** Platform kurallarına bağlantı
+- [ ] **Adalet sayfası:** Belge
+
+### 18.9 Destek ve Bağış
+- [ ] **Geliştiriciyi destekle:** Bağış düğmesi yeri
+- [ ] **Teşekkür rozeti:** Destekçilere
+- [ ] **Destekçi roketi**
+- [ ] **Destek sayfası**
+- [ ] **Gerçek ödeme kancası**
+- [ ] **Deneme modu**
+- [ ] **Teşekkür mesajı**
+
+---
+
+## 19. Pazarlama ve Büyüme
+
+### 19.1 Mağaza Sayfası Hazırlığı
+- [ ] **Oyun açıklaması:** Kısa ve uzun metin
+- [ ] **Anahtar kelimeler**
+- [ ] **Ekran görüntüleri:** 5 tanıtım resmi
+- [ ] **Tanıtım videosu planı**
+- [ ] **Simge varyasyonları**
+- [ ] **Kategori seçimi**
+- [ ] **TANITIM.md belgesi**
+
+### 19.2 Web Sitesi
+- [ ] **Paylaşım önizlemesi:** Link paylaşınca resim ve başlık
+- [ ] **Açıklama etiketi:** Arama motorları için
+- [ ] **Oyun hakkında bölümü**
+- [ ] **Diğer oyunlarım:** Kule dengesi linki
+- [ ] **Twitter/WhatsApp kartı**
+- [ ] **Site haritası**
+- [ ] **Hızlı açılış**
+
+### 19.3 Davet Sistemi
+- [ ] **Davet linki:** Kişisel kod
+- [ ] **Davet ödülü:** Linkten gelen oyuncuya hediye
+- [ ] **Davet sayacı (yerel)**
+- [ ] **Davet kartı resmi**
+- [ ] **WhatsApp ile davet**
+- [ ] **Davet başarımı**
+- [ ] **Davet metni seçenekleri**
+
+### 19.4 Geri Dönüş
+- [ ] **Hoş geldin hediyesi:** Uzun aradan sonra
+- [ ] **Bildirim izni planı:** İleride hatırlatıcı
+- [ ] **Yeni içerik vurgusu**
+- [ ] **Kaçırılan günlük ödül özeti**
+- [ ] **Seri kurtarma:** Reklamla seri koruma
+- [ ] **"Seni özledik" mesajı**
+- [ ] **Geri dönüş görevi**
+
+### 19.5 Topluluk
+- [ ] **Geri bildirim formu yeri**
+- [ ] **Fikir kutusu:** Oyunculardan fikir
+- [ ] **Hata bildirme düğmesi**
+- [ ] **Güncelleme notları**
+- [ ] **Topluluk sayfası planı**
+- [ ] **Oyuncu adı onur listesi**
+- [ ] **Teşekkür ekranı**
+
+### 19.6 İçerik Takvimi
+- [ ] **Aylık güncelleme planı**
+- [ ] **Sezon takvimi**
+- [ ] **Etkinlik takvimi**
+- [ ] **Yeni roket her hafta**
+- [ ] **Takvim belgesi**
+- [ ] **Oyunda "Yakında" bölümü**
+- [ ] **Geri sayım**
+
+### 19.7 Analiz (Yerel ve Gizli)
+- [ ] **Huni:** İlk oyun, 5. oyun, 20. oyun
+- [ ] **Ölüm haritası**
+- [ ] **Mod popülerliği**
+- [ ] **Mağaza popülerliği**
+- [ ] **Kişisel veri yok**
+- [ ] **Geliştirici panelinde**
+- [ ] **Dışa aktarma**
+
+### 19.8 Tanıtım Materyalleri
+- [ ] **Tanıtım resmi üretici:** Oyundan büyük resim
+- [ ] **GIF kaydı planı**
+- [ ] **Logo büyük boy**
+- [ ] **Basın kiti**
+- [ ] **Renk paleti belgesi**
+- [ ] **Yazı stili**
+- [ ] **Hazır sosyal medya metinleri**
+
+### 19.9 Uzun Vadeli Plan
+- [ ] **Mobil uygulama planı:** Mağazalara çıkış
+- [ ] **Ödeme sistemi planı**
+- [ ] **Sunucu planı:** Sıralama için
+- [ ] **Çeviri planı**
+- [ ] **Bütçe planı**
+- [ ] **Yol haritası belgesi:** YOL_HARITASI.md
+- [ ] **Hedefler:** İlk 1000 oyuncu
+
+---
+
+
+# Bölüm 1 (tamamlandı ✅)
+
 ---
 
 ## 1. Oynanış
