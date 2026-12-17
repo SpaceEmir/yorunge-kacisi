@@ -110,6 +110,13 @@ body.hudBottom #hudScore{top:auto;bottom:calc(14px + env(safe-area-inset-bottom)
 .ocards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:340px}
 .ocards div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 4px;font-size:12px}.ocards b{display:block;font-size:20px}
 #errBox{position:fixed;inset:0;z-index:99;background:#05060f;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
+body.bigText{font-size:118%} body.bigText .btn{font-size:21px} body.bigText .tip,body.bigText .sub{font-size:17px} body.bigText .card .tx span{font-size:14px}
+body.boldText{font-weight:700} body.boldText .tip,body.boldText small{font-weight:700}
+body.dys{font-family:Verdana,Tahoma,'Trebuchet MS',sans-serif;letter-spacing:.04em;word-spacing:.12em}
+body.lowmo *, body.lowmo *::before{animation:none!important;transition:none!important}
+.mode{min-height:40px} .ibtn{min-width:48px}
+button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #eventBanner{display:none;cursor:pointer;background:linear-gradient(90deg,rgba(255,138,61,.25),rgba(195,139,255,.25));border:1px solid rgba(255,211,77,.5);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700}
 #eventBanner.on{display:block}
 .ibtn{width:56px;height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;position:relative;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
@@ -159,7 +166,7 @@ body.hudBottom #hudScore{top:auto;bottom:calc(14px + env(safe-area-inset-bottom)
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c" role="img" aria-label="Oyun alanı: gezegen etrafında dönen roket ve meteorlar"></canvas>
 
 <div id="hud"><div id="hudCoins">🪙 0</div><div id="hudScore">0</div></div>
 <button id="pauseBtn" aria-label="Duraklat">⏸</button>
@@ -277,6 +284,17 @@ body.hudBottom #hudScore{top:auto;bottom:calc(14px + env(safe-area-inset-bottom)
   <p class="tip">⌨️ Klavye: Boşluk / ↑ ↓ / A D yörünge · J veya W zıpla · P duraklat<br>🎮 Oyun kolu: A yörünge · B zıpla · yön tuşları içeri/dışarı</p>
   <button class="btn green" id="bPractice">🎮 Kontrolleri dene</button>
   <button class="btn ghost" id="bTutorial">📖 Öğreticiyi tekrar oyna</button>
+  <div class="tag">♿ Erişilebilirlik</div>
+  <button class="btn ghost" data-cycle="cb"></button>
+  <div class="row" id="cbPrev" style="gap:6px;justify-content:center"></div>
+  <div class="modes"><button class="mode" data-flag="hiContrast"></button><button class="mode" data-flag="lowMotion"></button><button class="mode" data-flag="bigText"></button><button class="mode" data-flag="boldText"></button><button class="mode" data-flag="dysFont"></button><button class="mode" data-flag="slowRead"></button></div>
+  <div class="modes"><button class="mode" data-flag="holdMode"></button><button class="mode" data-flag="autoJump"></button><button class="mode" data-flag="assist"></button><button class="mode" data-flag="audioCues"></button></div>
+  <div class="row" style="gap:8px;align-items:center">🐢 Yardımlı mod hızı <input type="range" id="assistSpd" min="0.6" max="1" step="0.05" style="width:120px"></div>
+  <div class="tag">🌙 Sağlık</div>
+  <div class="modes"><button class="mode" data-flag="breakRemind"></button><button class="mode" data-flag="nightMode"></button></div>
+  <button class="btn ghost" data-cycle="dailyLimit"></button>
+  <p class="tip" id="todayTime"></p>
+  <button class="btn ghost" id="bParent">👨‍👩‍👧 Ebeveyn ayarları</button>
   <div class="tag">Arayüz</div>
   <div class="modes"><button class="mode" data-flag="hudMin"></button><button class="mode" data-flag="hudBottom"></button></div>
   <button class="btn ghost" data-cycle="hudAlpha"></button>
@@ -487,6 +505,15 @@ body.hudBottom #hudScore{top:auto;bottom:calc(14px + env(safe-area-inset-bottom)
   <button class="btn ghost" id="bJukeBack">← Ayarlar</button>
 </div>
 
+<!-- EBEVEYN AYARLARI -->
+<div class="screen" id="parentScr" style="justify-content:flex-start;overflow-y:auto;padding-top:56px">
+  <h2>👨‍👩‍👧 Ebeveyn ayarları</h2>
+  <div class="evbox" id="parentBox"></div>
+  <div class="evbox"><b>📊 Son 7 günün oyun süresi</b><div id="weekReport"></div></div>
+  <div class="evbox"><b>🔒 Gizlilik</b><span>Oyun hiçbir kişisel bilgi toplamaz ve göndermez. İlerleme sadece bu cihazda saklanır. Oyunda yabancılarla sohbet yoktur.</span></div>
+  <button class="btn ghost" id="bParentBack">← Ayarlar</button>
+</div>
+
 <!-- MAĞAZA -->
 <div class="screen" id="shop">
   <h2>🛒 Mağaza</h2>
@@ -571,7 +598,8 @@ body.hudBottom #hudScore{top:auto;bottom:calc(14px + env(safe-area-inset-bottom)
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="sr" class="sr" aria-live="assertive"></div>
 
 <script>
 // ===================================================================
@@ -584,7 +612,11 @@ body.hudBottom #hudScore{top:auto;bottom:calc(14px + env(safe-area-inset-bottom)
 // sadece bu iki fonksiyonun içini o platformun SDK'sı ile değiştir.
 const Ads = {
   // Ödüllü reklam: oyuncu sonuna kadar izlerse onReward() çağrılır.
-  showRewarded(onReward){ fakeAd(onReward); },
+  showRewarded(onReward){
+    const p = save.parent; if(save.adsToday.d !== todayStr()) save.adsToday = { d: todayStr(), n:0 };
+    if(p.adLimit && save.adsToday.n >= p.adLimit){ toast('📺 Bugünkü reklam sınırına ulaşıldı'); setTimeout(() => { if(state === 'over') showScreen('over'); else if(!document.querySelector('.screen.on')) showScreen('menu'); }, 60); return; }
+    save.adsToday.n++; fakeAd(onReward);
+  },
   // Geçiş reklamı: bittiğinde done() çağrılır.
   showInterstitial(done){ fakeAd(done); }
 };
@@ -653,7 +685,7 @@ const SAVE_KEY = 'yorunge_kacisi_v1';
 const VERSION = '2.0.0';
 const NEWS = ['💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
 window.addEventListener('error', e => { if(String(e.message).includes('ResizeObserver')) return; const b = document.getElementById('errBox'); if(b && state === 'play') b.style.display = 'flex'; console.error(e.message); });
-const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
+const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY)) || {}); }
 catch(e){ try { Object.assign(save, JSON.parse(localStorage.getItem(SAVE_KEY + '_yedek')) || {}); setTimeout(() => toast('💾 Kayıt bozuktu, yedekten yüklendi'), 1500); } catch(e2){} }
 function persist(){
@@ -1158,7 +1190,7 @@ const rockR   = o => PR*0.27*o.size*(o.mine ? 1 + 0.7*(o.grow || 0) : 1);
 
 // ---------- EKRAN YÖNETİMİ ----------
 const $ = id => document.getElementById(id);
-function showScreen(id){ const e = $(id); clearTimeout(e._ct); e.classList.remove('closing'); e.classList.add('on'); }
+function showScreen(id){ const e = $(id); const h = e.querySelector('h2,h1'); if(h && $('sr')) $('sr').textContent = h.textContent; clearTimeout(e._ct); e.classList.remove('closing'); e.classList.add('on'); }
 function closeEl(e){
   if(!e.classList.contains('on')) return;
   e.classList.remove('on'); e.classList.add('closing');
@@ -1230,6 +1262,7 @@ const PACKS = [
 function addOwn(key, id){ if(!save[key].includes(id)) save[key].push(id); }
 function buyPack(pk){
   if(pk.once && save.packs.includes(pk.id)) return;
+  if(!buyGate()) return;
   if(save.gems < pk.gems){ toast('Yeterli elmas yok 💎'); return; }
   if(pk.gems >= 20 && !confirm(`${pk.name} için ${pk.gems} 💎 harcansın mı?`)) return;
   save.gems -= pk.gems; pk.give(); if(pk.once) save.packs.push(pk.id);
@@ -1308,6 +1341,7 @@ function scoreCard(){
   return c;
 }
 async function shareScore(){
+  if(save.parent.shareLock){ toast('🔒 Paylaşım ebeveyn ayarlarında kapalı'); return; }
   const link = challengeLink();
   const text = `Yörünge Kaçışı'nda ${G.score} puan yaptım! 🚀 Beni geçebilir misin?`;
   try{
@@ -1433,6 +1467,7 @@ function startGame(){
   if(PLAY_CTX){ if(PLAY_CTX.card) G.card = PLAY_CTX.card; if(PLAY_CTX.tourney) G.tourney = true; if(PLAY_CTX.camp){ G.camp = PLAY_CTX.camp; G.mode = 'camp'; } PLAY_CTX = null; }
   if(G.camp) campSetup();
   if(wk('shield') && !G.camp) G.shield = true;
+  if(save.assist && !G.camp){ G.shield = true; G.extraShield = 1; G.assisted = true; }
   if(wk('mini')) G.mini = 8;
   if(G.card && G.card.id === 'noshield') G.shield = false;
   if(G.card && G.card.id === 'three') G.three = true;
@@ -1566,7 +1601,7 @@ function seededRand(seed){
 
 function gap(){
   const soft = G.passed < 8 ? 0.6*(1 - G.passed/8) : 0;   // yumuşak başlangıç
-  return Math.max(0.85, 1.25 - G.passed*0.012 - (evOn('wave') ? 0.25 : 0)) + soft;
+  return Math.max(0.85, 1.25 - G.passed*0.012 - (evOn('wave') ? 0.25 : 0)) + soft + (save.assist ? 0.3 : 0);
 }
 
 // DESEN TABLOSU: hangi seviyeden itibaren hangi desen ne sıklıkta çıkar
@@ -1751,7 +1786,7 @@ const evOn = k => G && G.ev && G.ev.kind === k && G.ev.phase === 'on';
 // ---------- GÜNEŞ PATLAMASI ----------
 function startFlare(){
   const n = nRings(), ring = rand2()*n | 0; let safe = rand2()*(n-1) | 0; if(safe >= ring) safe++;
-  G.flare = { ring, safe, phase:'warn', t:1.4, endTh:0 };
+  G.flare = { ring, safe, phase:'warn', t: save.assist ? 2.0 : 1.4, endTh:0 };
   clearSafeRing();
   floatText(CX, CY - R2 - 20, '⚠️ GÜNEŞ PATLAMASI!', '#ff7a3d', 20);
   beep(300,.15,'square',.08); setTimeout(()=>beep(300,.15,'square',.08),250);
@@ -1795,6 +1830,7 @@ function hurt(x, y, o){
     floatText(p.x, p.y - 26, `❤️ ${G.lives} can kaldı`, '#ff5a7a', 18); beep(300,.25,'square',.1,150); return false;
   }
   if(G.shield && !(o && o.pierce)){
+    if(G.extraShield > 0){ G.extraShield--; setTimeout(() => { if(G) G.shield = true; }, 1500); }
     G.shield = false; G.inv = 0.8; shake = 10;
     if(o){ o.dead = true; shatter(x, y, o); }
     shieldBreakFx(p.x, p.y);
@@ -2256,6 +2292,7 @@ let wTab = 'sound';
 const SOUND_PACKS = [{ id:'', name:'Normal', icon:'🔈', price:0 }, { id:'retro', name:'Retro 8-bit', icon:'👾', price:250 }, { id:'scifi', name:'Bilim kurgu', icon:'🛸', price:300 }, { id:'comic', name:'Komik', icon:'🤪', price:300 }];
 const W_TABS = { sound:'🔊 Ses', color:'🎨 Renk', parts:'🔩 Parça', sticker:'🏷️ Çıkartma', flame:'🔥 Alev', pilot:'👨‍🚀 Pilot', boom:'💥 Patlama', shield:'🛡️ Kalkan' };
 function buyWith(price, gems, then){
+  if(gems && !buyGate()) return;
   if(gems){ if(save.gems < gems){ toast('Yeterli elmas yok 💎'); return; } save.gems -= gems; }
   else if(price){ if(save.coins < price){ toast('Yeterli altın yok 🪙'); return; } save.coins -= price; }
   then(); beep(700,.2,'triangle',.1,1400); persist(); renderWork();
@@ -2417,7 +2454,7 @@ function addXp(n){
 // ---- yerel sıralama
 function recordScore(){
   if(G.mode === 'duel' || G.practice || G.recScore) return; G.recScore = true;
-  save.scores.push({ s:G.score, m:G.mode, d:Date.now(), l:G.level, c:1 + Math.min(G.bestStreak||0, MAX_MULT-1), g:G.coins, note:'' });
+  save.scores.push({ s:G.score, m:G.mode, d:Date.now(), l:G.level, c:1 + Math.min(G.bestStreak||0, MAX_MULT-1), g:G.coins, note:'', a: !!G.assisted });
   save.scores.sort((a,b) => b.s - a.s); save.scores = save.scores.slice(0, 60);
   Online.submitScore(G.score, G.mode);
 }
@@ -2432,7 +2469,7 @@ function renderBoard(){
   } else {
     const list = save.scores.filter(x => boardTab === 'all' || x.m === boardTab).slice(0, 10);
     const best = list[0];
-    $('boardBox').innerHTML = list.length ? `<table class="tt">${list.map((x,i) => `<tr class="${x === best ? 'me' : ''}"><td>${x === best ? '👑' : (i+1)+'.'}</td><td><b>${x.s}</b><br><small style="opacity:.7">${(MODES[x.m]||{icon:''}).icon} Sv.${x.l} · x${x.c} · ${x.g}🪙${x.note ? ' · “' + x.note.replace(/[<>]/g,'') + '”' : ''}</small></td><td style="text-align:right"><small>${new Date(x.d).toLocaleDateString('tr-TR')}</small></td></tr>`).join('')}</table>` : '<span>Henüz skor yok. Hadi oyna!</span>';
+    $('boardBox').innerHTML = list.length ? `<table class="tt">${list.map((x,i) => `<tr class="${x === best ? 'me' : ''}"><td>${x === best ? '👑' : (i+1)+'.'}</td><td><b>${x.s}</b><br><small style="opacity:.7">${(MODES[x.m]||{icon:''}).icon}${x.a ? ' 🤝' : ''} Sv.${x.l} · x${x.c} · ${x.g}🪙${x.note ? ' · “' + x.note.replace(/[<>]/g,'') + '”' : ''}</small></td><td style="text-align:right"><small>${new Date(x.d).toLocaleDateString('tr-TR')}</small></td></tr>`).join('')}</table>` : '<span>Henüz skor yok. Hadi oyna!</span>';
   }
   $('bGhostT').textContent = save.ghostOn ? '👻 Hayalet yarış: Açık' : '👻 Hayalet yarış: Kapalı';
 }
@@ -2533,12 +2570,13 @@ function drawQR(canvas, text){
 }
 // ---- paylaşım II
 async function shareCanvas(canvas, text){
+  if(save.parent.shareLock){ toast('🔒 Paylaşım ebeveyn ayarlarında kapalı'); return; }
   try{ const blob = await new Promise(r => canvas.toBlob(r, 'image/png')); const f = new File([blob], 'yorunge-kacisi.png', { type:'image/png' });
     if(navigator.canShare && navigator.canShare({ files:[f] })){ await navigator.share({ files:[f], text }); shareReward(); return; }
     if(navigator.share){ await navigator.share({ text }); shareReward(); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
   try{ await navigator.clipboard.writeText(text); toast('📋 Kopyalandı!'); shareReward(); }catch(e){ toast(text); }
 }
-async function shareText(text){ try{ if(navigator.share){ await navigator.share({ text }); shareReward(); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+async function shareText(text){ if(save.parent.shareLock){ toast('🔒 Paylaşım ebeveyn ayarlarında kapalı'); return; } try{ if(navigator.share){ await navigator.share({ text }); shareReward(); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
   try{ await navigator.clipboard.writeText(text); toast('📋 Kopyalandı!'); shareReward(); }catch(e){ toast(text); } }
 function shareReward(){ if(save.shareDay !== todayStr()){ save.shareDay = todayStr(); save.coins += 20; persist(); toast('📤 Paylaşım ödülü: +20 🪙'); } }
 function cardCanvas(title, draw){
@@ -2800,7 +2838,7 @@ function endBoss(win){
   }
 }
 // boss saldırısı: yörüngenin bir parçasını kaplayan tehlikeli yay (kol / lazer)
-function addArc(ring, th, w, warn, life, color){ G.objs.push({ type:'arc', ring, th, w, warn, life, color, boss:true }); }
+function addArc(ring, th, w, warn, life, color){ if(save.assist) th += G.omega*.4; G.objs.push({ type:'arc', ring, th, w, warn: warn + (save.assist ? .4 : 0), life, color, boss:true }); }
 function updateBoss(dt){
   const b = G.boss; if(!b) return;
   if(b.warn > 0){ b.warn -= dt; return; }
@@ -2888,9 +2926,9 @@ function drawArcs(){
     if(o.type !== 'arc' || o.dead) continue;
     const r = ringR(o.ring), a0 = angOf(o.th - o.w/2), a1 = angOf(o.th + o.w/2);
     const lo = Math.min(a0, a1), hi = Math.max(a0, a1);
-    if(o.warn > 0){ ctx.strokeStyle = `rgba(255,80,80,${.25 + .45*Math.abs(Math.sin(T*16))})`; ctx.lineWidth = 6; }
+    if(o.warn > 0){ ctx.strokeStyle = CB('danger'); ctx.globalAlpha = .25 + .45*Math.abs(Math.sin(T*16)); ctx.lineWidth = 6; }
     else { ctx.strokeStyle = o.color; ctx.lineWidth = 14; ctx.shadowColor = o.color; ctx.shadowBlur = 18; }
-    ctx.beginPath(); ctx.arc(CX, CY, r, lo, hi); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(CX, CY, r, lo, hi); ctx.stroke(); ctx.shadowBlur = 0; ctx.globalAlpha = 1;
     if(o.warn > 0 && o.color === '#ff3b6b'){   // nişangah
       const m = angOf(o.th), x = CX + Math.cos(m)*r, y = CY + Math.sin(m)*r;
       ctx.strokeStyle = '#ff3b6b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI*2); ctx.moveTo(x-18,y); ctx.lineTo(x+18,y); ctx.moveTo(x,y-18); ctx.lineTo(x,y+18); ctx.stroke();
@@ -2964,7 +3002,7 @@ function showOver(){
   if(G.score > best) setModeBest(G.mode, G.score);
   $('oMode').textContent = MODES[G.mode].icon + ' ' + MODES[G.mode].name + ' · Puan';
   persist();
-  countUp($('oScore'), G.score);
+  countUp($('oScore'), G.score); $('sr').textContent = `Oyun bitti. Puan ${G.score}. Rekor ${modeBest(G.mode)}.`;
   $('oBest').textContent = modeBest(G.mode);
   $('oCoins').textContent = G.coins;
   $('oLevel').textContent = G.level;
@@ -3072,6 +3110,7 @@ function drawSunAndLight(){
   ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
 }
 function drawScreenFx(){
+  { const h = new Date().getHours(); if(save.nightMode && (h >= 20 || h < 7)){ ctx.fillStyle = 'rgba(255,140,40,.08)'; ctx.fillRect(0,0,W,H); } }
   if(beatFlash > 0){ beatFlash -= .08; if(G && G.mode === 'rhythm' && state === 'play'){ ctx.strokeStyle = `rgba(255,154,240,${beatFlash*.6})`; ctx.lineWidth = 10; ctx.strokeRect(0,0,W,H); } }
   // vinyet
   if(save.quality !== 'low'){ const g = ctx.createRadialGradient(CX,CY,Math.min(W,H)*.45,CX,CY,Math.max(W,H)*.75); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.45)'); ctx.fillStyle = g; ctx.fillRect(0,0,W,H); }
@@ -3102,7 +3141,7 @@ function measureFps(dt){
   if(save.autoQ && state === 'play'){ if(fpsNow < 42) fpsLow += dt; else fpsLow = Math.max(0, fpsLow - dt);
     if(fpsLow > 3 && save.quality !== 'low'){ save.quality = save.quality === 'high' ? 'mid' : 'low'; fpsLow = 0; persist(); resize(); toast('⚙️ Akıcılık için grafik kalitesi düşürüldü'); } }
 }
-const PARTICLE_CAP = () => save.quality === 'low' ? 120 : save.quality === 'mid' ? 300 : 700;
+const PARTICLE_CAP = () => save.lowMotion ? 80 : save.quality === 'low' ? 120 : save.quality === 'mid' ? 300 : 700;
 // fotoğraf modu
 let photo = null;
 function startPhoto(){ photo = { filter: save.filter || 'none', zoom: 1 }; hideScreen('pause'); showScreen('photo'); $('hud').classList.remove('on'); $('pauseBtn').classList.remove('on'); }
@@ -3115,13 +3154,67 @@ function takePhoto(){
   track('photos', 1); shareCanvas(c, `Yörünge Kaçışı'ndan bir kare 📷 ${GAME_URL}`);
 }
 
+// ======================================================================
+// ERİŞİLEBİLİRLİK
+// ======================================================================
+const CB_PAL = {
+  none:   { danger:'#ff5028', safe:'#3dffa0', good:'#3dffa0', warn:'#ffb347' },
+  protan: { danger:'#ffb000', safe:'#4da6ff', good:'#4da6ff', warn:'#ffe066' },
+  deutan: { danger:'#ff8c00', safe:'#3b8bff', good:'#3b8bff', warn:'#ffd34d' },
+  tritan: { danger:'#ff3b6b', safe:'#2ad4c4', good:'#2ad4c4', warn:'#ff9ad6' },
+};
+const CB = k => (CB_PAL[save.cb] || CB_PAL.none)[k];
+// sesli ipuçları: önündeki tehlike hangi yörüngedeyse o tonda, konumuna göre sağdan/soldan bip
+let cueT = 0;
+function audioCues(dt){
+  if(!save.audioCues || !G || state !== 'play') return;
+  cueT -= dt; if(cueT > 0) return; cueT = .35;
+  const nx = G.objs.find(o => !o.passed && !o.dead && o.th - G.theta > 0.15 && o.th - G.theta < 0.9 && (o.type === 'rock' || o.type === 'coin' || o.type === 'power'));
+  if(!nx) return;
+  const op = objPos(nx), pan = panX(op.x);
+  if(nx.type === 'rock'){ if(nx.ring === G.ring || nx.wander) beep(nx.ring === 0 ? 300 : nx.ring === 1 ? 420 : 560, .08, 'square', .06, 0, pan); }
+  else beep(nx.type === 'coin' ? 1500 : 1000, .05, 'sine', .04, 0, pan);
+}
+// oyun süresi, mola ve günlük sınır
+let breakT = 0;
+function healthTick(dt){
+  if(state !== 'play' || !G || G.practice) return;
+  const k = todayStr(); save.playDays[k] = (save.playDays[k] || 0) + dt;
+  breakT += dt;
+  if(save.breakRemind && breakT > 30*60){ breakT = 0; toast('☕ 30 dakikadır oynuyorsun. Biraz dinlenip su içmeye ne dersin? 💧', true); }
+}
+function limitReached(){ return save.dailyLimit > 0 && (save.playDays[todayStr()] || 0) >= save.dailyLimit*60; }
+// ebeveyn kapısı: basit çarpma sorusu
+function parentGate(){
+  if(!save.parent.on) return true;
+  const a = 3 + (Math.random()*7|0), b = 3 + (Math.random()*7|0), ans = prompt(`👨‍👩‍👧 Ebeveyn onayı: ${a} × ${b} = ?`);
+  if(ans !== null && +ans === a*b) return true;
+  toast('🔒 Ebeveyn onayı gerekli'); return false;
+}
+function renderParent(){
+  const p = save.parent;
+  $('parentBox').innerHTML = `<b>Ebeveyn kilidi: ${p.on ? '🔒 Açık' : '🔓 Kapalı'}</b>
+    <span>Açıkken aşağıdaki ayarlar ve elmas harcama, basit bir çarpma sorusuyla korunur.</span>
+    <div class="row"><button class="mode${p.on ? ' sel' : ''}" id="bPOn">${p.on ? 'Kilidi kapat' : 'Kilidi aç'}</button></div>
+    <div class="row"><button class="mode${p.buyLock ? ' sel' : ''}" id="bPBuy">💎 Harcamada onay: ${p.buyLock ? 'Açık' : 'Kapalı'}</button><button class="mode${p.shareLock ? ' sel' : ''}" id="bPShare">📤 Paylaşım: ${p.shareLock ? 'Kapalı' : 'Açık'}</button></div>
+    <div class="row"><button class="mode" id="bPAds">📺 Günlük reklam sınırı: ${p.adLimit ? p.adLimit : 'Yok'}</button></div>`;
+  const guard = fn => () => { if(save.parent.on && !parentGate()) return; fn(); persist(); renderParent(); };
+  $('bPOn').onclick = guard(() => { p.on = !p.on; });
+  $('bPBuy').onclick = guard(() => { p.buyLock = !p.buyLock; });
+  $('bPShare').onclick = guard(() => { p.shareLock = !p.shareLock; });
+  $('bPAds').onclick = guard(() => { p.adLimit = { 0:3, 3:5, 5:10, 10:0 }[p.adLimit] ?? 0; });
+  const days = [...Array(7)].map((_,i) => dayStr(-i)).reverse(), mx = Math.max(60, ...days.map(d => save.playDays[d] || 0));
+  $('weekReport').innerHTML = days.map(d => { const v = save.playDays[d] || 0; return `<div class="row" style="gap:6px"><small style="width:70px">${d.slice(5)}</small><div class="bar" style="flex:1;margin:0"><i style="width:${v/mx*100}%"></i></div><small>${Math.round(v/60)} dk</small></div>`; }).join('');
+}
+const buyGate = () => !save.parent.buyLock || parentGate();
+
 // ---------- KAMERA VE HIZ ÇİZGİLERİ ----------
 const cam = { z:1, x:0, y:0 };
 function camPunch(z, x, y){ cam.z = z; cam.x = x; cam.y = y; }
 let speedLines = [];
 function updateFx(dt){
   cam.z += (1 - cam.z) * Math.min(1, dt*(state === 'dying' ? 1.5 : 4));
-  const fast = G && state === 'play' ? Math.max(0, Math.min(1, (G.omega - 2.3)/1.2)) : 0;
+  const fast = G && state === 'play' && !save.lowMotion ? Math.max(0, Math.min(1, (G.omega - 2.3)/1.2)) : 0;
   if(fast > 0 && speedLines.length < 40 && Math.random() < fast*.9)
     speedLines.push({ r: R2*(.6 + Math.random()*1.6), a: Math.random()*Math.PI*2, len: .15 + Math.random()*.25, life: 1 });
   for(const l of speedLines){ l.a += (G ? G.dir : 1)*(G ? G.omega : 2)*dt*1.6; l.life -= dt*1.4; }
@@ -3182,7 +3275,7 @@ function onRockPassed(o){
       floatText(p.x, p.y - 26, `MÜKEMMEL! +5${G.streak >= 2 ? ' x'+mult() : ''}`, '#ff5af0', 24);
       burst(p.x, p.y, '#ff5af0', 14, 160);
     } else
-    floatText(p.x, p.y - 26, G.streak >= 2 ? `YAKIN! x${mult()}` : 'YAKIN!', '#3dffa0', 22);
+    floatText(p.x, p.y - 26, G.streak >= 2 ? `YAKIN! x${mult()}` : 'YAKIN!', CB('good'), 22);
     beep(500 + Math.min(G.streak,8)*90, .12, 'triangle', .1);
     if(G.streak === 4) toast('🔥 KOMBO USTASI! x5');
     if(G.streak === 9){ toast('💥 KOMBO PATLAMASI! x10'); bombAll(); floatText(CX, CY - R2 - 30, '💥 KOMBO PATLAMASI!', '#ff5af0', 26); }
@@ -3247,7 +3340,7 @@ function update(dt){
   if(state === 'play'){
     const ease = G.camp ? G.ease : G.ease + (1 - G.ease)*Math.min(1, G.passed/30);   // akıllı zorluk
     if(G.stop > 0) G.omega = 0.15;
-    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1) * (G.tut ? 0.6 : 1) * (wk('speed') ? 1.2 : 1) * (G.card && G.card.id === 'fast' ? 1.3 : 1);
+    const target = (1.7 + (G.mode === 'turbo' ? 0.8 : 0) + Math.min(G.passed*0.035, 1.6)) * ease * (G.slow > 0 ? 0.55 : 1) * (G.iceT > 0 ? 0.6 : 1) * (G.turbo > 0 ? 1.8 : 1) * (G.stop > 0 ? 0.08 : 1) * (evOn('speed') ? 1.3 : 1) * (G.tut ? 0.6 : 1) * (wk('speed') ? 1.2 : 1) * (save.assist ? save.assistSpeed : 1) * (G.card && G.card.id === 'fast' ? 1.3 : 1);
     G.omega += (target - G.omega) * Math.min(1, dt*3);
     G.theta += G.omega*dt;
     G.rf += (ringF(G.ring) - G.rf) * Math.min(1, dt*({ slow:10, normal:14, fast:20 }[save.sens] || 14));
@@ -3258,6 +3351,8 @@ function update(dt){
     if(G.ghost > 0) G.ghost -= dt;
     if(G.mini > 0) G.mini -= dt;
     if(G.iceT > 0) G.iceT -= dt;
+    if(save.autoJump && G.objs.some(o => o.type === 'fence' && !o.passed && o.th - G.theta > 0 && o.th - G.theta < 0.25)) jump();
+    audioCues(dt); healthTick(dt);
     if(G.pilotWow > 0) G.pilotWow -= dt;
     if(G.planetWow > 0) G.planetWow -= dt;
     for(const k of ['laserP','turbo','stop','rain','clone','starT','lockT']) if(G[k] > 0) G[k] -= dt;
@@ -3509,7 +3604,7 @@ function draw(){
   drawMenuDecor();
 
   // dönen yıldızlar
-  const rot = playing ? angOf(G.theta)*0.12 : T*0.03;
+  const rot = save.lowMotion ? 0 : playing ? angOf(G.theta)*0.12 : T*0.03;
   ctx.fillStyle = '#fff';
   for(const s of stars){
     ctx.globalAlpha = (.3 + .5*Math.sin(T*2 + s.p)**2) * (s.z === 0 ? .55 : s.z === 1 ? .8 : 1);
@@ -3555,11 +3650,12 @@ function draw(){
   if(playing && G.flare){
     const f = G.flare, r = ringR(f.ring);
     if(f.phase === 'warn'){
-      ctx.strokeStyle = `rgba(255,80,40,${.3 + .5*Math.abs(Math.sin(T*14))})`; ctx.lineWidth = 6;
+      ctx.strokeStyle = CB('danger'); ctx.globalAlpha = .3 + .5*Math.abs(Math.sin(T*14)); ctx.lineWidth = 6; if(save.cb !== 'none' || save.hiContrast) ctx.setLineDash([12,6]);
     } else {
-      ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 16 + Math.random()*6; ctx.shadowColor = '#ff5a1f'; ctx.shadowBlur = 30;
+      ctx.strokeStyle = CB('warn'); ctx.lineWidth = 16 + Math.random()*6; ctx.shadowColor = CB('danger'); ctx.shadowBlur = save.lowMotion ? 0 : 30;
     }
-    ctx.beginPath(); ctx.arc(CX,CY,r,0,Math.PI*2); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(CX,CY,r,0,Math.PI*2); ctx.stroke(); ctx.shadowBlur = 0; ctx.globalAlpha = 1; ctx.setLineDash([]);
+    if(save.cb !== 'none' || save.hiContrast){ ctx.font = '700 16px system-ui'; ctx.fillStyle = CB('danger'); ctx.textAlign = 'center'; for(let i=0;i<6;i++){ const a = i*Math.PI/3 + T*.3; ctx.fillText('⚠', CX + Math.cos(a)*r, CY + Math.sin(a)*r + 5); } }
   }
 
   // nesneler
@@ -3949,7 +4045,7 @@ function drawRock(x, y, o){
   const LOOK = { gray:'#8a7f78', brown:'#7a5a40', red:'#9a4a3a', burn:'#6a3a2a', icy:'#d8eef8', metal:'#a9b2bf', crystal:`hsl(${(o.rot*40)%360},60%,60%)` };
   if(o.look === 'burn' && !o.ice && !o.pierce){ ctx.save(); ctx.rotate(-o.rot); const ta = angOf(o.th) + G.dir*Math.PI/2; ctx.rotate(ta);
     for(let i=0;i<3;i++){ ctx.fillStyle = `rgba(255,${120 + i*40},40,${.5 - i*.12})`; ctx.beginPath(); ctx.ellipse(r*(1 + i*.6), 0, r*(.9 - i*.2), r*(.5 - i*.1), 0, 0, Math.PI*2); ctx.fill(); } ctx.restore(); }
-  ctx.fillStyle = o.ice ? '#bfe9ff' : o.pierce ? '#d63b3b' : o.mine ? '#555a66' : (SEASON_ROCK || LOOK[o.look] || '#8a7f78');
+  ctx.fillStyle = o.ice ? '#bfe9ff' : o.pierce ? CB('danger') : o.mine ? '#555a66' : (SEASON_ROCK || LOOK[o.look] || '#8a7f78');
   ctx.strokeStyle = o.ice ? '#6fb8e0' : o.pierce ? '#7a1010' : o.mine ? '#ff3b3b' : '#4b433e'; ctx.lineWidth = 2;
   if(o.pierce || (o.mine && o.grow > 0)){ ctx.shadowColor = '#ff3b3b'; ctx.shadowBlur = 10 + 20*(o.grow || 0); }
   if(o.twin && !o.swapped && Math.floor(T*8)%2){ ctx.shadowColor = '#ff9a3d'; ctx.shadowBlur = 18; }
@@ -3960,6 +4056,7 @@ function drawRock(x, y, o){
     i ? ctx.lineTo(px,py) : ctx.moveTo(px,py);
   });
   ctx.closePath(); ctx.fill(); ctx.stroke();
+  if(save.hiContrast){ ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); }
   if(SEASON.halloween && !o.ice && !o.pierce && !o.mine){ ctx.fillStyle = '#ff8a1f'; ctx.fill(); ctx.fillStyle = '#2a1200';
     ctx.beginPath(); ctx.moveTo(-r*.4,-r*.2); ctx.lineTo(-r*.2,-r*.4); ctx.lineTo(-r*.05,-r*.15); ctx.fill(); ctx.beginPath(); ctx.moveTo(r*.4,-r*.2); ctx.lineTo(r*.2,-r*.4); ctx.lineTo(r*.05,-r*.15); ctx.fill();
     ctx.beginPath(); ctx.arc(0, r*.15, r*.35, 0, Math.PI); ctx.fill(); ctx.restore(); return; }
@@ -4031,6 +4128,8 @@ const CYCLES = {
   touchZone: [['all','📱 Dokunma alanı: Tüm ekran'], ['bottom','📱 Dokunma alanı: Alt yarı']],
   sens:      [['slow','🐢 Geçiş hızı: Yavaş'], ['normal','🚀 Geçiş hızı: Normal'], ['fast','⚡ Geçiş hızı: Hızlı']],
   hand:      [['right','✋ El: Sağ'], ['left','🤚 El: Sol (düğmeler solda)']],
+  cb:        [['none','🎨 Renk körlüğü modu: Kapalı'], ['protan','🎨 Renk körlüğü: Protanopi (kırmızı)'], ['deutan','🎨 Renk körlüğü: Döteranopi (yeşil)'], ['tritan','🎨 Renk körlüğü: Tritanopi (mavi)']],
+  dailyLimit:[[0,'⏳ Günlük süre sınırı: Yok'], [30,'⏳ Günlük süre sınırı: 30 dk'], [60,'⏳ Günlük süre sınırı: 1 saat'], [90,'⏳ Günlük süre sınırı: 1.5 saat']],
   hudAlpha:  [[1,'👁️ HUD saydamlığı: Yok'], [0.7,'👁️ HUD saydamlığı: Az'], [0.45,'👁️ HUD saydamlığı: Çok']],
   lang:      [['','🌐 Dil: Otomatik'], ['tr','🌐 Dil: Türkçe'], ['en','🌐 Language: English'], ['de','🌐 Sprache: Deutsch']],
   trackSel:  [['auto','🎼 Oyun müziği: Otomatik'], ['game1','🎼 Müzik: Yörünge'], ['game2','🎼 Müzik: Altın Kuşak'], ['game3','🎼 Müzik: Hiper Hız']],
@@ -4050,10 +4149,15 @@ document.querySelectorAll('[data-cycle]').forEach(b => b.onclick = () => {
   save[k] = list[(i + 1) % list.length][0]; persist(); refreshCycles(); beep(700,.05,'sine',.06);
   if(k === 'quality') resize();
   if(k === 'lang') applyLang();
+  if(k === 'cb') refreshFlags();
 });
-const FLAGS = { hudMin:'🧹 Sade HUD', hudBottom:'⬇️ Puan altta', stereo:'🎧 Stereo', echo:'🌌 Uzay yankısı', metronome:'⏱️ Metronom', robotVoice:'🤖 Robot sesi', autoQ:'🤖 Otomatik kalite', lights:'💡 Işık efektleri', flashOn:'⚡ Flaşlar', crt:'📺 Retro CRT', fps:'🔢 FPS göster', battery:'🔋 Pil tasarrufu (30 FPS)' };
+const FLAGS = { hiContrast:'🔲 Yüksek kontrast', lowMotion:'🧘 Hareketi azalt', bigText:'🔠 Büyük yazı', boldText:'𝗕 Kalın yazı', dysFont:'📖 Okuması kolay yazı tipi', slowRead:'⏱️ Bildirimler daha uzun', holdMode:'✊ Basılı tut modu', autoJump:'🦘 Otomatik zıplama', assist:'🤝 Yardımlı mod', audioCues:'🔊 Sesli ipuçları', breakRemind:'☕ Mola hatırlatıcı', nightMode:'🌙 Akşam sıcak renkler', hudMin:'🧹 Sade HUD', hudBottom:'⬇️ Puan altta', stereo:'🎧 Stereo', echo:'🌌 Uzay yankısı', metronome:'⏱️ Metronom', robotVoice:'🤖 Robot sesi', autoQ:'🤖 Otomatik kalite', lights:'💡 Işık efektleri', flashOn:'⚡ Flaşlar', crt:'📺 Retro CRT', fps:'🔢 FPS göster', battery:'🔋 Pil tasarrufu (30 FPS)' };
 function refreshFlags(){
-  document.body.classList.toggle('hudBottom', !!save.hudBottom); document.querySelectorAll('[data-flag]').forEach(b => { const k = b.dataset.flag; b.textContent = FLAGS[k] + (save[k] ? ' ✓' : ''); b.classList.toggle('sel', !!save[k]); }); }
+  document.body.classList.toggle('hudBottom', !!save.hudBottom);
+  document.body.classList.toggle('bigText', !!save.bigText); document.body.classList.toggle('boldText', !!save.boldText);
+  document.body.classList.toggle('dys', !!save.dysFont); document.body.classList.toggle('lowmo', !!save.lowMotion);
+  if($('cbPrev')) $('cbPrev').innerHTML = ['danger','safe','good','warn'].map(k => `<span style="display:inline-block;width:26px;height:26px;border-radius:50%;background:${CB(k)}" title="${k}"></span>`).join('') + '<small style="opacity:.7"> tehlike · güvenli · iyi · uyarı</small>';
+  if($('todayTime')) $('todayTime').textContent = `Bugün oynadığın süre: ${Math.round((save.playDays[todayStr()] || 0)/60)} dk`; document.querySelectorAll('[data-flag]').forEach(b => { const k = b.dataset.flag; b.textContent = FLAGS[k] + (save[k] ? ' ✓' : ''); b.classList.toggle('sel', !!save[k]); }); }
 document.querySelectorAll('[data-flag]').forEach(b => b.onclick = () => { const k = b.dataset.flag; save[k] = !save[k]; persist(); refreshFlags(); });
 refreshFlags();
 refreshCycles();
@@ -4064,6 +4168,7 @@ cv.addEventListener('pointerdown', e => {
   if(state === 'menu'){ burst(e.clientX, e.clientY, '#fff', 12, 120); beep(1600,.05,'sine',.04); }
   if(save.touchZone === 'bottom' && e.clientY < H/2) return;
   if(G && G.duel){ duelSwitch(e.clientX < W/2 ? 0 : 1); return; }
+  if(save.holdMode && G && !G.three && state === 'play'){ if(G.ring !== 1) switchRing(); return; }   // basılı tut: dış yörünge
   if(save.ctrl === 'swipe'){ swipeStart = { x:e.clientX, y:e.clientY }; return; }
   if(G && G.three) switchRing(e.clientX < W/2 ? -1 : 1);   // 3 yörüngede: sol içeri, sağ dışarı
   else switchRing();
@@ -4073,7 +4178,7 @@ cv.addEventListener('pointermove', e => {
   const dy = e.clientY - swipeStart.y;
   if(Math.abs(dy) > 28){ switchRing(G && G.three ? (dy < 0 ? 1 : -1) : 0); swipeStart = null; }
 });
-cv.addEventListener('pointerup', () => { swipeStart = null; });
+cv.addEventListener('pointerup', () => { swipeStart = null; if(save.holdMode && G && !G.three && state === 'play' && G.ring !== 0) switchRing(); });
 
 // Oyun kolu: A yörünge, B zıpla, yön tuşları içeri/dışarı
 const padPrev = {};
@@ -4103,7 +4208,7 @@ $('bPractice').onclick = () => {
 };
 addEventListener('keydown', e => {
   if(G && G.duel && state === 'play' && (e.code === 'KeyA' || e.code === 'KeyL')){ e.preventDefault(); duelSwitch(e.code === 'KeyA' ? 0 : 1); return; }
-  const DIRS = { Space:0, ArrowUp:1, ArrowDown:-1, KeyD:1, KeyA:-1, ArrowRight:1, ArrowLeft:-1 };
+  const DIRS = { Enter:0, NumpadEnter:0, Space:0, ArrowUp:1, ArrowDown:-1, KeyD:1, KeyA:-1, ArrowRight:1, ArrowLeft:-1 };
   if(e.code in DIRS){
     e.preventDefault();
     if(state === 'play') switchRing(DIRS[e.code]);
@@ -4119,7 +4224,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---------- BUTONLAR ----------
-$('bPlay').onclick = startGame;
+$('bPlay').onclick = () => { if(limitReached()){ toast('⏳ Bugünkü oyun süren doldu. Yarın görüşürüz! 🌙', true); return; } startGame(); };
 $('pauseBtn').onclick = (e) => { e.stopPropagation(); if(state === 'play'){ state = 'pause'; showScreen('pause'); Platform.gameplayStop(); } };
 $('bEnd').onclick = () => { if(G && G.score > 50 && !G.camp && !confirm('Oyunu bitirmek istediğine emin misin?')) return; hideScreen('pause'); G.continued = true; if(G.camp){ state = 'over'; campFail(); } else if(G.duel){ hideAll(); state = 'menu'; G = null; refreshMenu(); showScreen('menu'); } else showOver(); };
 $('bResume').onclick = () => {
@@ -4185,7 +4290,7 @@ function renderItems(el, items, ownedKey, selKey, swatch){
     b.innerHTML = `${tag}${swatch(it)}<div>${deal ? '🏷️ ' : ''}${it.name}</div><small>${sel ? '✓ Seçili' : owned ? 'Seç' : (deal ? `<s>${it.price}</s>` : '') + cur + price}</small>`;
     b.onclick = () => {
       if(owned){ const prevSel = save[selKey]; save[selKey] = it.id; if(prevSel !== it.id){ lastUndo = () => { save[selKey] = prevSel; persist(); renderShop(); }; showUndo(); } }
-      else if(gem ? save.gems >= price : save.coins >= price){
+      else if((gem ? save.gems >= price : save.coins >= price) && (!gem || buyGate())){
         if(price >= (gem ? 30 : 800) && !confirm(`${it.name} için ${price} ${gem ? '💎' : '🪙'} harcansın mı?`)) return;
         const prevSel = save[selKey];
         if(gem) save.gems -= price; else save.coins -= price;
@@ -4401,6 +4506,9 @@ $('bImport').onclick = () => { const code = prompt('Kayıt kodunu yapıştır:')
   if(!confirm('Bu cihazdaki ilerleme, koddaki ilerlemeyle değiştirilsin mi?')) return; localStorage.setItem(SAVE_KEY, JSON.stringify(d)); location.reload(); }catch(e){ toast('❌ Kayıt kodu geçersiz'); } };
 $('bReset').onclick = () => { if(!confirm('Bütün ilerlemen silinsin mi? Altınlar, roketler, rekorlar…')) return; if(!confirm('EMİN MİSİN? Bu geri alınamaz!')) return; localStorage.removeItem(SAVE_KEY); localStorage.removeItem(SAVE_KEY + '_yedek'); location.reload(); };
 $('bNotes').onclick = () => { $('helpList').innerHTML = (save.notes || []).map(n => `<div class="card"><div class="tx"><b>${n.m.replace(/[<>]/g,'')}</b><span>${new Date(n.t).toLocaleString('tr-TR')}</span></div></div>`).join('') || '<p class="tip">Henüz bildirim yok</p>'; $('helpTabs').innerHTML = '<b>🔔 Son bildirimler</b>'; hideScreen('settings'); showScreen('help'); };
+$('assistSpd').value = save.assistSpeed; $('assistSpd').oninput = () => { save.assistSpeed = +$('assistSpd').value; persist(); };
+$('bParent').onclick = () => { if(save.parent.on && !parentGate()) return; hideScreen('settings'); renderParent(); showScreen('parentScr'); };
+$('bParentBack').onclick = () => { hideScreen('parentScr'); refreshFlags(); showScreen('settings'); };
 $('bMore').onclick = () => { hideScreen('menu'); showScreen('more'); };
 $('bHelp').onclick = () => { hideScreen('more'); renderHelp(); showScreen('help'); };
 $('bNewsOk').onclick = () => { hideScreen('news'); showScreen('menu'); };
@@ -4436,6 +4544,8 @@ document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { hideSc
 $('bShop').onclick = () => { hideScreen('menu'); renderShop(); showScreen('shop'); };
 $('bShopBack').onclick = () => { hideScreen('shop'); refreshMenu(); showScreen('menu'); };
 
+document.querySelectorAll('.ibtn').forEach(b => { const sm = b.querySelector('small'); if(sm) b.setAttribute('aria-label', sm.textContent); });
+$('mute').setAttribute('aria-label', 'Sesi aç/kapat');
 refreshMenu();
 if(!save.giftGiven){ save.giftGiven = true; setTimeout(() => addGems(5, '🎁 Hoş geldin hediyesi'), 1200); }
 applyLang();

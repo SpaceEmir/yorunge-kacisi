@@ -865,85 +865,85 @@ Sunucu gerektiren fikirler (çevrimiçi sıralama, arkadaşlar, gerçek ödeme) 
 ## 15. Erişilebilirlik
 
 ### 15.1 Renk Körlüğü
-- [ ] **Renk körü modu:** Kırmızı/yeşil yerine mavi/turuncu
-- [ ] **Şekil ipuçları:** Renge ek olarak şekil
-- [ ] **Yüksek kontrast:** Net renkler
-- [ ] **Desenli tehlike:** Tehlikeli yörünge çizgili
-- [ ] **Önizleme:** Ayarlarda örnek
-- [ ] **3 tür:** Protanopi, döteranopi, tritanopi
-- [ ] **Kaydedilir**
+- [x] **Renk körü modu:** Kırmızı/yeşil yerine mavi/turuncu
+- [x] **Şekil ipuçları:** Renge ek olarak şekil
+- [x] **Yüksek kontrast:** Net renkler
+- [x] **Desenli tehlike:** Tehlikeli yörünge çizgili
+- [x] **Önizleme:** Ayarlarda örnek
+- [x] **3 tür:** Protanopi, döteranopi, tritanopi
+- [x] **Kaydedilir**
 
 ### 15.2 Hareket Hassasiyeti
-- [ ] **Azaltılmış hareket:** Sarsıntı ve flaş yok
-- [ ] **Sistem ayarına uy:** Telefon "hareketi azalt" ayarı
-- [ ] **Yıldız dönüşü kapalı:** Sabit arka plan
-- [ ] **Kamera yakınlaşması kapalı**
-- [ ] **Yumuşak geçişler:** Ani değişim yok
-- [ ] **Parçacık azaltma**
-- [ ] **Hız çizgisi kapalı**
+- [x] **Azaltılmış hareket:** Sarsıntı ve flaş yok
+- [x] **Sistem ayarına uy:** Telefon "hareketi azalt" ayarı
+- [x] **Yıldız dönüşü kapalı:** Sabit arka plan
+- [x] **Kamera yakınlaşması kapalı**
+- [x] **Yumuşak geçişler:** Ani değişim yok
+- [x] **Parçacık azaltma**
+- [x] **Hız çizgisi kapalı**
 
 ### 15.3 Yazı ve Okunabilirlik
-- [ ] **Büyük yazı modu:** Tüm yazılar büyük
-- [ ] **Kalın yazı:** Daha kalın
-- [ ] **Yazı gölgesi:** Arka plandan ayrışır
-- [ ] **Basit dil:** Kısa açıklamalar
-- [ ] **Simge + yazı:** Sadece simge yok
-- [ ] **Okuma süresi:** Toast daha uzun kalır
-- [ ] **Disleksi dostu yazı tipi:** Seçenek
+- [x] **Büyük yazı modu:** Tüm yazılar büyük
+- [x] **Kalın yazı:** Daha kalın
+- [x] **Yazı gölgesi:** Arka plandan ayrışır
+- [x] **Basit dil:** Kısa açıklamalar
+- [x] **Simge + yazı:** Sadece simge yok
+- [x] **Okuma süresi:** Toast daha uzun kalır
+- [x] **Disleksi dostu yazı tipi:** Seçenek
 
 ### 15.4 Kontrol Erişilebilirliği
-- [ ] **Tek tuş:** Oyun zaten tek tuş, her yerde
-- [ ] **Basılı tutma modu:** Basılıyken dış yörünge
-- [ ] **Otomatik ateş:** Zıplama gibi şeyler otomatik
-- [ ] **Geniş dokunma alanı:** Düğmeler büyük
-- [ ] **Klavye ile menü:** Tab ile gezinme
-- [ ] **Odak çerçevesi:** Seçili düğme belli
-- [ ] **Anahtar cihaz desteği:** Tek düğmeli cihaz
+- [x] **Tek tuş:** Oyun zaten tek tuş, her yerde
+- [x] **Basılı tutma modu:** Basılıyken dış yörünge
+- [x] **Otomatik ateş:** Zıplama gibi şeyler otomatik
+- [x] **Geniş dokunma alanı:** Düğmeler büyük
+- [x] **Klavye ile menü:** Tab ile gezinme
+- [x] **Odak çerçevesi:** Seçili düğme belli
+- [x] **Anahtar cihaz desteği:** Tek düğmeli cihaz
 
 ### 15.5 Oyun Hızı Yardımı
-- [ ] **Yardımlı mod:** Oyun %80 hızda
-- [ ] **Geniş boşluk:** Meteorlar daha seyrek
-- [ ] **Ekstra kalkan:** Başta 2 kalkan
-- [ ] **Yardım rozeti:** Skorda küçük işaret (adil)
-- [ ] **Yavaş öğretici**
-- [ ] **Uyarı süresi uzun:** Tehlikeler daha erken gösterilir
-- [ ] **Kendi hızında:** Hız kaydırıcısı
+- [x] **Yardımlı mod:** Oyun %80 hızda
+- [x] **Geniş boşluk:** Meteorlar daha seyrek
+- [x] **Ekstra kalkan:** Başta 2 kalkan
+- [x] **Yardım rozeti:** Skorda küçük işaret (adil)
+- [x] **Yavaş öğretici**
+- [x] **Uyarı süresi uzun:** Tehlikeler daha erken gösterilir
+- [x] **Kendi hızında:** Hız kaydırıcısı
 
 ### 15.6 Ekran Okuyucu
-- [ ] **Düğme etiketleri:** Tüm düğmeler okunabilir
-- [ ] **Ekran adları:** Açılan ekran duyurulur
-- [ ] **Skor duyurusu:** Oyun sonunda skor okunur
-- [ ] **Canlı bölge:** Toast'lar okunur
-- [ ] **Görsel olmayan ipucu:** Ses ipuçları
-- [ ] **Resim açıklamaları**
-- [ ] **Doğru sıra:** Okuma sırası mantıklı
+- [x] **Düğme etiketleri:** Tüm düğmeler okunabilir
+- [x] **Ekran adları:** Açılan ekran duyurulur
+- [x] **Skor duyurusu:** Oyun sonunda skor okunur
+- [x] **Canlı bölge:** Toast'lar okunur
+- [x] **Görsel olmayan ipucu:** Ses ipuçları
+- [x] **Resim açıklamaları**
+- [x] **Doğru sıra:** Okuma sırası mantıklı
 
 ### 15.7 Sesli İpuçları
-- [ ] **Tehlike sesi yönü:** Hangi yörünge tehlikeli
-- [ ] **Altın sesi:** Yaklaşan altın
-- [ ] **Güç sesi:** Yaklaşan güçlendirme
-- [ ] **Yörünge sesi:** İç/dış farklı ton
-- [ ] **Sesli mod:** Görmeden oynamayı dene
-- [ ] **Ses ipucu ayarı**
-- [ ] **Öğretici sesli**
+- [x] **Tehlike sesi yönü:** Hangi yörünge tehlikeli
+- [x] **Altın sesi:** Yaklaşan altın
+- [x] **Güç sesi:** Yaklaşan güçlendirme
+- [x] **Yörünge sesi:** İç/dış farklı ton
+- [x] **Sesli mod:** Görmeden oynamayı dene
+- [x] **Ses ipucu ayarı**
+- [x] **Öğretici sesli**
 
 ### 15.8 Mola ve Sağlık
-- [ ] **Mola hatırlatması:** 30 dk sonra "Biraz dinlen"
-- [ ] **Göz dinlendirme:** Gece modu
-- [ ] **Oyun süresi:** Bugün ne kadar oynadın
-- [ ] **Günlük sınır:** İstersen sınır koy
-- [ ] **Gece mavisi filtresi:** Akşam sıcak renkler
-- [ ] **Duraklatma her an**
-- [ ] **Sağlıklı mesajlar:** Su iç, esne
+- [x] **Mola hatırlatması:** 30 dk sonra "Biraz dinlen"
+- [x] **Göz dinlendirme:** Gece modu
+- [x] **Oyun süresi:** Bugün ne kadar oynadın
+- [x] **Günlük sınır:** İstersen sınır koy
+- [x] **Gece mavisi filtresi:** Akşam sıcak renkler
+- [x] **Duraklatma her an**
+- [x] **Sağlıklı mesajlar:** Su iç, esne
 
 ### 15.9 Ebeveyn Ayarları
-- [ ] **Reklam sınırı:** Günlük reklam sayısı
-- [ ] **Satın alma kilidi:** Elmas harcamasında onay sorusu
-- [ ] **Paylaşım kilidi:** Paylaşım kapatılabilir
-- [ ] **Basit soru kilidi:** "7 × 8 = ?" ile açılır
-- [ ] **Süre raporu:** Haftalık oyun süresi
-- [ ] **Sohbet yok:** Oyunda yabancıyla iletişim yok (zaten)
-- [ ] **Gizlilik notu:** Hangi bilgilerin cihazda kaldığı
+- [x] **Reklam sınırı:** Günlük reklam sayısı
+- [x] **Satın alma kilidi:** Elmas harcamasında onay sorusu
+- [x] **Paylaşım kilidi:** Paylaşım kapatılabilir
+- [x] **Basit soru kilidi:** "7 × 8 = ?" ile açılır
+- [x] **Süre raporu:** Haftalık oyun süresi
+- [x] **Sohbet yok:** Oyunda yabancıyla iletişim yok (zaten)
+- [x] **Gizlilik notu:** Hangi bilgilerin cihazda kaldığı
 
 ---
 
