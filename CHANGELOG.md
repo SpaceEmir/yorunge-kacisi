@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
 
+## 2.2.1
+- 🧪 Gerçek para ile satın alma her yerde DENEME modunda (web + iPhone): satın alma çalışır, hiçbir şey ödenmez. Gerçeğe geçmek için `PAY_CONFIG.testMode = false`
+- 🐞 iPhone uygulamasında mağaza yenilenince "Reklam izle" yazısının geri gelmesi düzeltildi
+
 ## 2.2.0
 - 📱 iPhone uygulaması (ios/ klasörü): Xcode projesi, internetsiz çalışma, App Store satın alma (StoreKit 2), veli onayı, geri yükleme, titreşim
 - 🎁 Uygulamada reklam ağı yok: "Reklam izle" düğmeleri "Hediye al" olur

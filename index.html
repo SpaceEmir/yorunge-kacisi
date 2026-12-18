@@ -589,8 +589,9 @@ button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
     <div class="card pcard" style="width:100%;max-width:360px"><div class="ic">💎</div><div class="tx"><b>Elmas kazan</b><span>Premium ürünler elmasla alınır</span></div>
       <button class="mode" id="bGemInfo">Nasıl?</button></div>
     <button class="btn green" id="bGemAd" style="padding:10px 16px;font-size:15px">🎬 Reklam izle, +1 💎</button>
-    <div class="tag">💳 Elmas satın al (gerçek para)</div>
+    <div class="tag" id="payTag">💳 Elmas satın al (gerçek para)</div>
     <p class="tip">⚠️ Gerçek parayla alışveriş için mutlaka velinden izin al.</p>
+    <p class="tip" id="payTestNote" hidden style="color:#3dffa0;font-weight:700">🧪 DENEME MODU: Satın almalar şimdilik deneme. Hiçbir şey ödenmez, gerçek para çekilmez.</p>
     <div class="list" id="gemBuyList" style="max-height:none"></div>
     <div class="tag">👑 VIP ve Reklamsız</div>
     <div class="list" id="vipList" style="max-height:none"></div>
@@ -760,16 +761,20 @@ const IS_LOCAL = ['localhost', '127.0.0.1', ''].includes(location.hostname) && l
 // Bağlamak için: PAY_CONFIG.enabled = true yap ve checkout() içini ödeme sağlayıcısının koduyla doldur.
 // Güvenlik: elmaslar, ödeme sağlayıcısı ödemeyi ONAYLADIKTAN sonra verilmeli (mümkünse bir sunucu doğrulaması ile).
 const PAY_CONFIG = {
+  // 🧪 DENEME MODU: her yerde (web sitesi + iPhone uygulaması) satın alma çalışır ama HİÇBİR ŞEY ÖDENMEZ.
+  // Gerçek ödemeye geçmek için testMode: false yap (iPhone'da App Store ürünleri açılmış olmalı, bkz. APPSTORE.md).
+  testMode: true,
   enabled: false,
   currency: '₺',
-  prices: { gems_s:'29,99', gems_m:'69,99', gems_l:'149,99' },   // örnek fiyatlar: ödeme hesabındaki fiyatlarla aynı yapılmalı
+  prices: { gems_s:'29,99', gems_m:'69,99', gems_l:'149,99', pass:'49,99', vip:'99,99', donate:'19,99', noads:'39,99' },   // örnek fiyatlar: ödeme hesabındaki fiyatlarla aynı yapılmalı
   checkout(id, onPaid){ /* ödeme sağlayıcısının satın alma kodu buraya; ödeme onaylanınca onPaid() çağrılır */ },
 };
 // ---------- 📱 iPHONE UYGULAMASI KÖPRÜSÜ ----------
 // Oyun App Store uygulamasının içinde açılınca (ios/ klasörü) gerçek ödeme Apple'ın kendi sistemiyle (StoreKit) yapılır.
 const IS_APP = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.app);
 const appMsg = m => { try{ window.webkit.messageHandlers.app.postMessage(m); }catch(e){} };
-const priceLabel = id => IS_APP ? (PAY_CONFIG.prices[id] || '…') : IS_LOCAL ? (PAY_CONFIG.prices[id] ? PAY_CONFIG.prices[id] + ' ' + PAY_CONFIG.currency + ' (deneme)' : 'Dene (ücretsiz)') : '🔜 Yakında';
+const payTest = () => PAY_CONFIG.testMode || (IS_LOCAL && !PAY_CONFIG.enabled);
+const priceLabel = id => payTest() ? (PAY_CONFIG.prices[id] ? PAY_CONFIG.prices[id] + ' ' + PAY_CONFIG.currency + ' (deneme)' : 'Dene (ücretsiz)') : IS_APP ? (PAY_CONFIG.prices[id] || '…') : IS_LOCAL ? (PAY_CONFIG.prices[id] ? PAY_CONFIG.prices[id] + ' ' + PAY_CONFIG.currency + ' (deneme)' : 'Dene (ücretsiz)') : '🔜 Yakında';
 // Satın alınan ürünü oyuncuya ver (veli onayı sonradan gelirse de buradan verilir)
 function grantProduct(id){
   const g = GEM_PACKS.find(x => x.id === id);
@@ -780,7 +785,7 @@ function grantProduct(id){
   else if(id === 'donate'){ save.supporter = true; addOwn('owned','supporter'); }
   persist();
 }
-if(IS_APP){
+if(IS_APP && !PAY_CONFIG.testMode){
   PAY_CONFIG.enabled = true; PAY_CONFIG.currency = ''; PAY_CONFIG.prices = {};
   PAY_CONFIG.checkout = (id, onPaid) => { Store.waiting[id] = onPaid; appMsg({ type:'buy', id }); };
 }
@@ -792,6 +797,7 @@ const APP_WORDS = [
   ['Reklam tamamlanmadı, ödül verilmedi', 'Hediye alınamadı'], ['Reklam yüklenemedi', 'Hediye alınamadı'], ['Reklamsız', 'Hediyesiz'], ['Reklam izle', 'Hediye al'], ['reklam izle', 'hediye al'], ['Reklamla', 'Hediyeyle'], ['reklamla', 'hediyeyle'], ['Reklam', 'Hediye'], ['reklam', 'hediye'],
 ];
 function appText(root){
+  if(!root || !root.isConnected) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for(let n = w.nextNode(); n; n = w.nextNode()){ const t = n.nodeValue; if(!/[Rr]eklam/.test(t)) continue; let u = t; for(const [a, b] of APP_WORDS) u = u.split(a).join(b); if(u !== t) n.nodeValue = u; }
 }
@@ -799,10 +805,10 @@ if(IS_APP){
   document.documentElement.classList.add('app');
   const fix = () => appText(document.body);
   if(document.body) fix(); addEventListener('DOMContentLoaded', fix);
-  new MutationObserver(ms => { for(const m of ms){ if(m.type === 'characterData') appText(m.target.parentNode || document.body); else for(const a of m.addedNodes) appText(a.nodeType === 3 ? a.parentNode : a); } }).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
+  new MutationObserver(ms => { for(const m of ms){ try{ if(m.type === 'characterData') appText(m.target.parentNode); else for(const a of m.addedNodes) appText(a.nodeType === 3 ? a.parentNode : a); }catch(e){} } }).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
 }
 // Uygulamadan gelen cevaplar
-window.__iapProducts = p => { Object.assign(PAY_CONFIG.prices, p); try{ if($('shop').classList.contains('on')) renderShop(); }catch(e){} };
+window.__iapProducts = p => { if(PAY_CONFIG.testMode) return; Object.assign(PAY_CONFIG.prices, p); try{ if($('shop').classList.contains('on')) renderShop(); }catch(e){} };
 window.__iapResult = (id, ok, msg) => {
   const cb = Store.waiting[id]; delete Store.waiting[id];
   if(ok){ if(cb) cb(); else { grantProduct(id); thanks(PRODUCTS[id]); } try{ renderShop(); refreshMenu(); }catch(e){} return; }
@@ -820,6 +826,8 @@ const GEM_PACKS = [
   { id:'gems_l', gems:400, bonus:80, icon:'👑💎', name:'Elmas Hazinesi', tag:'EN İYİ DEĞER' },
 ];
 function renderGemShop(){
+  if($('payTestNote')) $('payTestNote').hidden = !payTest();
+  if($('payTag')) $('payTag').textContent = payTest() ? '🧪 Elmas satın al (deneme · ücretsiz)' : '💳 Elmas satın al (gerçek para)';
   const l = $('gemBuyList'); l.innerHTML = '';
   for(const g of GEM_PACKS){
     const row = document.createElement('div'); row.className = 'card pcard';
@@ -844,14 +852,14 @@ const Store = {
   status:'boş', waiting:{},
   buy(id, onSuccess){
     const pr = PRODUCTS[id];
-    if(!IS_LOCAL && !PAY_CONFIG.enabled){ toast('🔜 Gerçek satın alma yakında geliyor!'); return; }
+    if(!payTest() && !PAY_CONFIG.enabled){ toast('🔜 Gerçek satın alma yakında geliyor!'); return; }
     if(!buyGate()) return;
     this.status = 'bekliyor';
-    if(PAY_CONFIG.enabled){   // gerçek ödeme
+    if(!payTest() && PAY_CONFIG.enabled){   // gerçek ödeme
       PAY_CONFIG.checkout(id, () => { this.status = 'başarılı'; onSuccess(); save.receipts = (save.receipts || []).concat({ id, t: Date.now() }); persist(); thanks(pr); });
       return;
     }
-    if(confirm(`DENEME satın alma: ${pr.name}\n\nBu bir deneme. Gerçek para çekilmez.`)){
+    if(confirm(`🧪 DENEME satın alma\n\n${pr.name}${PAY_CONFIG.prices[id] ? ' · ' + PAY_CONFIG.prices[id] + ' ' + PAY_CONFIG.currency : ''}\n\nBu bir deneme: hiçbir şey ödenmez, gerçek para çekilmez.`)){
       this.status = 'başarılı';
       onSuccess();
       save.receipts = (save.receipts || []).concat({ id, t: Date.now(), test: true }); persist();
@@ -859,11 +867,11 @@ const Store = {
     } else { this.status = 'iptal'; toast('Satın alma iptal edildi'); }
   },
   restore(){
-    if(IS_APP){ appMsg({ type:'restore' }); toast('⏳ Satın alımlar kontrol ediliyor…'); return; }
-    if(!IS_LOCAL){ toast('🔜 Satın alımları geri yükleme yakında'); return; }
+    if(IS_APP && !payTest()){ appMsg({ type:'restore' }); toast('⏳ Satın alımlar kontrol ediliyor…'); return; }
+    if(!payTest()){ toast('🔜 Satın alımları geri yükleme yakında'); return; }
     const r = save.receipts || [];
     if(!r.length){ toast('Geri yüklenecek satın alma yok'); return; }
-    for(const x of r){ if(x.id === 'noads') save.noAds = true; if(x.id === 'vip') save.vip = true; }
+    for(const x of r){ if(x.id === 'noads') save.noAds = true; if(x.id === 'vip'){ save.vip = true; addOwn('owned','vip'); } if(x.id === 'donate'){ save.supporter = true; addOwn('owned','supporter'); } }
     persist(); toast('✅ Satın alımlar geri yüklendi'); renderShop(); refreshMenu();
   }
 };
@@ -908,8 +916,8 @@ const CONFIG = {
 };
 const LOAD_T0 = performance.now();
 const SAVE_KEY = 'yorunge_kacisi_v1';
-const VERSION = '2.2.0';
-const NEWS = ['📱 iPhone uygulaması hazırlandı (App Store\'a yakında)','🧘 Zen modunda artık 3 can var: meteora çarpınca can gider','☄️ Meteora çarpınca ölürsün, ilk hâli gibi (Son şans kaldırıldı)','🚀 Normal mod ilk hâli gibi: sadece meteorlardan kaç!','🌌 Yeni Macera modu: bütün engeller ve boss\'lar burada','💳 Gerçek parayla elmas paketleri (yakında)','💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
+const VERSION = '2.2.1';
+const NEWS = ['🧪 Elmas paketleri deneme modunda: satın almayı dene, hiçbir şey ödenmez','📱 iPhone uygulaması hazırlandı (App Store\'a yakında)','🧘 Zen modunda artık 3 can var: meteora çarpınca can gider','☄️ Meteora çarpınca ölürsün, ilk hâli gibi (Son şans kaldırıldı)','🚀 Normal mod ilk hâli gibi: sadece meteorlardan kaç!','🌌 Yeni Macera modu: bütün engeller ve boss\'lar burada','💳 Gerçek parayla elmas paketleri (yakında)','💎 Premium mağaza ve elmaslar','🌍 3. yörünge, zıplama ve 7 yeni engel','👾 Boss savaşları ve etkinlikler','🗺️ 35 bölümlük kampanya','🛠️ Roket atölyesi','🧑‍🚀 Profil, sıralama ve 2 kişilik düello','🎫 Aylık sezon kartı','🎵 7 müzik parçası ve ritim modu'];
 window.addEventListener('error', e => { if(String(e.message).includes('ResizeObserver')) return; const b = document.getElementById('errBox'); if(b && state === 'play') b.style.display = 'flex'; console.error(e.message); });
 const save = { best:0, coins:0, owned:['klasik'], skin:'klasik', muted:false, inviteUsed:false, invitesSent:0, ideas:[], funnel:{}, buys:{}, returnMis:null, v:2, adStats:null, extraMis:'', boxAdDay:'', nextShield:0, offers:{}, firstPlay:0, supporter:false, playDates:[], wish:[], wishNotified:[], deaths:{}, sessionChest:0, goal3:{ d:'', n:0, done:false }, freezeWeek:-1, bdayYear:0, gemSpent:[], cb:'none', hiContrast:false, lowMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, bigText:false, boldText:false, dysFont:false, slowRead:false, holdMode:false, autoJump:false, assist:false, assistSpeed:0.8, audioCues:false, breakRemind:true, nightMode:false, dailyLimit:0, playDays:{}, parent:{ on:false, adLimit:0, buyLock:false, shareLock:false }, adsToday:{ d:'', n:0 }, hudMin:false, hudBottom:false, hudAlpha:1, notes:[], seenVersion:'', lastSeen:0, lang:'', backup:0, musicVol:1, sfxVol:1, stereo:true, echo:true, metronome:false, robotVoice:true, trackSel:'auto', rbpm:110, soundPack:'', ownPacks:[''], heard:[], quality:'high', autoQ:true, lights:true, shakeK:1, flashOn:true, crt:false, fps:false, battery:false, filter:'none', season:null, seasonCosm:{ emotes:[], frames:[], titles:[], sounds:[], menus:[], splashes:[] }, emote:'', frame:'', titleOv:'', soundPack:'', menuTheme:'', splash:'', name:'', avatar:'🧑‍🚀', country:'🇹🇷', xp:0, scores:[], ghosts:{}, ghostOn:true, chHist:[], chStreak:0, club:null, shareDay:'', pending:[], hum:false, custom:{ body:'#77ccff', wing:'#ffffff', pattern:'none', patCol:'#ffffff', nose:'pointy', wings:'small', engine:'single', sticker:'none', stkCol:'#ffffff', num:7, pilot:'none' }, slots:[null,null,null], ownParts:['nose:pointy','wings:small','engine:single','pattern:none','sticker:none','sticker:num','pilot:none'], flame:'orange', ownFlames:['orange'], boom:'normal', ownBooms:['normal'], shieldLook:'normal', ownShields:['normal'], seenItems:[], collRewards:[], boxDay:'', boxPity:0, camp:{ stars:{}, hard:{}, ngStars:{}, diff:'normal', fails:{}, seenStory:[], chests:[], stickers:[], met:[], ng:false, cp:null }, lastChanceDay:'', week:{}, chain:null, card:{}, cards:[], tour:null, cups:[], tutDone:false, seen:[], ctrl:'tap', touchZone:'all', sens:'normal', hand:'right', gems:0, gemLog:[], packs:[], noAds:false, vip:false, vipDay:'', gemAdDay:'', recordGemDay:'', giftGiven:false, music:true, sfx:true, recent:[], missions:[], mLevel:0, stats:{}, ach:[], achSeen:0, login:{ last:'', streak:0 }, upg:{}, chest:{ day:'', used:0 }, trail:'none', ownedTrails:['none'], shape:'rocket', ownedShapes:['rocket','custom'], planetTheme:'auto', ownedPlanets:['auto'], mode:'normal', bests:{}, daily:{ day:'', best:0 } };
 const DEFAULTS = JSON.parse(JSON.stringify(save));

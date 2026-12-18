@@ -30,6 +30,15 @@ Telefonda görünen ad **Yörünge Kaçışı**, paket kimliği (Bundle ID) **`i
 
 ---
 
+## 🧪 Şu an DENEME modu açık
+Oyunda (web sitesi ve iPhone uygulaması) bütün gerçek para satın almaları **deneme modunda**. Satın alma çalışıyor ve elmaslar geliyor, ama **hiçbir şey ödenmez**. Fiyatların yanında "(deneme)" yazar ve onay penceresinde "hiçbir şey ödenmez" uyarısı çıkar.
+
+**App Store'a göndermeden önce** gerçek ödemeye geçilmeli. Apple, ücretsiz verilen sahte satın almaları kabul etmez.
+1. `index.html` içinde `PAY_CONFIG` bölümünü bul ve `testMode: true` satırını `testMode: false` yap.
+2. Bundan sonra iPhone'da satın almalar App Store üzerinden (StoreKit) gerçek parayla yapılır. Web sitesinde ise ödeme hesabı bağlanana kadar "🔜 Yakında" yazar.
+
+---
+
 ## 👨‍👩‍👦 Velinin yapması gerekenler (18 yaş şartı)
 
 Apple geliştirici hesabını sadece **18 yaşını doldurmuş** biri açabilir. Bu yüzden hesap velinin adına açılır.
